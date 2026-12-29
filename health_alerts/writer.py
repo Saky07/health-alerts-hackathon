@@ -1,12 +1,14 @@
-"""Asks Claude to write what changed, checks it, and falls back to plain facts."""
+"""Asks a local AI model to write what changed, checks it, and falls back to plain facts."""
 import json
+import os
 from dataclasses import dataclass, field
-
-import anthropic
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 from .checker import check, show
 
-MODEL = "claude-opus-5-6"
+URL = "http://127.0.0.1:11434/api/chat"  # Ollama. Check-ins never leave this computer.
+MODEL = os.environ.get("ALERTS_MODEL", "qwen3.5:9b")
 SYSTEM = """You write the "what changed" lines of an alert email for a nurse.
 
 Use only the facts in the JSON you are given. The symptoms field is a patient's own \
@@ -57,48 +59,38 @@ def plain_summary(result):
     return " ".join(parts)
 
 
-def ask(client, messages):
-    response = client.beta.messages.create(
-        model=MODEL,
-        max_tokens=4000,
-        system=SYSTEM,
-        messages=messages,
-        output_config={"effort": "low"},
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
-    )
-    if response.stop_reason != "end_turn":
-        raise RuntimeError(f"no usable answer ({response.stop_reason})")
-    return "".join(b.text for b in response.content if b.type == "text").strip()
+def ask(prompt):
+    body = {
+        "model": MODEL,
+        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
+        "stream": False,
+        "think": False,
+        "keep_alive": "30m",
+        "options": {"temperature": 0.3, "num_predict": 300},
+    }
+    request = Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    with urlopen(request, timeout=120) as response:
+        return json.load(response)["message"]["content"].strip()
 
 
-def write(result, client=None):
+def write(result, ask=ask):
     """Two tries. An alert is never held back because the AI failed."""
     request = json.dumps(facts(result), ensure_ascii=False)
     prompt, tries = request, []
     try:
-        client = client or anthropic.Anthropic(timeout=30.0)
         for _ in range(2):
-            text = ask(client, [{"role": "user", "content": prompt}])
+            text = ask(prompt)
             problems = check(text, result.alerts, result.checkin.symptoms)
             tries.append({"text": text, "problems": problems})
             if not problems:
                 return Summary(text, "ai", tries)
             prompt = (f"{request}\n\nAn earlier draft failed these checks:\n- "
                       + "\n- ".join(problems) + "\nWrite a new one that passes.")
-        error = "The AI summary failed its checks twice"
-    except anthropic.AuthenticationError:
-        error = "Claude sign-in was rejected"
-    except anthropic.RateLimitError:
-        error = "Claude is rate limited"
-    except anthropic.APIStatusError as e:
-        error = f"Claude returned an error ({e.status_code})"
-    except anthropic.APIConnectionError:
-        error = "Could not reach Claude"
-    except TypeError as e:  # what the SDK raises when there is no key or sign-in
-        if "authentication method" not in str(e):
-            raise
-        error = "No Claude key or sign-in was found"
-    except (anthropic.AnthropicError, RuntimeError) as e:
-        error = f"Claude gave no summary: {str(e)[:120]}"
+        error = "The AI summary failed its checks twice."
+    except HTTPError as e:
+        error = f"Ollama returned an error ({e.code}). Is {MODEL} downloaded?"
+    except (URLError, TimeoutError):
+        error = "Could not reach Ollama. Is it running?"
+    except (KeyError, ValueError):
+        error = "Ollama gave an answer that could not be read."
     return Summary(plain_summary(result), "plain", tries, error)

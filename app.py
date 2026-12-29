@@ -1,5 +1,4 @@
 """Local web app. Run: uv run app.py, then open http://127.0.0.1:5005"""
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import date
 
@@ -90,10 +89,9 @@ def add_checkin(patient):
 @app.post("/send")
 def send():
     jobs = [(p, r) for p in reports() for r in p.alerted if key(r) not in state["sent"]]
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        summaries = list(pool.map(lambda job: writer.write(job[1]), jobs))
     count = 0
-    for (report, result), summary in zip(jobs, summaries):
+    for report, result in jobs:
+        summary = writer.write(result)
         try:
             mailer.send(mailer.build(report, result, summary))
         except OSError:

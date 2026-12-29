@@ -27,7 +27,7 @@ def build(report, result, summary):
                      "not set yet" if result.in_baseline or usual is None else show(usual),
                      "ALERT" if m in fired else ""))
     note = ("Written by AI and checked against the numbers below." if summary.source == "ai"
-            else f"Plain summary, no AI. {summary.error}.")
+            else f"Plain summary, no AI. {summary.error}")
 
     msg = EmailMessage()
     msg["Subject"] = f"[{names(result)}] {c.patient}, check-in {c.date}"

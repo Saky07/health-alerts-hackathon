@@ -20,7 +20,7 @@
     {% if key(r) in sent %}{% set s = sent[key(r)] %}
     <tr><td></td><td colspan="5">
       {% for t in s.tries %}<div class="muted">AI try {{ loop.index }}: {{ "passed the checks" if not t.problems else "rejected: " ~ t.problems|join("; ") }}</div>{% endfor %}
-      {% if s.error %}<div class="muted">{{ s.error }}, so the email used a plain summary.</div>{% endif %}
+      {% if s.error %}<div class="muted">Plain summary used. {{ s.error }}</div>{% endif %}
       {{ s.text }}</td></tr>{% endif %}
     {% endfor %}
   </table>
