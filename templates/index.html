@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block body %}
+<p>Reads daily check-ins and emails the care team when a patient gets worse. Fixed rules decide who gets an alert. AI writes what changed.</p>
+<form class="card" method="post" action="/load" enctype="multipart/form-data">
+  <b>1. Load check-ins</b>
+  <input type="file" name="file" accept=".xlsx"> <button>Load file</button>
+  {% if data %}<p>Loaded {{ file }}: {{ data.patients|length }} patients, {{ data.checkins|length }} check-ins.</p>{% endif %}
+</form>
+{% if data %}
+<form class="card" method="post" action="/levels">
+  <b>2. Alert levels</b> <span class="muted">Read from the Alerts tab. Change one to test it.</span><br><br>
+  <label>Pain above usual by <input type="number" step="0.5" name="pain" value="{{ show(rules.pain) }}"></label>
+  <label>Mood below usual by <input type="number" step="0.5" name="mood" value="{{ show(rules.mood) }}"></label>
+  <label>Sleep below usual by <input type="number" step="0.5" name="sleep" value="{{ show(rules.sleep) }}"> hours, twice in a row</label>
+  <button>Apply</button>
+  <p class="muted">Emergency words: {{ rules.phrases|join(", ") }}</p>
+</form>
+<div class="card">
+  <b>3. Who gets an alert</b>
+  <table>
+    <tr><th>Patient</th><th>Result</th><th>Why</th></tr>
+    {% for p in reports %}
+    <tr>
+      <td><a href="/patient/{{ p.patient }}">{{ p.patient }}</a><br><span class="muted">{{ p.about }}</span></td>
+      <td>{% if p.alerted %}<span class="tag alert">{{ p.alerted|length }} alert{{ "s" if p.alerted|length > 1 }}</span>
+        {% else %}<span class="tag ok">No alert</span>{% endif %}</td>
+      <td>{% for r in p.alerted %}<div>{{ r.checkin.date }}: <b>{{ names(r) }}</b>
+          {% if key(r) in sent %}<span class="muted">sent, {{ "AI summary" if sent[key(r)].source == "ai" else "plain summary" }}</span>{% endif %}</div>{% endfor %}
+        {% if p.watch %}<span class="tag watch">Slow change</span> {{ p.watch }}{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="muted">Slow change is our own extra list. It never sends an email.</p>
+</div>
+<form class="card" method="post" action="/send">
+  <b>4. Send alerts</b> <span class="muted">One email per check-in, to the test inbox on this computer.</span><br><br>
+  <button {{ "disabled" if not pending }}>Write and send {{ pending|length }} email{{ "" if pending|length == 1 else "s" }}</button>
+  <a href="http://127.0.0.1:8025" target="_blank">Open the test inbox</a>
+</form>
+{% endif %}
+{% endblock %}

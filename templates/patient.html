@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block body %}
+<p><a href="/">Back to all patients</a></p>
+<h2>{{ p.patient }} <span class="muted">{{ p.about }}</span></h2>
+<div class="card">
+  <b>Usual level</b> <span class="muted">average of the first three check-ins, blanks left out</span>
+  <p>{% for m in ("pain", "mood", "sleep") %}<label>{{ m|capitalize }}: <b>{{ show(p.usual[m]) if p.usual[m] is not none else "unknown" }}</b></label>{% endfor %}</p>
+  <table>
+    <tr><th>Date</th><th>Pain</th><th>Mood</th><th>Sleep</th><th>Symptoms</th><th>Result</th></tr>
+    {% for r in p.results %}
+    {% set fired = r.alerts|map(attribute="kind")|list %}
+    <tr>
+      <td>{{ r.checkin.date }}</td>
+      {% for m in ("pain", "mood", "sleep") %}
+      <td>{% if r.checkin[m] is none %}<i>no answer</i>{% else %}<span {% if m in fired %}class="tag alert"{% endif %}>{{ show(r.checkin[m]) }}</span>{% endif %}</td>
+      {% endfor %}
+      <td>{{ r.checkin.symptoms }}</td>
+      <td>{% if r.alerts %}<span class="tag alert">{{ names(r) }}</span>{% elif r.in_baseline %}<span class="muted">sets usual level</span>{% else %}<span class="tag ok">No alert</span>{% endif %}</td>
+    </tr>
+    {% if key(r) in sent %}{% set s = sent[key(r)] %}
+    <tr><td></td><td colspan="5">
+      {% for t in s.tries %}<div class="muted">AI try {{ loop.index }}: {{ "passed the checks" if not t.problems else "rejected: " ~ t.problems|join("; ") }}</div>{% endfor %}
+      {% if s.error %}<div class="muted">{{ s.error }}, so the email used a plain summary.</div>{% endif %}
+      {{ s.text }}</td></tr>{% endif %}
+    {% endfor %}
+  </table>
+</div>
+<form class="card" method="post" action="/patient/{{ p.patient }}/check-in">
+  <b>Add a made-up check-in</b> <span class="muted">Leave an answer blank if the patient skipped it.</span><br><br>
+  <label>Date <input type="date" name="date" value="2026-12-08" required></label>
+  <label>Pain <input type="number" step="any" name="pain"></label>
+  <label>Mood <input type="number" step="any" name="mood"></label>
+  <label>Sleep <input type="number" step="any" name="sleep"></label>
+  <label>Symptoms <input name="symptoms" size="30"></label>
+  <button>Add</button>
+</form>
+{% endblock %}
