@@ -1,0 +1,11 @@
+[project]
+name = "health-alerts"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["anthropic>=1.0", "flask>=3.0", "openpyxl>=3.1"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
