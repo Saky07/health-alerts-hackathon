@@ -1,35 +1,24 @@
-"""Checks an AI summary against the numbers before it can go in an email."""
+"""Checks an AI summary against the check-in before it can go in an email. No AI in this file.
+
+Every sentence must match one of a few forms, built from this alert's own numbers. Anything else is
+refused, so there is no list of bad words to keep up to date."""
 import re
 
-from .rules import plain
+from .rules import loose, plain
 
-MEASURE_WORDS = {"pain": r"\bpain", "mood": r"\bmood", "sleep": r"\bsle(?:ep|pt)"}
-WRONG_WAY = {
-    "pain": r"\b(fell|fallen|dropp\w+|down|below|improv\w+|decreas\w+|less|better|eased|lower)\b",
-    "mood": r"\b(rose|risen|up|above|improv\w+|increas\w+|higher|better|more)\b",
-    "sleep": r"\b(rose|risen|up|above|improv\w+|increas\w+|higher|better|longer)\b",
-}
-NOT_ALLOWED = (
-    r"\b(diagnos\w*|infect\w*|clots?|depress\w*|should|recommend\w*|advis\w*|medicat\w*|"
-    r"medicine|treat\w*|prescri\w*|consider|likely|probably|might|may|suggests?|"
-    r"indicat\w*|caus\w*|because|due to|risk|he|she|his|her)\b"
-)
-REASSURING = r"\b(no (?:other )?changes?|unchanged|normal|stable|fine|okay|not? (?:serious|urgent))\b"
-NUMBER = r"(?<![\w.])-?\d+(?:\.\d+)?"
-NUMBER_WORDS = r"\b(two|three|four|five|six|seven|eight|nine|ten|twice|double\w*|half)\b"
-MAX_WORDS = 60
-# Outside quotes, only these words are allowed. A list of banned words always misses something.
-ALLOWED_WORDS = set("""
-a an and also as at but by compared against for from in is are it of on or than that the their they this to was
-were which while with now up down above below higher lower worse more less rose risen increased fell
-fallen dropped decreased pain mood sleep slept hour hours night nights level levels usual check-in
-check-ins row second third fourth fifth sixth seventh latest low emergency word words phrase used
-patient wrote reported reports said says note noted symptom symptoms gave given no none
-""".split())
+LONG_NOTE = 25  # words. A shorter note must be quoted whole
+LONGEST_QUOTE = 30
+NEGATIVE = set("no not never none nobody nothing without hardly barely cannot cant dont doesnt didnt isnt wasnt "
+               "arent werent wont wouldnt couldnt shouldnt havent hasnt hadnt neither nor unable denied deny".split())
+NEW_CLAUSE = {"and", "but", "then", "so", "or"}
+WHO = r"(?:the patient|they|patient)"
 
 
 def show(value):
-    """One decimal at most: 7.333 -> 7.3, 6.0 -> 6."""
+    """An answer as it was given (5.25). A long average to one decimal (7.333 -> 7.3)."""
+    for places in (0, 1, 2):
+        if abs(value - round(value, places)) < 1e-9:
+            return f"{value:.{places}f}"
     return f"{value:.1f}".removesuffix(".0")
 
 
@@ -45,74 +34,111 @@ def single_quotes(text):
     return re.sub('["\u201c\u201d]', "'", text)
 
 
+def hours(value):
+    return "hour" if show(value) == "1" else "hours"
+
+
+def example(alert):
+    """A sentence that passes, used to tell the AI what was wrong."""
+    side = "up" if alert.kind == "pain" else "down"
+    unit, row = (f" {hours(alert.now)}", f", the {nth_low(alert)}") if alert.kind == "sleep" else ("", "")
+    return (f"{alert.kind.capitalize()} is {show(alert.now)}{unit}, {side} from a usual level of "
+            f"{show(alert.usual)}{row}.")
+
+
+def measure_form(alert):
+    way = ("up from|above|higher than" if alert.kind == "pain" else "down from|below|lower than")
+    unit, row = (f" {hours(alert.now)}", f", the {nth_low(alert)}") if alert.kind == "sleep" else ("", "")
+    return (rf"{alert.kind} (?:is|was)(?: now)? {re.escape(show(alert.now))}{unit},? "
+            rf"(?:{way}|compared with|compared to|against) (?:a |the |their )?usual level of "
+            rf"{re.escape(show(alert.usual))}(?!\.?\d){' ?(?:hours)?' if unit else ''}{row}")
+
+
+def emergency_form(phrases):
+    one = '"?(?:' + "|".join(re.escape(plain(p)) for p in phrases) + ')[.,]?"?'
+    return (rf"(?:{WHO} used (?:an |the )?emergency words?|emergency(?: words?)?)[,:]? "
+            rf"({one}(?:(?:, and |, | and ){one})*)")
+
+
+def words_of(text):
+    """(word as written, word to compare) for each word, ignoring case, apostrophes and punctuation."""
+    pairs = [(w, w.strip(".,!?;:\"'()[]\u2026")) for w in loose(text).split()]
+    return [(w, bare) for w, bare in pairs if bare]
+
+
+def place(quote, note):
+    """Where the quote starts in the note, in whole words. None if it isn't there."""
+    q, n = [b for _, b in words_of(quote)], [b for _, b in words_of(note)]
+    return next((i for i in range(len(n) - len(q) + 1) if q and n[i:i + len(q)] == q), None)
+
+
+def is_whole(quote, note):
+    return [b for _, b in words_of(quote)] == [b for _, b in words_of(note)]
+
+
+def check_quote(quote, note):
+    if is_whole(quote, note):
+        return []
+    start, words = place(quote, note), words_of(note)
+    if start is None:
+        return [f'Quotes words the patient did not write: "{quote}"']
+    if len(words) <= LONG_NOTE:
+        return ["Quote the whole note, word for word"]
+    problems = []
+    if len(words_of(quote)) > LONGEST_QUOTE:
+        problems.append("The quote is too long: copy at most 20 words")
+    for written, bare in reversed(words[:start]):
+        if written[-1] in ".,!?;:" or bare in NEW_CLAUSE:
+            break
+        if bare in NEGATIVE:
+            problems.append(f'Start the quote earlier: "{bare}" just before it changes the meaning')
+            break
+    return problems
+
+
+def quotes_in(text):
+    clean = re.sub("[\u201c\u201d]", '"', plain(text))
+    return re.findall(rf'{WHO} (?:also )?(?:wrote|reported|said)(?: that)?[,:]? "([^"]*)"', clean)
+
+
 def check(text, alerts, symptoms):
     """Returns a list of problems. An empty list means the summary passed."""
-    problems = []
-    clean = plain(text).replace("\u201c", '"').replace("\u201d", '"')
-    by_kind = {a.kind: a for a in alerts if a.kind != "emergency"}
+    measures = {a.kind: a for a in alerts if a.kind != "emergency"}
+    phrases = [a.phrase for a in alerts if a.kind == "emergency"]
+    forms = {kind: measure_form(a) for kind, a in measures.items()}
+    if phrases:
+        forms["emergency"] = emergency_form(phrases)
+    forms["quote"] = rf'{WHO} (?:also )?(?:wrote|reported|said)(?: that)?[,:]? "[^"]*"'
+    if not words_of(symptoms):
+        forms["none"] = rf"{WHO} (?:gave|reported|wrote) no symptoms"
 
-    if not clean.strip():
-        return ["The summary is empty"]
-    if len(clean.split()) > MAX_WORDS:
-        problems.append(f"Longer than {MAX_WORDS} words: quote only the most important part")
-    for quote in re.findall(r'"([^"]*)"', clean):
-        if not quote.strip(" .,") or quote.strip(" .,") not in plain(single_quotes(symptoms)):
-            problems.append(f'Quotes words the patient did not write: "{quote}"')
-    for alert in alerts:
-        if alert.kind == "emergency" and plain(alert.phrase) not in clean:
-            problems.append(f'Leaves out the emergency word "{alert.phrase}"')
+    rest = " ".join(re.sub("[\u201c\u201d]", '"', plain(text)).split())
+    found, problems = {}, []
+    while rest:
+        for name, form in forms.items():
+            match = re.match(form + r"[.,;]?(?:\s+|$)", rest)
+            if match and (name == "quote" or name not in found):
+                found[name] = match.group()
+                rest = rest[match.end():].removeprefix("and ")
+                break
+        else:
+            problems.append(f'This is not one of the allowed sentences: "{rest.split(". ")[0]}"')
+            break
 
-    # Patient words are checked above; the rest is checked as the AI's own claims.
-    own = re.sub(r'"[^"]*"', "", clean)
-    own = re.sub(r"(?<=\d) out of (?:5|10)\b|(?<=\d)/(?:5|10)\b", "", own)
-    for word in re.findall(NOT_ALLOWED, own):
-        problems.append(f'Uses "{word}": no causes, advice, guesses or he/she')
-    for word in re.findall(REASSURING, own):
-        problems.append(f'Uses "{word}": say only what got worse')
-    phrases = [plain(a.phrase) for a in alerts if a.kind == "emergency"]
-    for word in re.findall(r"[^\W\d_][\w'-]*", re.sub("|".join(map(re.escape, phrases)) or "$^", "", own)):
-        if word not in ALLOWED_WORDS:
-            problems.append(f'Uses "{word}": say only the numbers, the emergency word and the quote')
-    if symptoms and re.search(r"\b(no|none)\b", own):
-        problems.append("Says there were no symptoms, but the patient wrote some")
-    for word in re.findall(NUMBER_WORDS, own):
-        problems.append(f'Write "{word}" as a digit so it can be checked')
+    for kind, alert in measures.items():
+        if kind not in found:
+            problems.append(f"Write this sentence: {example(alert)}")
+    named = found.get("emergency", "")
+    for phrase in phrases:
+        if plain(phrase) not in named:
+            problems.append(f'Name the emergency word "{phrase}" before the quote')
 
-    seen = {kind: set() for kind in by_kind}
-    stated_usual = set()
-    for sentence in re.split(r"(?<=[.!?])\s+", own):
-        numbers = re.findall(NUMBER, sentence)
-        measures = [m for m, words in MEASURE_WORDS.items() if re.search(words, sentence)]
-        for m in measures:
-            if m not in by_kind:
-                problems.append(f"Mentions {m}, which did not set off this alert")
-            elif found := re.search(WRONG_WAY[m], sentence):
-                problems.append(f'Says {m} went the wrong way: "{found.group()}"')
-        if numbers and len(measures) != 1:
-            problems.append("Each sentence with a number must be about exactly one measure")
-            continue
-        if not numbers or measures[0] not in by_kind:
-            continue
-        alert = by_kind[measures[0]]
-        allowed = {show(v) for v in (alert.now, alert.usual, alert.change, alert.previous)
-                   if v is not None}
-        for n in numbers:
-            if show(float(n)) not in allowed:
-                problems.append(f"{n} is not one of the {alert.kind} numbers")
-        seen[alert.kind].update(show(float(n)) for n in numbers)
-        for n in re.findall(r"usual level of (\d+(?:\.\d+)?)", sentence):
-            stated_usual.add(alert.kind)
-            if show(float(n)) != show(alert.usual):
-                problems.append(f"Usual {alert.kind} level is {show(alert.usual)}, not {n}")
-    if "sleep" in by_kind:
-        hours = show(by_kind["sleep"].now)
-        if not re.search(rf"(?<![\w.]){re.escape(hours)} hours\b", own):
-            problems.append(f'Must give sleep as "{hours} hours"')
-        if nth_low(by_kind["sleep"]) not in own:
-            problems.append(f'Must say sleep is "the {nth_low(by_kind["sleep"])}"')
-    for kind, alert in by_kind.items():
-        if show(alert.now) not in seen[kind]:
-            problems.append(f"Leaves out the {kind} number, {show(alert.now)}")
-        if kind not in stated_usual:
-            problems.append(f'Must say {kind} has a "usual level of {show(alert.usual)}"')
+    quotes = quotes_in(text)
+    if words_of(symptoms) and not quotes:
+        problems.append("Quote the patient's note")
+    for quote in quotes:
+        problems += check_quote(quote, symptoms)
+    for phrase in phrases:
+        if quotes and not any(loose(phrase) in loose(q) for q in quotes):
+            problems.append(f'Quote the part of the note with "{phrase}", and any "no" or "not" before it')
     return problems

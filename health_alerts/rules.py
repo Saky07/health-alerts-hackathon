@@ -1,5 +1,6 @@
 """Decides who gets an alert. Plain arithmetic: no AI in this file."""
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 from .loader import CheckIn, Data, Rules
@@ -44,12 +45,14 @@ class PatientReport:
 
 
 def plain(text):
-    return text.replace("\u2019", "'").casefold()
+    return re.sub("[\u2018\u2019]", "'", text).casefold()
 
 
 def loose(text):
     """For matching emergency words: "CANT  BREATHE" is still "can't breathe"."""
-    return " ".join(re.sub("['`\u2018\u2019]", "", text.casefold()).replace("-", " ").split())
+    text = unicodedata.normalize("NFKC", text).casefold()
+    text = re.sub("['`\u00b4\u2018\u2019\u00ad\u200b-\u200d\u2060\ufeff]", "", text)
+    return " ".join(re.sub("[-\u2010-\u2015\u2212]", " ", text).split())
 
 
 def average(values):
