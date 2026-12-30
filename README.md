@@ -16,7 +16,7 @@ You need [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com/) and [Ma
 4. Press "Show me a guided example" for a four-step tour, or "Use the sample file" to go straight in.
 
 If Ollama is off, it still sends every alert, with a plain summary that says no AI was used.
-Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about five minutes).
+Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about 15 minutes).
 
 ## How it works
 
@@ -41,20 +41,20 @@ Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about five minutes).
 
 ## How well the AI does
 
-**Writing what changed.** Every number, direction and quote is compared with the check-in. Outside the patient's own words, the AI may only use a short list of allowed words, so advice, causes and comforting remarks are rejected.
+**Writing what changed.** Every sentence must match one of a few exact forms, built from that alert's own numbers. A note must be quoted word for word. Anything else is rejected, so advice, causes, guesses and comforting remarks can't get through.
 
-- The 8 real alerts: all 8 summaries passed on the first try. We built the prompt and the checker using these.
-- 18 alerts from 30 new made-up patients: on the first run, 16 passed and 2 went out as plain summaries. We fixed the causes, so later runs on them are no longer a fresh test. The latest run is in AI_RESULTS.md.
-- For a long, rambling note, the AI picks the part to quote. The full note is always in the email too.
-- 21 of 21 planted mistakes were caught. The checker had missed 12 of them at first. We found those by reading live results and by attacking it on purpose. One was "Sleep was 4 check-ins in a row", where 4 was the hours of sleep.
+- The 8 real alerts and 18 alerts from new made-up patients: all 26 summaries passed on the first try. On the first ever run, 16 of those 18 passed. We fixed the causes, so this is no longer a fresh test.
+- 21 of 21 planted mistakes were caught, and so were all 77 false summaries written on purpose to get past an earlier checker. 56 of those 77 got through before we rebuilt it.
+- The most useful mistake we found: a patient wrote "I have no chest pain" in a long note, and the summary left out the "no". Now, if a long note has an emergency word, code copies that sentence itself.
 
-**Second look.** The AI can only answer with an emergency from the list, or "none". It must also copy the words it relied on, and code checks that the patient wrote them. A person then decides.
+**Second look.** The AI can only answer with an emergency from the list, "unclear" or "none". It must also copy the words it relied on, and code checks that the patient wrote them. A person then decides.
 
-- On the last set of 30 notes, written before this version was run, it found 14 of 15 emergencies and the word list alone found 0. It missed "Ankle fine. Passed clean out after my shower. Ankle still fine." It wrongly marked 1 of 15 ordinary notes: "My son passed out from laughing, he is fine".
-- Across all 194 notes, including typos, slang and other languages, it found 96 of 97 and wrongly marked 4 of 97. Earlier sets helped us improve it, so trust the last set more.
-- All 100 of its flags pointed to words the patient really wrote.
-- After it missed 2 of 30 in an earlier set, we told it to flag a note when unsure. A person checks every flag, so an extra one costs less than a miss.
-- These notes were made up with Claude Code, before running the AI on them. Real patients would turn up more misses.
+- The fair test: 171 notes in 20 languages, put aside before we chose the AI's instructions. It found 84 of 87 emergencies. The word list alone found 0. It wrongly marked 5 of 84 ordinary notes.
+- It missed "Air just will not go down", and wrongly marked "Collapsed into bed after a long day".
+- Ten worked examples in its instructions made the biggest difference. Without them it found 75 of 87.
+- Across all 415 test notes it found 205 of 209 and wrongly marked 7 of 206. Some of those notes helped us improve it, so trust the fair test more.
+- All the notes were made up with Claude Code, and no native speakers checked the other languages. Real patients would turn up more misses.
+
 Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 
 ## How well the rules do
@@ -62,6 +62,7 @@ Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 - The given file: 8 alerts for 6 of the 10 patients. Separate code gives the same answer.
 - `data/new-patients.xlsx`: 30 more made-up patients. 16 are awkward cases, such as blank answers, missed days and a rise of exactly the alert level, with the right answers decided by hand first. 14 are random and checked by separate code. All 30 match.
 - We also compared 20,000 random patients with separate code, and every alert matched.
+- 1,945 test cases went through the running website: patients, broken files, wrong answers, reviews and filters. 1,944 passed. The other is an alert level typed as "1e0", which the page refuses.
 - A file with a missing tab, an unknown patient, a repeated day or an impossible answer is refused, with the row to fix.
 - If a patient has no usual level yet, the page says "Can't check", so "No alert" isn't read as "fine".
 
@@ -70,6 +71,7 @@ Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 - A blank sleep answer can't be half of "two check-ins in a row".
 - Both check-ins in a sleep alert come after the first three.
 - "No chest pain" still sends an alert, because the rule looks for the phrase. A false alarm is safer than a miss.
+- If you change an alert level after sending, a check-in that now sets off an extra alert is emailed again.
 - The "slow change" list and the AI second look are our own ideas, not given rules. Neither sends an email by itself.
 
 ## What doesn't work yet
@@ -79,7 +81,9 @@ Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 - There is no sign-in. "Nurse A" and the other names are made up, and anyone can pick any of them.
 - "Escalated" is only a label. It doesn't contact anyone.
 - An emergency in other words is emailed only after a person approves it on the page, because the given rules decide who gets an alert.
-- The checker can't tell if the AI quoted the most important part of a long note.
+- In a note over 40 words with no emergency word, the AI picks the part to quote, and may not pick the most important part. The full note is always in the email.
+- The second look only covers the three emergencies on the list. It doesn't flag others, such as signs of a stroke.
+- If a patient is already unwell in their first three check-ins, that becomes their usual level, and the rules can miss it.
 
 ## Made up or mocked
 
