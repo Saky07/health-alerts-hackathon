@@ -51,7 +51,7 @@ Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about 15 minutes).
 
 - The fair test: 171 notes in 20 languages, put aside before we chose the AI's instructions. It found 84 of 87 emergencies. The word list alone found 0. It wrongly marked 5 of 84 ordinary notes.
 - It missed "Air just will not go down", and wrongly marked "Collapsed into bed after a long day".
-- Ten worked examples in its instructions made the biggest difference. Without them it found 75 of 87.
+- Clearer instructions and ten worked examples raised this from 75 of 87.
 - Across all 415 test notes it found 205 of 209 and wrongly marked 7 of 206. Some of those notes helped us improve it, so trust the fair test more.
 - All the notes were made up with Claude Code, and no native speakers checked the other languages. Real patients would turn up more misses.
 
