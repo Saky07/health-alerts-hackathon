@@ -1,6 +1,7 @@
 """AI second look: finds emergencies the word list misses because of the wording.
 It only marks a check-in for a person to review. It never sends an email."""
 import json
+import re
 from dataclasses import dataclass
 
 from .model import ModelError, chat
@@ -16,21 +17,34 @@ checks every answer, so a missed emergency is worse than an extra one.
 - Tightness, pressure or aching in the chest counts as chest pain. Waking up on the floor counts \
 as fainting.
 - Answer "none" for any other symptom, even a serious or painful one.
-- Answer "none" if the note says it did not happen, or it is about someone else."""
+- Answer "none" if the note says it did not happen, or it is about someone else.
+
+Give your answer in "same_as". In "words", copy the few words from the note that made you \
+choose that emergency, exactly as written. Leave "words" empty if the answer is "none"."""
 
 
 @dataclass(frozen=True)
 class Reading:
     status: str  # "review", "clear" or "unread"
     like: str = ""
+    words: str = ""  # what the AI relied on, as the patient wrote it
     error: str = ""
+
+
+def find(words, note):
+    """The words as they stand in the note, or "" if the patient did not write them."""
+    straight = lambda text: re.sub("[\u2018\u2019]", "'", text)
+    words = " ".join(straight(words).split()).strip(" .,\"'")
+    match = words and re.search(re.escape(words), straight(note), re.IGNORECASE)
+    return note[match.start():match.end()] if match else ""
 
 
 def ask(symptoms, phrases):
     schema = {
         "type": "object",
-        "properties": {"same_as": {"type": "string", "enum": [*phrases, "none"]}},
-        "required": ["same_as"],
+        "properties": {"same_as": {"type": "string", "enum": [*phrases, "none"]},
+                       "words": {"type": "string"}},
+        "required": ["same_as", "words"],
     }
     prompt = json.dumps({"emergencies": list(phrases), "note": symptoms}, ensure_ascii=False)
     return chat(SYSTEM, prompt, schema, temperature=0)
@@ -38,7 +52,8 @@ def ask(symptoms, phrases):
 
 def read(symptoms, phrases, ask=ask):
     try:
-        same_as = json.loads(ask(symptoms, phrases))["same_as"]
+        answer = json.loads(ask(symptoms, phrases))
+        same_as, words = answer["same_as"], str(answer.get("words", ""))
     except ModelError as e:
         return Reading("unread", error=str(e))
     except (KeyError, TypeError, ValueError):
@@ -47,4 +62,5 @@ def read(symptoms, phrases, ask=ask):
         return Reading("clear")
     if same_as not in phrases:
         return Reading("unread", error="The AI gave an answer that is not on the list.")
-    return Reading("review", like=same_as)
+    # If the words don't match, a person still sees the note: better an extra flag than a miss.
+    return Reading("review", like=same_as, words=find(words, symptoms))

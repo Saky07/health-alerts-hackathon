@@ -2,11 +2,12 @@
 from dataclasses import replace
 from datetime import date
 from math import isfinite
+from pathlib import Path
 from zipfile import BadZipFile
 
 from flask import Flask, flash, redirect, render_template, request, url_for
 
-from health_alerts import mailer, second_look, writer
+from health_alerts import mailer, model, second_look, writer
 from health_alerts.checker import show
 from health_alerts.loader import CheckIn, load, number, tidy_note
 from health_alerts.rules import evaluate
@@ -14,6 +15,21 @@ from health_alerts.rules import evaluate
 app = Flask(__name__)
 app.secret_key = "local-demo-only"  # signs on-screen messages, protects nothing
 app.jinja_env.globals.update(show=show, names=mailer.names, disclaimer=mailer.DISCLAIMER)
+
+SAMPLE = "data/check-ins.xlsx"
+
+
+@app.template_filter("day")
+def day(text):
+    """2026-12-05 -> Dec 5"""
+    d = date.fromisoformat(text)
+    return f"{d:%b} {d.day}"
+
+
+def back(place):
+    """Returns to the part of the page the person was using."""
+    return redirect(url_for("home", _anchor=place))
+
 
 # One user on one computer, so the state lives in memory. A restart clears it.
 state = {"data": None, "rules": None, "file": "", "sent": {}, "readings": {}, "reviewed": {}}
@@ -40,9 +56,9 @@ def unread(found):
 
 
 def flags(found):
-    """Check-ins the AI thinks may be an emergency in other words, as (check-in, which one)."""
+    """Check-ins the AI thinks may be an emergency in other words, as (check-in, its reading)."""
     readings = state["readings"]
-    return [(c, readings[c.symptoms].like) for c in notes(found)
+    return [(c, readings[c.symptoms]) for c in notes(found)
             if c.symptoms in readings and readings[c.symptoms].status == "review"]
 
 
@@ -87,7 +103,12 @@ def home():
     review = flags(found)
     pending = [r for p in found for r in p.alerted if key(r) not in state["sent"]]
     return render_template("index.html", reports=most_urgent_first(found, review), pending=pending, key=key,
-                           review=review, waiting=waiting(review), unread=unread(found), **state)
+                           review=review, waiting=waiting(review), unread=unread(found),
+                           ai_ready=model.ready(), inbox_ready=mailer.ready(), **state)
+
+
+def use(data, name):
+    state.update(data=data, rules=data.rules, file=name, sent={}, readings={}, reviewed={})
 
 
 @app.post("/load")
@@ -104,8 +125,13 @@ def load_file():
     except Exception as e:
         flash(f"Could not load that file: {e}")
         return redirect(url_for("home"))
-    state.update(data=data, rules=data.rules, file=upload.filename, sent={}, readings={},
-                 reviewed={})
+    use(data, upload.filename)
+    return redirect(url_for("home"))
+
+
+@app.post("/load-sample")
+def load_sample():
+    use(load(Path(app.root_path) / SAMPLE), Path(SAMPLE).name)
     return redirect(url_for("home"))
 
 
@@ -119,7 +145,7 @@ def levels():
         flash("Alert levels must be numbers above 0.")
     else:
         state["rules"] = replace(state["rules"], **new)
-    return redirect(url_for("home"))
+    return back("who")
 
 
 @app.get("/patient/<patient>")
@@ -156,26 +182,26 @@ def look_again():
             flash(f"The AI second look stopped. {reading.error}")
             break
         state["readings"][text] = reading
-    return redirect(url_for("home"))
+    return back("look")
 
 
 @app.post("/review")
 def review():
     """A person decides what happens to a check-in the AI flagged."""
     found, form = reports(), request.form
-    for checkin, like in flags(found):
+    for checkin, reading in flags(found):
         if (checkin.patient, checkin.date) != (form["patient"], form["date"]) or checkin in state["reviewed"]:
             continue
         if form["decision"] == "email":
             report = next(p for p in found if p.patient == checkin.patient)
             result = next(r for r in report.results if r.checkin == checkin)
             try:
-                mailer.send(mailer.build_review(report, result, like))
+                mailer.send(mailer.build_review(report, result, reading.like))
             except OSError:
                 flash("No test inbox found. Start Mailpit, then try again.")
                 break
         state["reviewed"][checkin] = form["decision"]
-    return redirect(url_for("home"))
+    return back("look")
 
 
 @app.post("/send")
@@ -192,7 +218,7 @@ def send():
         state["sent"][key(result)] = summary
         count += 1
     flash(f"{count} alert email{'' if count == 1 else 's'} sent to the test inbox.")
-    return redirect(url_for("home"))
+    return back("send")
 
 
 if __name__ == "__main__":

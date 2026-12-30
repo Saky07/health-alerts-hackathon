@@ -8,11 +8,12 @@
   <div class="charts">
   {% for m, name in (("pain", "Pain"), ("mood", "Mood"), ("sleep", "Sleep, hours")) %}{% set c = charts[m] %}
     <div><b>{{ name }}</b> <span class="muted">usual {{ show(p.usual[m]) if p.usual[m] is not none else "unknown" }}</span>
-    <svg viewBox="0 0 300 98" role="img" aria-label="{{ name }} by check-in">
+    <svg viewBox="0 0 300 116" role="img" aria-label="{{ name }} by check-in">
       {% if c.usual is not none %}<line x1="8" x2="292" y1="{{ c.usual }}" y2="{{ c.usual }}" stroke="#52626e" stroke-dasharray="5 4"/>{% endif %}
       {% for a, b in c.lines %}<line x1="{{ a.x }}" y1="{{ a.y }}" x2="{{ b.x }}" y2="{{ b.y }}" stroke="#0f5c69" stroke-width="2"/>{% endfor %}
-      {% for d in c.points if d %}<circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ 6 if d.alert else 4 }}" fill="{{ '#a51d1d' if d.alert else '#0f5c69' }}"><title>{{ d.day }}: {{ d.value }}</title></circle>
+      {% for d in c.points if d %}<circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ 6 if d.alert else 4 }}" fill="{{ '#a51d1d' if d.alert else '#0f5c69' }}"><title>{{ d.day|day }}: {{ d.value }}</title></circle>
       <text x="{{ d.x }}" y="{{ d.y + 18 if d.y < 40 else d.y - 9 }}" text-anchor="middle" font-size="12" fill="{{ '#a51d1d' if d.alert else '#52626e' }}" {{ 'font-weight=700' if d.alert }}>{{ d.value }}</text>{% endfor %}
+      {% if p.results %}<text x="8" y="113" font-size="11" fill="#52626e">{{ p.results[0].checkin.date|day }}</text>{% if p.results|length > 1 %}<text x="292" y="113" font-size="11" text-anchor="end" fill="#52626e">{{ p.results[-1].checkin.date|day }}</text>{% endif %}{% endif %}
     </svg></div>
   {% endfor %}
   </div>
@@ -23,7 +24,7 @@
     {% for r in p.results %}
     {% set fired = r.alerts|map(attribute="kind")|list %}
     <tr>
-      <td>{{ r.checkin.date }}</td>
+      <td>{{ r.checkin.date|day }}</td>
       {% for m in ("pain", "mood", "sleep") %}
       <td>{% if r.checkin[m] is none %}<i>no answer</i>{% else %}<span {% if m in fired %}class="tag alert"{% endif %}>{{ show(r.checkin[m]) }}</span>{% endif %}</td>
       {% endfor %}

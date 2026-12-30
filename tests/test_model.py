@@ -28,3 +28,14 @@ def test_ollama_being_off_gives_a_clear_error(monkeypatch):
     monkeypatch.setattr(model, "urlopen", refuse)
     with pytest.raises(model.ModelError, match="Is it running"):
         model.chat("system", "prompt")
+
+
+def test_ready_only_when_the_right_model_is_downloaded(monkeypatch):
+    def serve(names):
+        body = json.dumps({"models": [{"name": n} for n in names]}).encode()
+        monkeypatch.setattr(model, "urlopen", lambda url, timeout: io.BytesIO(body))
+
+    serve([model.MODEL])
+    assert model.ready()
+    serve(["other:1b"])
+    assert not model.ready()

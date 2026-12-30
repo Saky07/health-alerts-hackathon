@@ -12,6 +12,15 @@ class ModelError(Exception):
     """The model gave no usable answer. The message is safe to show on screen."""
 
 
+def ready():
+    """True if Ollama is running and has the model."""
+    try:
+        with urlopen(URL.replace("/chat", "/tags"), timeout=1) as response:
+            return MODEL in [m["name"] for m in json.load(response)["models"]]
+    except (OSError, KeyError, ValueError):
+        return False
+
+
 def chat(system, prompt, schema=None, temperature=0.3):
     body = {
         "model": MODEL,

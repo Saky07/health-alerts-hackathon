@@ -1,5 +1,6 @@
 """Builds the alert email and hands it to a test inbox on this computer only."""
 import smtplib
+import socket
 from email.message import EmailMessage
 from html import escape
 
@@ -63,6 +64,15 @@ def build(report, result, summary=None, title="", text="", note=""):
         f"<p><b>Symptoms:</b> {escape(c.symptoms or 'none given')}</p><hr>"
         f"<p style='color:#667;font-size:13px'>{DISCLAIMER}</p></div>", subtype="html")
     return msg
+
+
+def ready():
+    """True if the test inbox is running."""
+    try:
+        socket.create_connection((HOST, PORT), timeout=1).close()
+        return True
+    except OSError:
+        return False
 
 
 def send(msg):

@@ -4,7 +4,7 @@ import re
 import pytest
 
 import app as web
-from health_alerts import mailer, second_look, writer
+from health_alerts import mailer, model, second_look, writer
 from health_alerts.second_look import Reading
 
 
@@ -14,6 +14,8 @@ def client(monkeypatch):
     client = web.app.test_client()
     client.outbox = []
     monkeypatch.setattr(mailer, "send", client.outbox.append)
+    monkeypatch.setattr(mailer, "ready", lambda: True)
+    monkeypatch.setattr(model, "ready", lambda: True)
     monkeypatch.setattr(writer, "write", lambda r: writer.Summary(writer.plain_summary(r), "plain"))
     with open("data/check-ins.xlsx", "rb") as f:
         client.post("/load", data={"file": (f, "check-ins.xlsx")})
@@ -160,3 +162,68 @@ def test_a_file_that_is_not_excel_gets_a_plain_message(client):
 def test_patient_page_draws_a_chart_with_the_usual_level(client):
     page = client.get("/patient/P005").text
     assert page.count("<svg") == 3 and "usual 7.3" in page
+
+
+def test_first_screen_explains_the_tool_and_offers_the_sample_file(client):
+    web.state.update(data=None)
+    page = client.get("/").text
+    assert "How it works" in page and "Use the sample file" in page
+
+
+def test_sample_file_loads_with_one_click(client):
+    web.state.update(data=None)
+    assert "10 patients, 69 check-ins" in client.post("/load-sample", follow_redirects=True).text
+
+
+def test_page_says_when_the_ai_or_inbox_is_off(client, monkeypatch):
+    page = client.get("/").text
+    assert "AI ready" in page and "Test inbox ready" in page
+    monkeypatch.setattr(model, "ready", lambda: False)
+    monkeypatch.setattr(mailer, "ready", lambda: False)
+    page = client.get("/").text
+    assert "AI is off" in page and "Test inbox is off" in page
+
+
+def test_page_states_the_alert_rules_in_use(client):
+    assert "pain is 3 or more above usual" in client.get("/").text
+    page = client.post("/levels", data={"pain": "2", "mood": "2", "sleep": "2.5"}, follow_redirects=True).text
+    assert "pain is 2 or more above usual" in page and "Changed from the file" in page
+
+
+def test_page_shows_what_was_written_and_how_it_was_checked(client, monkeypatch):
+    tries = [{"text": "Pain is 9.", "problems": ["9 is not one of the pain numbers"]},
+             {"text": "Good text.", "problems": []}]
+    monkeypatch.setattr(writer, "write", lambda r: writer.Summary("Good text.", "ai", tries))
+    client.post("/send")
+    page = client.get("/").text
+    assert page.count("Good text.") == 8 and "Passed the checks" in page
+    assert "Pain is 9." in page and "9 is not one of the pain numbers" in page
+
+
+@pytest.mark.parametrize("path,data,place", [
+    ("/levels", {"pain": "2", "mood": "2", "sleep": "2.5"}, "#who"),
+    ("/second-look", {}, "#look"), ("/send", {}, "#send"),
+])
+def test_page_stays_where_the_person_was_working(client, monkeypatch, path, data, place):
+    monkeypatch.setattr(second_look, "read", fake_read)
+    assert client.post(path, data=data).location.endswith(place)
+
+
+def test_dates_are_easy_to_read(client):
+    page = client.get("/").text
+    assert "Dec 5" in page and "2026-12-05:" not in page
+
+
+def test_the_words_the_ai_relied_on_are_highlighted_and_safe(client, monkeypatch):
+    note = "<b>Knee ok</b> but passed out"
+    monkeypatch.setattr(second_look, "read", lambda s, p: Reading("review", "fainted", "passed out")
+                        if s == note else Reading("clear"))
+    client.post("/patient/P001/check-in", data={"date": "2026-12-08", "pain": "1", "mood": "4",
+                                                "sleep": "7", "symptoms": note})
+    page = client.post("/second-look", follow_redirects=True).text
+    assert "<mark>passed out</mark>" in page and "<b>Knee ok" not in page
+
+
+def test_a_flag_without_matching_words_says_so(client, monkeypatch):
+    flagged(client, monkeypatch)
+    assert "did not match the note" in client.get("/").text
