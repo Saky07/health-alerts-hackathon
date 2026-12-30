@@ -1,3 +1,6 @@
+import io
+import re
+
 import pytest
 
 import app as web
@@ -7,7 +10,7 @@ from health_alerts.second_look import Reading
 
 @pytest.fixture
 def client(monkeypatch):
-    web.state.update(data=None, rules=None, file="", sent={}, readings={})
+    web.state.update(data=None, rules=None, file="", sent={}, readings={}, reviewed={})
     client = web.app.test_client()
     client.outbox = []
     monkeypatch.setattr(mailer, "send", client.outbox.append)
@@ -105,3 +108,55 @@ def test_page_says_when_a_patient_cannot_be_checked(client):
     with open("data/new-patients.xlsx", "rb") as f:
         client.post("/load", data={"file": (f, "new-patients.xlsx")})
     assert "Can't check" in client.get("/").text.replace("&#39;", "'")
+
+
+def order(client):
+    return re.findall(r'<td><a href="/patient/(\w+)"', client.get("/").text)
+
+
+def test_most_urgent_patients_come_first(client):
+    assert order(client) == ["P010", "P005", "P003", "P007", "P008", "P009", "P004", "P001", "P002", "P006"]
+
+
+def flagged(client, monkeypatch):
+    monkeypatch.setattr(second_look, "read", fake_read)
+    passed_out(client)
+    client.post("/second-look")
+
+
+def test_flagged_patient_comes_right_after_emergencies(client, monkeypatch):
+    flagged(client, monkeypatch)
+    assert order(client)[:2] == ["P010", "P001"]
+
+
+def test_a_person_can_approve_a_review_and_it_is_emailed_once(client, monkeypatch):
+    flagged(client, monkeypatch)
+    choice = {"patient": "P001", "date": "2026-12-08", "decision": "email"}
+    client.post("/review", data=choice)
+    client.post("/review", data=choice)
+    assert [m["Subject"] for m in client.outbox] == ["[PLEASE REVIEW] P001, check-in 2026-12-08"]
+    text = client.outbox[0].get_body(("plain",)).get_content()
+    assert "Passed out" in text and "approved by a person" in text and mailer.DISCLAIMER in text
+    assert "Write and send 8 emails" in client.get("/").text
+
+
+def test_a_person_can_dismiss_a_review_and_nothing_is_sent(client, monkeypatch):
+    flagged(client, monkeypatch)
+    client.post("/review", data={"patient": "P001", "date": "2026-12-08", "decision": "dismiss"})
+    page = client.get("/").text
+    assert client.outbox == [] and 'value="dismiss"' not in page and "not an emergency" in page
+
+
+def test_nobody_can_email_a_check_in_the_ai_did_not_flag(client):
+    client.post("/review", data={"patient": "P002", "date": "2026-12-01", "decision": "email"})
+    assert client.outbox == []
+
+
+def test_a_file_that_is_not_excel_gets_a_plain_message(client):
+    data = {"file": (io.BytesIO(b"hello"), "notes.xlsx")}
+    assert "not an Excel" in client.post("/load", data=data, follow_redirects=True).text
+
+
+def test_patient_page_draws_a_chart_with_the_usual_level(client):
+    page = client.get("/patient/P005").text
+    assert page.count("<svg") == 3 and "usual 7.3" in page

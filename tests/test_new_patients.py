@@ -6,7 +6,7 @@ import pytest
 
 from health_alerts.loader import load
 from health_alerts.rules import evaluate
-from health_alerts.writer import facts
+from health_alerts.writer import facts, request_text
 from make_test_data import AWKWARD
 
 FILE = "data/new-patients.xlsx"
@@ -64,3 +64,8 @@ def test_patients_who_cannot_be_fully_checked_are_named():
 def test_long_or_quoted_notes_reach_the_ai_in_a_form_it_can_copy():
     note = facts(REPORTS["S12"].alerted[0])["symptoms"]
     assert '"' not in note and "'you look awful'" in note
+
+
+def test_a_long_note_comes_with_its_own_reminder_to_quote_one_part():
+    assert "at most 20 words" in request_text(REPORTS["S14"].alerted[0])
+    assert "at most 20 words" not in request_text(REPORTS["S01"].alerted[0])

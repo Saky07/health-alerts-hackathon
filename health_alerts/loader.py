@@ -1,6 +1,7 @@
 """Reads the workbook: patients, check-ins and the alert rules written in it."""
 import re
 from dataclasses import dataclass
+from datetime import date
 
 import openpyxl
 
@@ -46,6 +47,22 @@ def number(value, measure):
     return result
 
 
+def read_checkin(row, patients):
+    """Refuses a row it can't place, so a check-in is never lost without anyone knowing."""
+    patient, day, mood, pain, sleep, symptoms = row[:6]
+    patient = str(patient or "").strip()
+    if not patient:
+        raise ValueError("the patient is blank")
+    if patient not in patients:
+        raise ValueError(f"{patient} is not in the Patients tab")
+    try:
+        day = date.fromisoformat(str(day)[:10]).isoformat()
+    except ValueError:
+        raise ValueError(f"the date must look like 2026-12-01, not {day or 'blank'}")
+    return CheckIn(patient, day, number(mood, "mood"), number(pain, "pain"), number(sleep, "sleep"),
+                   "" if symptoms is None else str(symptoms).strip())
+
+
 def read_rules(rows):
     text = {name: rule for name, rule in rows}
 
@@ -72,10 +89,17 @@ def load(source):
         body = book[tab].iter_rows(min_row=2, values_only=True)
         return [r for r in body if r[0] is not None]
 
-    checkins = [
-        CheckIn(r[0], str(r[1])[:10], number(r[2], "mood"), number(r[3], "pain"),
-                number(r[4], "sleep"), (r[5] or "").strip())
-        for r in rows("Check-ins")
-    ]
-    patients = {r[0]: r[1] for r in rows("Patients")}
+    patients = {str(r[0]).strip(): r[1] or "" for r in rows("Patients")}
+    checkins, seen = [], set()
+    for n, r in enumerate(book["Check-ins"].iter_rows(min_row=2, values_only=True), 2):
+        if all(v is None for v in r):
+            continue
+        try:
+            checkin = read_checkin(r, patients)
+            if (checkin.patient, checkin.date) in seen:
+                raise ValueError(f"{checkin.patient} already has a check-in on {checkin.date}")
+        except ValueError as e:
+            raise ValueError(f"Check-ins tab, row {n}: {e}")
+        seen.add((checkin.patient, checkin.date))
+        checkins.append(checkin)
     return Data(patients, checkins, read_rules([r[:2] for r in rows("Alerts")]))

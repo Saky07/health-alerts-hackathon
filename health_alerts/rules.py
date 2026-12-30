@@ -1,4 +1,5 @@
 """Decides who gets an alert. Plain arithmetic: no AI in this file."""
+import re
 from dataclasses import dataclass, field
 
 from .loader import CheckIn, Data, Rules
@@ -46,6 +47,11 @@ def plain(text):
     return text.replace("\u2019", "'").casefold()
 
 
+def loose(text):
+    """For matching emergency words: "CANT  BREATHE" is still "can't breathe"."""
+    return " ".join(re.sub("['`\u2018\u2019]", "", text.casefold()).replace("-", " ").split())
+
+
 def average(values):
     known = [v for v in values if v is not None]
     return sum(known) / len(known) if known else None
@@ -64,9 +70,9 @@ def reaches(amount, level):
 
 def find_alerts(checkin, previous, usual, rules, low_in_a_row):
     alerts = []
-    symptoms = plain(checkin.symptoms)
+    symptoms = loose(checkin.symptoms)
     for phrase in rules.phrases:
-        if plain(phrase) in symptoms:
+        if loose(phrase) in symptoms:
             alerts.append(Alert("emergency", phrase=phrase))
     if usual is None:  # still inside the first three check-ins
         return alerts

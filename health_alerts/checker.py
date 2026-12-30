@@ -15,9 +15,17 @@ NOT_ALLOWED = (
     r"indicat\w*|caus\w*|because|due to|risk|he|she|his|her)\b"
 )
 REASSURING = r"\b(no (?:other )?changes?|unchanged|normal|stable|fine|okay|not? (?:serious|urgent))\b"
-NUMBER = r"(?<![\w.])\d+(?:\.\d+)?"
+NUMBER = r"(?<![\w.])-?\d+(?:\.\d+)?"
 NUMBER_WORDS = r"\b(two|three|four|five|six|seven|eight|nine|ten|twice|double\w*|half)\b"
 MAX_WORDS = 60
+# Outside quotes, only these words are allowed. A list of banned words always misses something.
+ALLOWED_WORDS = set("""
+a an and also as at but by compared against for from in is it of on or than that the their they this to was
+were which while with now up down above below higher lower worse more less rose risen increased fell
+fallen dropped decreased pain mood sleep slept hour hours night nights level levels usual check-in
+check-ins row second third fourth fifth sixth seventh latest low emergency word words phrase used
+patient wrote reported reports said says note noted symptom symptoms gave given no none
+""".split())
 
 
 def show(value):
@@ -61,6 +69,12 @@ def check(text, alerts, symptoms):
         problems.append(f'Uses "{word}": no causes, advice, guesses or he/she')
     for word in re.findall(REASSURING, own):
         problems.append(f'Uses "{word}": say only what got worse')
+    phrases = [plain(a.phrase) for a in alerts if a.kind == "emergency"]
+    for word in re.findall(r"[^\W\d_][\w'-]*", re.sub("|".join(map(re.escape, phrases)) or "$^", "", own)):
+        if word not in ALLOWED_WORDS:
+            problems.append(f'Uses "{word}": say only the numbers, the emergency word and the quote')
+    if symptoms and re.search(r"\b(no|none)\b", own):
+        problems.append("Says there were no symptoms, but the patient wrote some")
     for word in re.findall(NUMBER_WORDS, own):
         problems.append(f'Write "{word}" as a digit so it can be checked')
 

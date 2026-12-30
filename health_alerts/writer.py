@@ -17,8 +17,7 @@ and compare it with the "usual level of" its usual number. Use those three words
 - Write numbers as digits, exactly as given.
 - Give sleep in hours, and say which low check-in it is, as given in "which", for example \
 "the second low check-in in a row".
-- If there are symptoms, quote them exactly, in double quotes. If they are longer than \
-25 words, quote only the most important part, copied word for word.
+- If there are symptoms, quote them exactly, in double quotes.
 - If "changed" is empty, write only about the emergency word and symptoms.
 - Do not mention any other measure, the date, the patient's sex, a cause, a diagnosis, \
 advice or how serious it is.
@@ -52,6 +51,14 @@ def facts(result):
     }
 
 
+def request_text(result):
+    text = json.dumps(facts(result), ensure_ascii=False)
+    if len(result.checkin.symptoms.split()) > 25:
+        text += ("\n\nThe symptoms are long. Quote only the part that matters most to a nurse, "
+                 "at most 20 words, copied word for word.")
+    return text
+
+
 def plain_summary(result):
     parts = []
     for a in result.alerts:
@@ -73,7 +80,7 @@ def ask(prompt):
 
 def write(result, ask=ask):
     """Two tries. An alert is never held back because the AI failed."""
-    request = json.dumps(facts(result), ensure_ascii=False)
+    request = request_text(result)
     prompt, tries = request, []
     try:
         for _ in range(2):

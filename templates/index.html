@@ -1,51 +1,66 @@
 {% extends "base.html" %}
 {% block body %}
-<p>Reads daily check-ins and emails the care team when a patient gets worse. Fixed rules decide who gets an alert. AI writes what changed.</p>
+<p class="lead">Emails the care team when a patient gets worse. Fixed rules decide who gets an alert. AI writes what changed.</p>
+{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
 <form class="card" method="post" action="/load" enctype="multipart/form-data">
-  <b>1. Load check-ins</b>
-  <input type="file" name="file" accept=".xlsx"> <button>Load file</button>
-  {% if data %}<p>Loaded {{ file }}: {{ data.patients|length }} patients, {{ data.checkins|length }} check-ins.</p>{% endif %}
+  <h2><span class="step">1</span>Load check-ins</h2>
+  <div class="row"><input type="file" name="file" accept=".xlsx" aria-label="Excel file"> <button {{ 'class=quiet' if data }}>Load file</button></div>
+  {% if data %}<p style="margin-bottom:0">Loaded {{ file }}: {{ data.patients|length }} patients, {{ data.checkins|length }} check-ins.</p>{% endif %}
 </form>
 {% if data %}
 <form class="card" method="post" action="/levels">
-  <b>2. Alert levels</b> <span class="muted">Read from the Alerts tab. Change one to test it.</span><br><br>
-  <label>Pain above usual by <input type="number" step="0.5" name="pain" value="{{ show(rules.pain) }}"></label>
-  <label>Mood below usual by <input type="number" step="0.5" name="mood" value="{{ show(rules.mood) }}"></label>
-  <label>Sleep below usual by <input type="number" step="0.5" name="sleep" value="{{ show(rules.sleep) }}"> hours, twice in a row</label>
-  <button>Apply</button>
-  <p class="muted">Emergency words: {{ rules.phrases|join(", ") }}</p>
+  <h2><span class="step">2</span>Alert levels</h2>
+  <p class="muted">Read from the file's Alerts tab. Change one to test it.</p>
+  <div class="row">
+    <label>Pain above usual by <input type="number" step="0.5" name="pain" value="{{ show(rules.pain) }}"></label>
+    <label>Mood below usual by <input type="number" step="0.5" name="mood" value="{{ show(rules.mood) }}"></label>
+    <label>Sleep below usual by <input type="number" step="0.5" name="sleep" value="{{ show(rules.sleep) }}"> hours, twice in a row</label>
+    <button class="quiet">Apply</button>
+  </div>
+  <p class="muted" style="margin-bottom:0">Emergency words: {{ rules.phrases|join(", ") }}</p>
 </form>
 <div class="card">
-  <b>3. Who gets an alert</b>
-  <table>
+  <h2><span class="step">3</span>Who gets an alert</h2>
+  {% set hit = reports|selectattr("alerted")|list|length %}
+  <div class="counts"><span><b>{{ hit }}</b>with an alert</span><span><b>{{ reports|length - hit }}</b>without</span><span class="muted" style="align-self:center">Most urgent first</span></div>
+  <div class="scroll"><table>
     <tr><th>Patient</th><th>Result</th><th>Why</th></tr>
     {% for p in reports %}
-    <tr>
-      <td><a href="/patient/{{ p.patient }}">{{ p.patient }}</a><br><span class="muted">{{ p.about }}</span></td>
-      <td>{% if p.alerted %}<span class="tag alert">{{ p.alerted|length }} alert{{ "s" if p.alerted|length > 1 }}</span>
-        {% else %}<span class="tag ok">No alert</span>{% endif %}</td>
+    {% set urgent = p.alerted|map(attribute="alerts")|sum(start=[])|selectattr("kind", "equalto", "emergency")|list %}
+    <tr {{ 'class=urgent' if urgent }}>
+      <td><a href="/patient/{{ p.patient }}">{{ p.patient }}</a><br><span class="muted">{{ p.about.partition(";")[0] }}</span></td>
+      <td>{% if p.alerted %}<span class="tag {{ 'emergency' if urgent else 'alert' }}">{{ p.alerted|length }} alert{{ "s" if p.alerted|length > 1 }}</span>
+        {% else %}<span class="tag {{ 'watch' if p.cannot_check or p.patient in waiting else 'ok' }}">No alert</span>{% endif %}</td>
       <td>{% for r in p.alerted %}<div>{{ r.checkin.date }}: <b>{{ names(r) }}</b>
           {% if key(r) in sent %}<span class="muted">sent, {{ "AI summary" if sent[key(r)].source == "ai" else "plain summary" }}</span>{% endif %}</div>{% endfor %}
+        {% for c, like in review if c.patient == p.patient and c not in reviewed %}<div><span class="tag watch">Please review</span> See step 4</div>{% endfor %}
         {% if p.watch %}<span class="tag watch">Slow change</span> {{ p.watch }}{% endif %}
         {% if p.cannot_check %}<div><span class="tag watch">Can't check</span> {{ p.cannot_check }}</div>{% endif %}</td>
     </tr>
     {% endfor %}
-  </table>
-  <p class="muted">Slow change is our own extra list. It never sends an email.</p>
+  </table></div>
+  <p class="muted" style="margin-bottom:0">Slow change is our own extra list. It never sends an email.</p>
 </div>
-<form class="card" method="post" action="/second-look">
-  <b>4. AI second look</b> <span class="muted">Finds emergencies the word list misses, such as "passed out". A person decides. It never sends an email.</span>
-  {% for c, like in review %}
-  <p><span class="tag watch">Please review</span> <a href="/patient/{{ c.patient }}">{{ c.patient }}</a>, {{ c.date }}: "{{ c.symptoms }}" <span class="muted">may mean {{ like }}</span></p>
-  {% endfor %}
-  {% if unread %}<p class="muted">{{ unread|length }} symptom note{{ "" if unread|length == 1 else "s" }} not read yet.</p>
-  <button>Read {{ unread|length }} symptom note{{ "" if unread|length == 1 else "s" }}</button>
+<div class="card">
+  <h2><span class="step">4</span>AI second look</h2>
+  <p class="muted">Finds emergencies the word list misses, such as "passed out". Nothing is emailed unless a person approves it.</p>
+  {% if unread %}<form method="post" action="/second-look" data-wait="Reading, about {{ unread|length + 3 }} seconds…">
+    <button>Read {{ unread|length }} symptom note{{ "" if unread|length == 1 else "s" }}</button> <span class="muted">{{ unread|length }} not read yet</span></form>
   {% elif not review %}<p>Nothing to review. The AI read every symptom note, but it can miss things.</p>{% endif %}
-</form>
-<form class="card" method="post" action="/send">
-  <b>5. Send alerts</b> <span class="muted">One email per check-in, to the test inbox on this computer.</span><br><br>
-  <button {{ "disabled" if not pending }}>Write and send {{ pending|length }} email{{ "" if pending|length == 1 else "s" }}</button>
-  <a href="http://127.0.0.1:8025" target="_blank">Open the test inbox</a>
+  {% for c, like in review %}
+  <form class="flag row" method="post" action="/review">
+    <input type="hidden" name="patient" value="{{ c.patient }}"><input type="hidden" name="date" value="{{ c.date }}">
+    <span><span class="tag watch">{{ "Reviewed" if c in reviewed else "Please review" }}</span> <a href="/patient/{{ c.patient }}">{{ c.patient }}</a>, {{ c.date }}: "{{ c.symptoms }}" <span class="muted">may mean {{ like }}</span></span>
+    {% if c in reviewed %}<span class="muted">{{ "Emailed to the care team" if reviewed[c] == "email" else "Marked as not an emergency" }}</span>
+    {% else %}<button name="decision" value="email">Email the care team</button><button class="quiet" name="decision" value="dismiss">Not an emergency</button>{% endif %}
+  </form>
+  {% endfor %}
+</div>
+<form class="card" method="post" action="/send" data-wait="Writing and checking, about {{ pending|length * 2 + 3 }} seconds…">
+  <h2><span class="step">5</span>Send alerts</h2>
+  <p class="muted">One email per check-in, to the test inbox on this computer.</p>
+  <div class="row"><button {{ "disabled" if not pending }}>Write and send {{ pending|length }} email{{ "" if pending|length == 1 else "s" }}</button>
+  <a href="http://127.0.0.1:8025" target="_blank">Open the test inbox</a></div>
 </form>
 {% endif %}
 {% endblock %}

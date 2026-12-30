@@ -6,20 +6,36 @@ from pathlib import Path
 from health_alerts import model, second_look, writer
 from health_alerts.checker import check
 from health_alerts.loader import load
-from health_alerts.rules import evaluate
-from tests.second_look_phrases import MEANS_EMERGENCY, NOT_EMERGENCY
+from health_alerts.rules import evaluate, loose
+from tests.second_look_phrases import HARD_EMERGENCY, HARD_ORDINARY, MEANS_EMERGENCY, NOT_EMERGENCY
 from tests.test_checker import PLANTED
 
 
-def score_second_look(read, phrases=("chest pain", "can\u2019t breathe", "fainted")):
-    rows = [(text, meaning, read(text, phrases)) for text, meaning in MEANS_EMERGENCY]
-    rows += [(text, "none", read(text, phrases)) for text in NOT_EMERGENCY]
+PHRASES = ("chest pain", "can\u2019t breathe", "fainted")
+
+
+def score_second_look(read, emergencies=MEANS_EMERGENCY, ordinary=NOT_EMERGENCY, phrases=PHRASES):
+    rows = [(text, meaning, read(text, phrases)) for text, meaning in emergencies]
+    rows += [(text, "none", read(text, phrases)) for text in ordinary]
     return {
         "rows": rows,
         "found": sum(m != "none" and r.status == "review" for _, m, r in rows),
         "false_flags": sum(m == "none" and r.status == "review" for _, m, r in rows),
+        "by_word_list": sum(any(loose(p) in loose(t) for p in phrases) for t, _ in emergencies),
         "unread": sum(r.status == "unread" for _, _, r in rows),
     }
+
+
+def look_section(title, look, emergencies, ordinary):
+    lines = [f"### {title}: {len(look['rows'])} notes", "",
+             f"- Emergencies found by the AI: {look['found']} of {len(emergencies)}",
+             f"- Emergencies found by the word list alone: {look['by_word_list']} of {len(emergencies)}",
+             f"- Ordinary notes wrongly marked for review: {look['false_flags']} of {len(ordinary)}", "",
+             "| Note | Should be | AI said | |", "|---|---|---|---|"]
+    for text, meaning, r in look["rows"]:
+        said = r.like or "none"
+        lines.append(f"| {text} | {meaning} | {said} | {'' if said == meaning else 'WRONG'} |")
+    return [*lines, ""]
 
 
 def section(title, results):
@@ -37,7 +53,8 @@ def main():
     results = [[(r, writer.write(r)) for p in evaluate(data) for r in p.alerted]
                for data in (given, new)]
     look = score_second_look(second_look.read)
-    if look["unread"] or any(not s.tries for group in results for _, s in group):
+    hard = score_second_look(second_look.read, HARD_EMERGENCY, HARD_ORDINARY)
+    if look["unread"] or hard["unread"] or any(not s.tries for group in results for _, s in group):
         sys.exit("The model did not answer every time. Is Ollama running?")
 
     caught = [(name, bool(check(text, a, sym))) for name, text, a, sym in PLANTED]
@@ -49,16 +66,11 @@ def main():
         *section("New made-up patients", results[1]),
         f"Planted mistakes caught by the checker: {sum(ok for _, ok in caught)} of {len(caught)}", "",
         "## Job 2: find emergencies in other words", "",
-        "24 made-up notes, written before the AI was run on them.", "",
-        f"- Emergencies found by the AI: {look['found']} of {len(MEANS_EMERGENCY)}",
-        f"- Emergencies found by the word list alone: 0 of {len(MEANS_EMERGENCY)}",
-        f"- Ordinary notes wrongly marked for review: {look['false_flags']} of {len(NOT_EMERGENCY)}", "",
-        "| Note | Should be | AI said | |", "|---|---|---|---|",
+        "64 made-up notes, all written before the AI was run on them.", "",
+        *look_section("Plain wording", look, MEANS_EMERGENCY, NOT_EMERGENCY),
+        *look_section("Typos, slang, other languages and near misses", hard, HARD_EMERGENCY, HARD_ORDINARY),
     ]
-    for text, meaning, r in look["rows"]:
-        said = r.like or "none"
-        lines.append(f"| {text} | {meaning} | {said} | {'' if said == meaning else 'WRONG'} |")
-    lines += ["", "## Planted mistakes", "",
+    lines += ["## Planted mistakes", "",
               *[f"- {name}: {'caught' if ok else 'MISSED'}" for name, ok in caught], "",
               "## Every summary", ""]
     for r, s in results[0] + results[1]:

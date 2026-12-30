@@ -1,11 +1,24 @@
 {% extends "base.html" %}
 {% block body %}
-<p><a href="/">Back to all patients</a></p>
-<h2>{{ p.patient }} <span class="muted">{{ p.about }}</span></h2>
+<p class="lead"><a href="/">Back to all patients</a></p>
+{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
 <div class="card">
-  <b>Usual level</b> <span class="muted">average of the first three check-ins, blanks left out</span>
-  <p>{% for m in ("pain", "mood", "sleep") %}<label>{{ m|capitalize }}: <b>{{ show(p.usual[m]) if p.usual[m] is not none else "unknown" }}</b></label>{% endfor %}</p>
-  <table>
+  <h2>{{ p.patient }} <span class="muted">{{ p.about }}</span></h2>
+  <p class="muted">The dashed line is the usual level: the average of the first three check-ins, blanks left out. Red dots set off an alert.</p>
+  <div class="charts">
+  {% for m, name in (("pain", "Pain"), ("mood", "Mood"), ("sleep", "Sleep, hours")) %}{% set c = charts[m] %}
+    <div><b>{{ name }}</b> <span class="muted">usual {{ show(p.usual[m]) if p.usual[m] is not none else "unknown" }}</span>
+    <svg viewBox="0 0 300 98" role="img" aria-label="{{ name }} by check-in">
+      {% if c.usual is not none %}<line x1="8" x2="292" y1="{{ c.usual }}" y2="{{ c.usual }}" stroke="#52626e" stroke-dasharray="5 4"/>{% endif %}
+      {% for a, b in c.lines %}<line x1="{{ a.x }}" y1="{{ a.y }}" x2="{{ b.x }}" y2="{{ b.y }}" stroke="#0f5c69" stroke-width="2"/>{% endfor %}
+      {% for d in c.points if d %}<circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ 6 if d.alert else 4 }}" fill="{{ '#a51d1d' if d.alert else '#0f5c69' }}"><title>{{ d.day }}: {{ d.value }}</title></circle>
+      <text x="{{ d.x }}" y="{{ d.y + 18 if d.y < 40 else d.y - 9 }}" text-anchor="middle" font-size="12" fill="{{ '#a51d1d' if d.alert else '#52626e' }}" {{ 'font-weight=700' if d.alert }}>{{ d.value }}</text>{% endfor %}
+    </svg></div>
+  {% endfor %}
+  </div>
+</div>
+<div class="card"><h2>Every check-in</h2><div class="scroll">
+  <table class="dates">
     <tr><th>Date</th><th>Pain</th><th>Mood</th><th>Sleep</th><th>Symptoms</th><th>Result</th></tr>
     {% for r in p.results %}
     {% set fired = r.alerts|map(attribute="kind")|list %}
@@ -23,15 +36,17 @@
       {% if s.error %}<div class="muted">Plain summary used. {{ s.error }}</div>{% endif %}
       {{ s.text }}</td></tr>{% endif %}
     {% endfor %}
-  </table>
+  </table></div>
 </div>
 <form class="card" method="post" action="/patient/{{ p.patient }}/check-in">
-  <b>Add a made-up check-in</b> <span class="muted">Leave an answer blank if the patient skipped it.</span><br><br>
+  <h2>Add a made-up check-in</h2>
+  <p class="muted">Leave an answer blank if the patient skipped it.</p>
+  <div class="row">
   <label>Date <input type="date" name="date" value="2026-12-08" required></label>
   <label>Pain <input type="number" step="any" name="pain"></label>
   <label>Mood <input type="number" step="any" name="mood"></label>
   <label>Sleep <input type="number" step="any" name="sleep"></label>
   <label>Symptoms <input name="symptoms" size="30"></label>
-  <button>Add</button>
+  <button>Add</button></div>
 </form>
 {% endblock %}

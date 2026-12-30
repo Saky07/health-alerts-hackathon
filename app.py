@@ -2,6 +2,7 @@
 from dataclasses import replace
 from datetime import date
 from math import isfinite
+from zipfile import BadZipFile
 
 from flask import Flask, flash, redirect, render_template, request, url_for
 
@@ -15,7 +16,7 @@ app.secret_key = "local-demo-only"  # signs on-screen messages, protects nothing
 app.jinja_env.globals.update(show=show, names=mailer.names, disclaimer=mailer.DISCLAIMER)
 
 # One user on one computer, so the state lives in memory. A restart clears it.
-state = {"data": None, "rules": None, "file": "", "sent": {}, "readings": {}}
+state = {"data": None, "rules": None, "file": "", "sent": {}, "readings": {}, "reviewed": {}}
 
 
 def reports():
@@ -38,15 +39,55 @@ def unread(found):
     return [t for t in texts if t not in state["readings"]]
 
 
+def flags(found):
+    """Check-ins the AI thinks may be an emergency in other words, as (check-in, which one)."""
+    readings = state["readings"]
+    return [(c, readings[c.symptoms].like) for c in notes(found)
+            if c.symptoms in readings and readings[c.symptoms].status == "review"]
+
+
+def waiting(review):
+    return {c.patient for c, _ in review if c not in state["reviewed"]}
+
+
+def most_urgent_first(found, review):
+    """Emergency words, then AI flags nobody has looked at, then other alerts, then the rest.
+    More alerts in one email come first, then the newest."""
+    flagged = waiting(review)
+
+    def rank(p):
+        kinds = [{a.kind for a in r.alerts} for r in p.alerted]
+        if any("emergency" in k for k in kinds):
+            return 0
+        if p.patient in flagged:
+            return 1
+        return 2 if kinds else 3 if p.watch or p.cannot_check else 4
+
+    found = sorted(found, key=lambda p: max((r.checkin.date for r in p.alerted), default=""), reverse=True)
+    return sorted(found, key=lambda p: (rank(p), -max((len(r.alerts) for r in p.alerted), default=0)))
+
+
+def chart(report, measure):
+    """Points for a small line chart. A blank answer leaves a gap in the line."""
+    top = {"pain": 10, "mood": 5, "sleep": 12}[measure]
+    step = 260 / max(1, len(report.results) - 1)
+    y = lambda value: round(80 - 70 * min(value, top) / top, 1)
+    points = [None if (v := getattr(r.checkin, measure)) is None else
+              {"x": round(20 + i * step, 1), "y": y(v), "value": show(v), "day": r.checkin.date,
+               "alert": any(a.kind == measure for a in r.alerts)}
+              for i, r in enumerate(report.results)]
+    usual = report.usual[measure]
+    return {"points": points, "lines": [(a, b) for a, b in zip(points, points[1:]) if a and b],
+            "usual": None if usual is None else y(usual)}
+
+
 @app.get("/")
 def home():
     found = reports()
+    review = flags(found)
     pending = [r for p in found for r in p.alerted if key(r) not in state["sent"]]
-    review = [(c, state["readings"][c.symptoms].like) for c in notes(found)
-              if c.symptoms in state["readings"]
-              and state["readings"][c.symptoms].status == "review"]
-    return render_template("index.html", reports=found, pending=pending, key=key,
-                           review=review, unread=unread(found), **state)
+    return render_template("index.html", reports=most_urgent_first(found, review), pending=pending, key=key,
+                           review=review, waiting=waiting(review), unread=unread(found), **state)
 
 
 @app.post("/load")
@@ -57,10 +98,14 @@ def load_file():
         return redirect(url_for("home"))
     try:
         data = load(upload.stream)
+    except BadZipFile:
+        flash("Could not load that file: it is not an Excel .xlsx file.")
+        return redirect(url_for("home"))
     except Exception as e:
         flash(f"Could not load that file: {e}")
         return redirect(url_for("home"))
-    state.update(data=data, rules=data.rules, file=upload.filename, sent={}, readings={})
+    state.update(data=data, rules=data.rules, file=upload.filename, sent={}, readings={},
+                 reviewed={})
     return redirect(url_for("home"))
 
 
@@ -82,7 +127,8 @@ def patient(patient):
     report = next((p for p in reports() if p.patient == patient), None)
     if not report:
         return redirect(url_for("home"))
-    return render_template("patient.html", p=report, key=key, sent=state["sent"])
+    return render_template("patient.html", p=report, key=key, sent=state["sent"],
+                           charts={m: chart(report, m) for m in ("pain", "mood", "sleep")})
 
 
 @app.post("/patient/<patient>/check-in")
@@ -110,6 +156,25 @@ def look_again():
             flash(f"The AI second look stopped. {reading.error}")
             break
         state["readings"][text] = reading
+    return redirect(url_for("home"))
+
+
+@app.post("/review")
+def review():
+    """A person decides what happens to a check-in the AI flagged."""
+    found, form = reports(), request.form
+    for checkin, like in flags(found):
+        if (checkin.patient, checkin.date) != (form["patient"], form["date"]) or checkin in state["reviewed"]:
+            continue
+        if form["decision"] == "email":
+            report = next(p for p in found if p.patient == checkin.patient)
+            result = next(r for r in report.results if r.checkin == checkin)
+            try:
+                mailer.send(mailer.build_review(report, result, like))
+            except OSError:
+                flash("No test inbox found. Start Mailpit, then try again.")
+                break
+        state["reviewed"][checkin] = form["decision"]
     return redirect(url_for("home"))
 
 

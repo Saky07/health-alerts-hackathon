@@ -17,8 +17,17 @@ def names(result):
         for a in result.alerts))
 
 
-def build(report, result, summary):
+def build_review(report, result, like):
+    """For a check-in the AI flagged and a person approved. The alert rules did not send it."""
+    text = f'The patient wrote "{result.checkin.symptoms}". This may mean "{like}".'
+    note = "Flagged by AI and approved by a person. The alert rules did not send this."
+    return build(report, result, title="PLEASE REVIEW", text=text, note=note)
+
+
+def build(report, result, summary=None, title="", text="", note=""):
     c = result.checkin
+    title = title or names(result)
+    text = text or summary.text
     fired = {a.kind for a in result.alerts}
     rows = []
     for m, label in UNITS.items():
@@ -26,16 +35,16 @@ def build(report, result, summary):
         rows.append((label, "no answer" if now is None else show(now),
                      "not set yet" if result.in_baseline or usual is None else show(usual),
                      "ALERT" if m in fired else ""))
-    note = ("Written by AI and checked against the numbers below." if summary.source == "ai"
-            else f"Plain summary, no AI. {summary.error}")
+    note = note or ("Written by AI and checked against the numbers below." if summary.source == "ai"
+                    else f"Plain summary, no AI. {summary.error}")
 
     msg = EmailMessage()
-    msg["Subject"] = f"[{names(result)}] {c.patient}, check-in {c.date}"
+    msg["Subject"] = f"[{title}] {c.patient}, check-in {c.date}"
     msg["From"] = "health-alerts@example.com"
     msg["To"] = "care-team@example.com"
     table = "\n".join(f"{a}: {b} (usual {u}) {f}".rstrip() for a, b, u, f in rows)
-    msg.set_content(f"{c.patient} ({report.about})\nCheck-in: {c.date}\nAlert: {names(result)}\n\n"
-                    f"What changed\n{summary.text}\n{note}\n\n{table}\n"
+    msg.set_content(f"{c.patient} ({report.about})\nCheck-in: {c.date}\nAlert: {title}\n\n"
+                    f"What changed\n{text}\n{note}\n\n{table}\n"
                     f"Symptoms: {c.symptoms or 'none given'}\n\n{DISCLAIMER}\n")
     cells = "".join(
         f"<tr{' style=background:#fde8e8;font-weight:bold' if f else ''}>"
@@ -43,10 +52,10 @@ def build(report, result, summary):
                   for x in (a, b, u, f)) + "</tr>" for a, b, u, f in rows)
     msg.add_alternative(
         f"<div style='font-family:Arial,sans-serif;max-width:600px;color:#1c2430'>"
-        f"<h2 style='color:#b42318;margin-bottom:4px'>{escape(names(result))}</h2>"
+        f"<h2 style='color:#b42318;margin-bottom:4px'>{escape(title)}</h2>"
         f"<p style='margin-top:0'><b>{escape(c.patient)}</b>, {escape(report.about)}<br>"
         f"Check-in: {c.date}</p><h3>What changed</h3>"
-        f"<p style='font-size:17px'>{escape(summary.text)}</p>"
+        f"<p style='font-size:17px'>{escape(text)}</p>"
         f"<p style='color:#667;font-size:13px'>{escape(note)}</p>"
         f"<table style='border-collapse:collapse'><tr><th align=left style='padding:6px 14px'>Answer"
         f"</th><th align=left style='padding:6px 14px'>This check-in</th>"

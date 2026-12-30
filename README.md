@@ -26,24 +26,24 @@ Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about two minutes).
 | `health_alerts/rules.py` | Works out usual levels and who gets an alert. No AI |
 | `health_alerts/writer.py` | Asks the AI what changed, retries once, then uses plain facts |
 | `health_alerts/checker.py` | Compares the AI's summary with the check-in. No AI |
-| `health_alerts/second_look.py` | Asks the AI if a symptom note means an emergency in other words. Never sends email |
+| `health_alerts/second_look.py` | Asks the AI if a symptom note means an emergency in other words. A person decides what to do |
 | `health_alerts/model.py` | Talks to the AI model on this computer |
 | `health_alerts/mailer.py` | Sends the email to the test inbox on this computer only |
 
 ## How well the AI does
 
-**Writing what changed.** Every number, direction and quote is compared with the check-in. Causes, advice, guesses and false reassurance are rejected.
+**Writing what changed.** Every number, direction and quote is compared with the check-in. Outside the patient's own words, the AI may only use a short list of allowed words, so advice, causes and comforting remarks are rejected.
 
 - The 8 real alerts: all 8 summaries passed on the first try. We built the prompt and the checker using these.
-- 18 alerts from 30 new made-up patients it had never seen: 16 passed on the first run. The other 2 had speech marks or a very long note, so they went out as plain summaries.
-- Reading those 18 by hand also turned up a mistake the checker missed: a third short night in a row was called "the second". We fixed all three. Now 17 pass on the first try and the last one after a retry.
-- 14 of 14 planted mistakes were caught. Four of them come from our live tests, when the checker missed them. One was "Sleep was 4 check-ins in a row", where 4 was the hours of sleep.
+- 18 alerts from 30 new made-up patients: on the first run, 16 passed and 2 went out as plain summaries. We fixed the causes, so later runs on them are no longer a fresh test. The latest run is in AI_RESULTS.md.
+- For a long, rambling note, the AI picks the part to quote. The full note is always in the email too.
+- 20 of 20 planted mistakes were caught. The checker had missed 11 of them at first. We found those by reading live results and by attacking it on purpose. One was "Sleep was 4 check-ins in a row", where 4 was the hours of sleep.
 
-**Second look.** The AI can only answer with an emergency from the list, or "none". The page shows the patient's own words, and a person decides.
+**Second look.** The AI can only answer with an emergency from the list, or "none". A person sees the patient's own words, then emails the care team or marks it as not an emergency.
 
-- It found 12 of 12 emergencies in other words, such as "Passed out in the shower". The word list alone finds 0 of 12.
-- It wrongly marked 0 of 12 ordinary notes.
-- These notes were made up with Claude Code, before running the AI on them. 24 is a small test, so real patients would turn up misses.
+- 24 notes in plain wording: it found 12 of 12 emergencies, and the word list alone found 0. It wrongly marked 0 of 12 ordinary notes.
+- 40 harder notes with typos, slang, Spanish, French and near misses: it found 20 of 20, and the word list found 1. It wrongly marked 1 of 20: "Nearly fainted with boredom in the waiting room".
+- These notes were made up with Claude Code, before running the AI on them. 64 is still a small test, so real patients would turn up misses.
 
 Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 
@@ -51,6 +51,8 @@ Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 
 - The given file: 8 alerts for 6 of the 10 patients. Separate code gives the same answer.
 - `data/new-patients.xlsx`: 30 more made-up patients. 16 are awkward cases, such as blank answers, missed days and a rise of exactly the alert level, with the right answers decided by hand first. 14 are random and checked by separate code. All 30 match.
+- We also compared 20,000 random patients with separate code, and every alert matched.
+- A file with a missing tab, an unknown patient, a repeated day or an impossible answer is refused, with the row to fix.
 - If a patient has no usual level yet, the page says "Can't check", so "No alert" isn't read as "fine".
 
 ## Choices we made where the rules are silent
@@ -58,14 +60,14 @@ Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 - A blank sleep answer can't be half of "two check-ins in a row".
 - Both check-ins in a sleep alert come after the first three.
 - "No chest pain" still sends an alert, because the rule looks for the phrase. A false alarm is safer than a miss.
-- The "slow change" list and the AI second look are our own ideas, not given rules. Neither sends an email.
+- The "slow change" list and the AI second look are our own ideas, not given rules. Neither sends an email by itself.
 
 ## What doesn't work yet
 
 - It runs when someone presses a button, not on a schedule.
 - A restart clears added check-ins and the list of sent alerts.
-- An emergency in other words is marked for review on the page, but nobody is emailed about it, because the given rules decide who gets an alert.
-- The checker can't judge tone, or catch every wrong claim made without a number.
+- An emergency in other words is emailed only after a person approves it on the page, because the given rules decide who gets an alert.
+- The checker can't tell if the AI quoted the most important part of a long note.
 
 ## Made up or mocked
 
