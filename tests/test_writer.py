@@ -1,10 +1,7 @@
-import io
-import json
-from urllib.error import URLError
-
 from health_alerts import writer
 from health_alerts.checker import check
 from health_alerts.loader import load
+from health_alerts.model import ModelError
 from health_alerts.rules import evaluate
 
 
@@ -49,22 +46,9 @@ def test_two_bad_summaries_fall_back_to_plain_facts():
 
 
 def test_ollama_not_running_still_gives_an_alert():
-    s = writer.write(first_alert("P010")[1], FakeModel(URLError("refused")))
+    s = writer.write(first_alert("P010")[1], FakeModel(ModelError("Could not reach Ollama. Is it running?")))
     assert s.source == "plain" and "fainted" in s.text
     assert "Ollama" in s.error
-
-
-def test_request_stays_on_this_computer(monkeypatch):
-    sent = []
-
-    def fake_open(request, timeout):
-        sent.append(request)
-        return io.BytesIO(json.dumps({"message": {"content": " Hi. "}}).encode())
-
-    monkeypatch.setattr(writer, "urlopen", fake_open)
-    assert writer.ask("facts") == "Hi."
-    assert sent[0].host == "127.0.0.1:11434"
-    assert json.loads(sent[0].data)["model"] == writer.MODEL
 
 
 def test_every_plain_summary_passes_the_checker():

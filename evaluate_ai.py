@@ -4,7 +4,7 @@ import sys
 import time
 from pathlib import Path
 
-from health_alerts import writer
+from health_alerts import model, writer
 from health_alerts.checker import check
 from health_alerts.loader import load
 from health_alerts.rules import evaluate
@@ -23,7 +23,7 @@ final = sum(s.source == "ai" for _, s in results)
 caught = [(name, bool(check(text, a, sym))) for name, text, a, sym in PLANTED]
 lines = [
     "# AI test results", "",
-    f"Model: {writer.MODEL}. {len(alerts)} alerts, {runs} runs each, {len(results)} summaries, about {seconds:.0f} seconds each.", "",
+    f"Model: {model.MODEL}. {len(alerts)} alerts, {runs} runs each, {len(results)} summaries, about {seconds:.0f} seconds each.", "",
     f"- Passed every check on the first try: {first} of {len(results)}",
     f"- Passed after at most one retry: {final} of {len(results)}",
     f"- Fell back to the plain summary: {len(results) - final} of {len(results)}",

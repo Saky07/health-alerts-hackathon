@@ -1,14 +1,10 @@
 """Asks a local AI model to write what changed, checks it, and falls back to plain facts."""
 import json
-import os
 from dataclasses import dataclass, field
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 
 from .checker import check, show
+from .model import ModelError, chat
 
-URL = "http://127.0.0.1:11434/api/chat"  # Ollama. Check-ins never leave this computer.
-MODEL = os.environ.get("ALERTS_MODEL", "qwen3.5:9b")
 SYSTEM = """You write the "what changed" lines of an alert email for a nurse.
 
 Use only the facts in the JSON you are given. The symptoms field is a patient's own \
@@ -69,17 +65,7 @@ def plain_summary(result):
 
 
 def ask(prompt):
-    body = {
-        "model": MODEL,
-        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
-        "stream": False,
-        "think": False,
-        "keep_alive": "30m",
-        "options": {"temperature": 0.3, "num_predict": 300},
-    }
-    request = Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
-    with urlopen(request, timeout=120) as response:
-        return json.load(response)["message"]["content"].strip()
+    return chat(SYSTEM, prompt)
 
 
 def write(result, ask=ask):
@@ -96,10 +82,6 @@ def write(result, ask=ask):
             prompt = (f"{request}\n\nAn earlier draft failed these checks:\n- "
                       + "\n- ".join(problems) + "\nWrite a new one that passes.")
         error = "The AI summary failed its checks twice."
-    except HTTPError as e:
-        error = f"Ollama returned an error ({e.code}). Is {MODEL} downloaded?"
-    except (URLError, TimeoutError):
-        error = "Could not reach Ollama. Is it running?"
-    except (KeyError, ValueError):
-        error = "Ollama gave an answer that could not be read."
+    except ModelError as e:
+        error = str(e)
     return Summary(plain_summary(result), "plain", tries, error)
