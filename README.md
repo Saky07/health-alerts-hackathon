@@ -51,8 +51,9 @@ Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about 15 minutes).
 **Second look.** The AI can only answer with an emergency from the list, "unclear" or "none". It must also copy the words it relied on, and code checks that the patient wrote them. A person then decides.
 
 - Our main test: 171 notes in 20 languages. They were labelled and put aside before we chose the current instructions and examples, and none of the examples is a test note. It found 84 of 87 emergencies. The word list alone found 0. It wrongly marked 5 of 84 ordinary notes.
-- It missed "Air just will not go down", and wrongly marked "Collapsed into bed after a long day".
-- Clearer instructions and ten worked examples raised this from 75 of 87.
+- A last test of 553 new notes, written after the AI was finished: it found 272 of 278 emergencies and wrongly marked 4 of 275 ordinary notes. The misses are in [FINAL_TEST.md](FINAL_TEST.md). Half of them are questions, such as "Should I be worried about this ache in my chest?"
+- In the main test it missed "Air just will not go down", and wrongly marked "Collapsed into bed after a long day".
+- Clearer instructions and ten worked examples raised the main test score from 75 of 87.
 - Across all 415 test notes it found 205 of 209 and wrongly marked 7 of 206. Some of those notes helped us improve it, so trust the main test more.
 - This is our own test, not an independent one. Claude Code wrote the notes, the right answers, the examples and the instructions, and no native speakers checked the other languages. Real patients would turn up more misses.
 
@@ -63,7 +64,7 @@ Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 - The given file: 8 alerts for 6 of the 10 patients. Separate code gives the same answer.
 - `data/new-patients.xlsx`: 30 more made-up patients. 16 are awkward cases, such as blank answers, missed days and a rise of exactly the alert level, with the right answers decided by hand first. 14 are random and checked by separate code. All 30 match.
 - We also compared 20,000 random patients with separate code, and every alert matched.
-- 1,945 test cases went through the running website: patients, broken files, wrong answers, reviews and filters. 1,944 passed. The other is an alert level typed as "1e0", which the page refuses.
+- While building it, we put 1,945 test cases through the running website (the script is not included): patients, broken files, wrong answers, reviews and filters. 1,944 passed. The other is an alert level typed as "1e0", which the page refuses.
 - A file with a missing tab, an unknown patient, a repeated day or an impossible answer is refused, with the row to fix.
 - If a patient has no usual level yet, the page says "Can't check", so "No alert" isn't read as "fine".
 
@@ -82,7 +83,7 @@ Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 - There is no sign-in. "Nurse A" and the other names are made up, and anyone can pick any of them.
 - "Escalated" is only a label. It doesn't contact anyone.
 - An emergency in other words is emailed only after a person approves it on the page, because the given rules decide who gets an alert.
-- In a note over 40 words with no emergency word, the AI picks the part to quote, and may not pick the most important part. The full note is always in the email.
+- In a note over 40 words, the summary quotes only part of it, and may leave out something important. The full note is always in the email.
 - The second look only covers the three emergencies on the list. It doesn't flag others, such as signs of a stroke.
 - If a patient is already unwell in their first three check-ins, that becomes their usual level, and the rules can miss it.
 

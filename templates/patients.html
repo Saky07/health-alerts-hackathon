@@ -2,7 +2,7 @@
 {% set here = "home" %}
 {% block body %}
 {% set hit = reports|selectattr("alerted")|list|length %}
-<h1>{% if alerts and not pending %}Emails sent about {{ hit }} of {{ reports|length }} patients{% else %}{{ hit }} of {{ reports|length }} patients need an email{% endif %}</h1>
+<h1>{% if emailed and not pending %}Emails sent about {{ about|length }} of {{ reports|length }} patients{% else %}{{ hit }} of {{ reports|length }} patients need an email{% endif %}</h1>
 <p>No rule was met for the other {{ reports|length - hit }}. Each square is one day. Open a patient to see why.</p>
 <p class="key"><span class="d alert"></span>sends an email<span class="d ok"></span>no email<span class="d usual"></span>first three, set what is usual<span class="d blank"></span>an answer is missing<span class="d missed"></span>no check-in</p>
 {% for title, about, patients in groups if patients %}
@@ -12,7 +12,7 @@
   <tr>
     <td><a href="{{ url_for('patient', patient=p.patient) }}">{{ p.patient }}</a><br><span class="note">{{ p.about.partition(";")[0] }}</span></td>
     <td class="why">{% for r in p.alerted %}<div>{{ r.checkin.date|day }}: <span class="bad">{{ in_words(r)|join(". ") }}</span></div>{% endfor %}
-      {% if p.patient in waiting %}<div><b>Please review.</b> <a href="/second-look">AI flagged a note</a></div>{% endif %}
+      {% include "flags.html" %}
       {% if p.watch %}<div class="note">Slow change: {{ p.watch }}. No email for this.</div>{% endif %}
       {% if p.cannot_check %}<div class="note"><b>Can't check:</b> {{ p.cannot_check }}</div>{% endif %}
       {% if care %}<div class="note"><b>Check the data:</b> {{ care|join(". ") }}</div>{% endif %}</td>
@@ -22,9 +22,9 @@
 </table>
 {% endfor %}
 <div class="next">{% if waiting %}<b>Next:</b> AI flagged {{ waiting|length }} note{{ "" if waiting|length == 1 else "s" }} the rules missed. <a class="go" href="/second-look">Decide what to do</a>
-{% elif unread %}<b>Next:</b> the rules only know exact words, so let AI check the other notes. <a class="go" href="/second-look">Check {{ unread|length }} other note{{ "" if unread|length == 1 else "s" }}</a>
+{% elif unread and ai_ready %}<b>Next:</b> the rules only know exact words, so let AI check the other notes. <a class="go" href="/second-look">Check {{ unread|length }} other note{{ "" if unread|length == 1 else "s" }}</a>
 {% elif pending %}<b>Next:</b> write and send the emails. <a class="go" href="/alerts">Go to emails</a>
-{% endif %}{% if alerts and not pending %}<p style="margin:10px 0 0"><b>All {{ alerts|length }} alerts emailed.</b> <a href="/alerts">Review them</a></p>{% endif %}</div>
+{% endif %}{% if emailed and not pending %}<p style="margin:10px 0 0"><b>{{ "1 alert emailed." if emailed == 1 else "All " ~ emailed ~ " alerts emailed." }}</b> <a href="/alerts">Review them</a></p>{% endif %}</div>
 <details style="margin-top:28px" {{ "open" if rules != data.rules }}>
   <summary><b>What sends an email?</b>{% if rules != data.rules %} <span class="bad">Changed from the file</span>{% endif %}</summary>
   <p style="margin-top:8px">An email is sent when pain is {{ show(rules.pain) }} or more above usual, mood is {{ show(rules.mood) }} or more below, or sleep is {{ show(rules.sleep) }} or more hours below twice in a row. These words always send one: {{ rules.phrases|join(", ") }}.</p>

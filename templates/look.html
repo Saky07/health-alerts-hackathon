@@ -4,7 +4,7 @@
 {% block body %}
 <div class="top"><div><h1>Notes the rules can't judge</h1>
   <p>The rules only know these exact words: {{ rules.phrases|join(", ") }}. AI reads the other notes for the same thing said differently, such as "passed out". You decide what happens next.</p></div>
-  {% if unread %}<form method="post" action="/second-look" data-wait="Reading, about {{ (unread|length * 2)|int + 8 }} seconds…"><button>Read {{ unread|length }} symptom note{{ "" if unread|length == 1 else "s" }}</button></form>{% endif %}
+  {% if unread and not ai_ready %}<p><b>AI is off,</b> so it can't read these notes. Start Ollama, or read them yourself.</p>{% elif unread %}<form method="post" action="/second-look" data-wait="Reading, about {{ (unread|length * 2)|int + 8 }} seconds…"><button>Read {{ unread|length }} symptom note{{ "" if unread|length == 1 else "s" }}</button></form>{% endif %}
 </div>
 {% if unread %}<p><b>{{ unread|length }} note{{ "" if unread|length == 1 else "s" }} not read yet.</b> Nothing is emailed without you.</p>
 {% elif not review %}<p><b>Nothing to review.</b> AI read every note, but it can miss things.</p>{% endif %}

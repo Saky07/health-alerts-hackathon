@@ -71,3 +71,8 @@ def test_reasons_read_like_a_sentence():
     assert words("P005") == ["Mood 2, usually 4", "Slept 4.5 hours, usually 7.3, twice in a row"]
     assert words("P003") == ["Pain 6, usually 2"]
     assert words("P010") == ['Wrote "Fainted"']
+
+
+def test_three_blank_answers_read_like_a_list():
+    report = made_up((1, 4, 1, 7), (2, 4, 1, 7), (3, 4, 1, 7), (4, None, None, None))
+    assert "Dec 4: pain, mood and sleep not answered" in cautions(report)

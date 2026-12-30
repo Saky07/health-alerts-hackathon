@@ -89,7 +89,7 @@ def cautions(report):
     for r in report.results:
         c = r.checkin
         if not r.in_baseline and (blank := unanswered(c)):
-            found.append(f"{day(c.date)}: {' and '.join(blank)} not answered")
+            found.append(f"{day(c.date)}: {', '.join(blank[:-1]) + ' and ' if len(blank) > 1 else ''}{blank[-1]} not answered")
         if c.sleep is not None and not ODD_SLEEP[0] < c.sleep < ODD_SLEEP[1]:
             found.append(f"{day(c.date)}: {show(c.sleep)} hours of sleep. Check this answer")
         if previous:

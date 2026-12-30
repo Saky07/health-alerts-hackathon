@@ -1,0 +1,4979 @@
+[
+{
+"note": "Went to visit my aunt in hospital. She had been struggling to breathe but they have her on oxygen and she is much brighter. I took her some grapes. I am tired from the drive and my hip is aching but nothing to worry about.",
+"label": "none",
+"kind": "long",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Had a syncopal event in the shower, BP 85/50 after",
+"label": "fainted",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "syncopal event"
+},
+{
+"note": "Dropped my phone and blacked out the screen",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Costochondritis flaring up, front of the ribcage very sore",
+"label": "chest pain",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "front of the ribcage very sore"
+},
+{
+"note": "SpO2 86% on room air and laboured breathing",
+"label": "can’t breathe",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "laboured breathing"
+},
+{
+"note": "Chest is playing silly buggers again, hurts like mad",
+"label": "chest pain",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Chest is playing silly buggers again, hurts like mad"
+},
+{
+"note": "Sats 98%, chest clear on examination",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I'm fair peched out sitting in my chair, canny get a breath",
+"label": "can’t breathe",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "canny get a breath"
+},
+{
+"note": "My tea was cold and I was face down on the rug with no idea why",
+"label": "fainted",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "face down on the rug with no idea why"
+},
+{
+"note": "My sister gets chest tightness with stress, I get headaches",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Feelin fine and dandy",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "sholder stif but beter",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "not geting enuf oxigen feels like",
+"label": "can’t breathe",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "not geting enuf oxigen feels like"
+},
+{
+"note": "Central chest tightness radiating to L arm, 5 mins",
+"label": "chest pain",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Central chest tightness"
+},
+{
+"note": "Reflux after tomato sauce",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Had a blackout in 2003, tests were normal",
+"label": "none",
+"kind": "past",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Can't get my breath back after a shower",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Can't get my breath back"
+},
+{
+"note": "Hot needles in my hands when I wash up",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Done a fainting goat at the barbie, straight down",
+"label": "fainted",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "straight down"
+},
+{
+"note": "Lump in my throat when I think of Mum",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Chest been acting up fr, hurts lowkey all day",
+"label": "chest pain",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Chest been acting up"
+},
+{
+"note": "Blood sugar 11.2 before dinner",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Orthopnoea, now needing 4 pillows",
+"label": "can’t breathe",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Orthopnoea, now needing 4 pillows"
+},
+{
+"note": "strugglin 2 breath since mornin",
+"label": "can’t breathe",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "strugglin 2 breath"
+},
+{
+"note": "Mir ist seit heute früh etwas übel",
+"label": "none",
+"kind": "language",
+"language": "German",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Not wheezing, but I have to work hard for each breath",
+"label": "can’t breathe",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "work hard for each breath"
+},
+{
+"note": "I wasn't asleep, I was unconscious, my daughter couldn't rouse me",
+"label": "fainted",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "unconscious, my daughter couldn't rouse me"
+},
+{
+"note": "Chest is tender when I press on it",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "No tightness in the chest this week, very pleased",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "腰が痛くてよく眠れませんでした",
+"label": "none",
+"kind": "language",
+"language": "Japanese",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "今天头疼，有点累",
+"label": "none",
+"kind": "language",
+"language": "Chinese",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Stomach ache after breakfast",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Couldn't get enough air this morning",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Couldn't get enough air"
+},
+{
+"note": "Can't remember what I had for lunch, my memory is getting worse",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Got the runs, not fun",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Jag har ont i ryggen idag",
+"label": "none",
+"kind": "language",
+"language": "Swedish",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Ik heb pijn op de borst als ik de trap op loop",
+"label": "chest pain",
+"kind": "language",
+"language": "Dutch",
+"status": "review",
+"like": "chest pain",
+"words": "pijn op de borst"
+},
+{
+"note": "My neighbour collapsed in her garden and I waited with her until the ambulance came. She was talking by then. It shook me up and I have not eaten much. My own health is the same as yesterday, a bit of stiffness in the hands and that is all.",
+"label": "none",
+"kind": "long",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "The house is so busy I have no room to breathe",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "J'ai perdu connaissance dans la salle de bain",
+"label": "fainted",
+"kind": "language",
+"language": "French",
+"status": "review",
+"like": "fainted",
+"words": "perdu connaissance"
+},
+{
+"note": "I broke my collarbone in my twenties, it still aches in the cold",
+"label": "none",
+"kind": "past",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "cudnt sleep to hot",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "So breathless I had to stop on the landing",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "So breathless I had to stop"
+},
+{
+"note": "I fell out in church, they had to fan me till I came back",
+"label": "fainted",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "they had to fan me till I came back"
+},
+{
+"note": "Feeling rough as a badger's backside, stomach bug",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Мне тяжело дышать, особенно ночью",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Russian",
+"status": "review",
+"like": "can’t breathe",
+"words": "Мне тяжело дышать"
+},
+{
+"note": "Burning when I pee",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Breathless again, even sitting still",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Breathless again"
+},
+{
+"note": "One minute I was filling the kettle, the next my wife was shaking me",
+"label": "fainted",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "my wife was shaking me"
+},
+{
+"note": "went unconcious at the busstop",
+"label": "fainted",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "went unconcious at the busstop"
+},
+{
+"note": "The new pillow is much better, thank you for the advice. My foot is healing and I changed the dressing myself. I have been doing the exercises twice a day like you said. Only thing is there is this tight sore feeling in my chest when I do the arm ones. Appetite is good.",
+"label": "chest pain",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "tight sore feeling in my chest"
+},
+{
+"note": "I keep imagining I'll collapse in the street. Never have.",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Elbow aches after gardening",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Breath too short, abeg, I just dey struggle to breathe",
+"label": "can’t breathe",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "struggle to breathe"
+},
+{
+"note": "İyi uyudum, kendimi iyi hissediyorum",
+"label": "none",
+"kind": "language",
+"language": "Turkish",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Bien dormi, tout va bien",
+"label": "none",
+"kind": "language",
+"language": "French",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Dormí muy bien y hoy me siento con ganas",
+"label": "none",
+"kind": "language",
+"language": "Spanish",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Daughter made me write this. My chest has been aching since Sunday.",
+"label": "chest pain",
+"kind": "other",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "My chest has been aching"
+},
+{
+"note": "어제 화장실에서 쓰러져서 기절했어요",
+"label": "fainted",
+"kind": "language",
+"language": "Korean",
+"status": "review",
+"like": "fainted",
+"words": "쓰러져서 기절했어요"
+},
+{
+"note": "Had a nap and slept so deep I missed the phone",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My chest is not sore any more and has been fine all week",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Substernal burning and pressure since 6am",
+"label": "chest pain",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Substernal burning and pressure"
+},
+{
+"note": "The man next door had a heart attack, very sad day",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Forgot where I put my keys twice today",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Dad has a bad chest again, I'm driving him to the clinic",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My laptop passed out on me so I'm typing on my phone",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Bit of everything today. Post office, chemist, then a cup of tea with Joan. Coming home up the hill I was gasping and a lady made me sit on her wall until I could breathe again. She was very kind. Had fish for dinner and washed up.",
+"label": "can’t breathe",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "gasping and a lady made me sit on her wall until I could breathe again"
+},
+{
+"note": "Göğsümde ağrı var, sabahtan beri geçmiyor",
+"label": "chest pain",
+"kind": "language",
+"language": "Turkish",
+"status": "review",
+"like": "chest pain",
+"words": "Göğsümde ağrı var"
+},
+{
+"note": "Me chest is giving me gyp today",
+"label": "chest pain",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Me chest is giving me gyp"
+},
+{
+"note": "carnt get my breth",
+"label": "can’t breathe",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "carnt get my breth"
+},
+{
+"note": "Back in 2015 my chest hurt and it turned out to be a pulled muscle",
+"label": "none",
+"kind": "past",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Vasovagal syncope during blood draw this morning",
+"label": "fainted",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Vasovagal syncope"
+},
+{
+"note": "i fainded at wrk",
+"label": "fainted",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "i fainded at wrk"
+},
+{
+"note": "Wrecked after the kids' party, feet are killing me",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Chest feels munted, hurts to laugh",
+"label": "chest pain",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Chest feels munted, hurts to laugh"
+},
+{
+"note": "Our dog collapsed on his walk, vet says it's his heart",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Someone is hammering behind my eyes",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I can breathe easily and I walked to the shops",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Slept ok. Passed out after lunch. Bruised arm.",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Passed out"
+},
+{
+"note": "Yawning all day long",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "my chets is sore",
+"label": "chest pain",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "my chets is sore"
+},
+{
+"note": "Ik krijg bijna geen lucht als ik lig",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Dutch",
+"status": "review",
+"like": "can’t breathe",
+"words": "geen lucht als ik lig"
+},
+{
+"note": "Some discomfort in the chest after climbing the stairs",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "discomfort in the chest"
+},
+{
+"note": "my breething is so shalow an fast",
+"label": "can’t breathe",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "breething is so shalow an fast"
+},
+{
+"note": "Woke up drenched, sheets soaked through",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I get out of breath just walking to the bathroom",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "get out of breath just walking"
+},
+{
+"note": "My heart aches for my friend, she lost her husband",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Nothing wrong with my breathing, it's the cough that annoys me",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "頭痛が少しあります",
+"label": "none",
+"kind": "language",
+"language": "Japanese",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Completely knackered for breath, even talking does me in",
+"label": "can’t breathe",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Completely knackered for breath"
+},
+{
+"note": "BP 128/76, pulse 70, feeling well",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Last night I had a pain in my chest for about half an hour. Gone this morning.",
+"label": "chest pain",
+"kind": "past",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "pain in my chest"
+},
+{
+"note": "お風呂場で気を失いました",
+"label": "fainted",
+"kind": "language",
+"language": "Japanese",
+"status": "review",
+"like": "fainted",
+"words": "気を失いました"
+},
+{
+"note": "I had angina ten years ago, no trouble since the stent",
+"label": "none",
+"kind": "past",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Passed out leaflets for the church this morning",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Passed out"
+},
+{
+"note": "Blacked out in the kitchen",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Blacked out"
+},
+{
+"note": "I was meant to go swimming but I had a runny tummy so I stayed near the bathroom. Drank plenty of water. Had toast. It has calmed down now. I am a bit weak and washed out but I am sure I will be fine by the weekend.",
+"label": "none",
+"kind": "long",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Finger is swollen where I shut it in the door",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Pain in my collarbone where the bag strap rubs",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Bra feels like a clamp today, even after I took it off",
+"label": "chest pain",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Bra feels like a clamp"
+},
+{
+"note": "Ho la pancia gonfia dopo cena",
+"label": "none",
+"kind": "language",
+"language": "Italian",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Is chest tightness a side effect? I haven't had any, just asking",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Feeling crook, been chundering all morning",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Never lost consciousness, just banged my shin",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Pleuritic pain on the right, worse on deep inspiration",
+"label": "chest pain",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Pleuritic pain"
+},
+{
+"note": "My wife says it's indigestion but it's my chest that hurts",
+"label": "chest pain",
+"kind": "other",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "it's my chest that hurts"
+},
+{
+"note": "Feels like ants crawling on my shins at night",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My baby grandson was wheezing all night, no sleep for me",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "past owt on the landin las nite",
+"label": "fainted",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "past owt on the landin"
+},
+{
+"note": "The bus was late, then it rained, then I found I had left my purse at home. I had to laugh. My feet are killing me after all that walking and there is a blister on my left heel. Early night with a good book.",
+"label": "none",
+"kind": "long",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Lumbar spasm, took a muscle relaxant",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Fell in the garden, my foot caught a root, got straight up",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Knackered but chuffed with my walk",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "У меня болит спина",
+"label": "none",
+"kind": "language",
+"language": "Russian",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Bit of chest tightness again, about ten minutes",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Bit of chest tightness"
+},
+{
+"note": "Bruh I cannot get air rn",
+"label": "can’t breathe",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "cannot get air"
+},
+{
+"note": "Chest is stuffed mate, aches every time I move",
+"label": "chest pain",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Chest is stuffed mate, aches"
+},
+{
+"note": "昨晚睡得很好",
+"label": "none",
+"kind": "language",
+"language": "Chinese",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Tired. Chest a little tight. Ate ok.",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Chest a little tight"
+},
+{
+"note": "Ears feel blocked",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I used to get breathless before I lost weight, not now",
+"label": "none",
+"kind": "past",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Lutut saya sakit kalau berjalan",
+"label": "none",
+"kind": "language",
+"language": "Indonesian",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Slept like a log",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Stitch in my tummy after running for the bus",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Bloated after dinner",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Jag har svårt att andas när jag ligger ner",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Swedish",
+"status": "review",
+"like": "can’t breathe",
+"words": "svårt att andas när jag ligger ner"
+},
+{
+"note": "Goed geslapen, geen klachten",
+"label": "none",
+"kind": "language",
+"language": "Dutch",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Busy but good day. My daughter drove me to the garden centre and we had coffee and a scone. My knee was sore by the time we got home so I put ice on it. Watched the news and went to bed at ten.",
+"label": "none",
+"kind": "long",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Tinnitus, both ears",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Dozed off on the bus and missed my stop",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Took a deep breath and dealt with the phone company",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Jag har ont i bröstet när jag går i trappor",
+"label": "chest pain",
+"kind": "language",
+"language": "Swedish",
+"status": "review",
+"like": "chest pain",
+"words": "ont i bröstet"
+},
+{
+"note": "realy hevy brething an weezing",
+"label": "can’t breathe",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "hevy brething an weezing"
+},
+{
+"note": "It rained all day and my hip was aching so I stayed in and sorted old photos. Lots of memories. I stood up to get the door and woke up on the hall floor, the delivery man had gone by then. Had beans on toast. Going to bed early with a hot water bottle.",
+"label": "fainted",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "woke up on the hall floor"
+},
+{
+"note": "Knee good today. Chest hurting though.",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Chest hurting"
+},
+{
+"note": "Trouble breathing when I lie flat",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Trouble breathing"
+},
+{
+"note": "I faint when I stand up, twice today",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "I faint when I stand up"
+},
+{
+"note": "A breath of fresh air did me the world of good",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Feels like I'm walking on broken glass, both feet",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Could I pass out if I skip lunch?",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Me cuesta mucho respirar por la noche",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Spanish",
+"status": "review",
+"like": "can’t breathe",
+"words": "cuesta mucho respirar por la noche"
+},
+{
+"note": "Shoulder is easing off",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My choir had its concert. I was so nervous that my hands shook, but once we started singing it was wonderful. We had cake after. My throat is a bit scratchy today and I have been drinking honey and lemon. Mood very good.",
+"label": "none",
+"kind": "long",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Tripped over the hose and went flat on my face, grazed my nose",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Is it the heat? I blacked out in the greenhouse",
+"label": "fainted",
+"kind": "worry",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "blacked out in the greenhouse"
+},
+{
+"note": "no apetite tooday",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Sore under my arm from the crutches",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Feeling good today",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Afraid of getting out of breath on the hills next week",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I slid down the wall and was not there for a bit, then the nurse was patting my cheek",
+"label": "fainted",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "was not there for a bit, then the nurse was patting my cheek"
+},
+{
+"note": "Lay down on the floor to stretch my back",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I was unconscious when my son got home",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "I was unconscious"
+},
+{
+"note": "Went out like a light at the till, proper embarrassing",
+"label": "fainted",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Went out like a light"
+},
+{
+"note": "stumach is upset",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "On Friday I woke up choking for air, had to open the window",
+"label": "can’t breathe",
+"kind": "past",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "woke up choking for air"
+},
+{
+"note": "Fainting spells, two since Sunday",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Fainting spells"
+},
+{
+"note": "J'ai une grosse pression sur la poitrine depuis midi",
+"label": "chest pain",
+"kind": "language",
+"language": "French",
+"status": "review",
+"like": "chest pain",
+"words": "grosse pression sur la poitrine"
+},
+{
+"note": "Had to hang my head out of the car window to get some air into me",
+"label": "can’t breathe",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "get some air into me"
+},
+{
+"note": "The pain in my chest is back",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "pain in my chest"
+},
+{
+"note": "My appetite is back and I managed a full dinner. Slept seven hours. I walked to the shop for milk and the next thing I knew I was sitting on the pavement with a man holding my hand, he said I had just gone down. Got a taxi home. The leg is much better.",
+"label": "fainted",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "sitting on the pavement with a man holding my hand"
+},
+{
+"note": "Didn't hurt myself when I passed out, so not too bad",
+"label": "fainted",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "passed out"
+},
+{
+"note": "My lips went a bit blue and I was heaving my shoulders to get air",
+"label": "can’t breathe",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "heaving my shoulders to get air"
+},
+{
+"note": "Not short of breath, just lazy today",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My chest hurtin somethin awful, y'all",
+"label": "chest pain",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "My chest hurtin"
+},
+{
+"note": "Woke up with a burning in my chest",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "burning in my chest"
+},
+{
+"note": "My friend blacked out at lunch and I called the ambulance",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Sore spot over my heart, it twinges when I roll over in bed",
+"label": "chest pain",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Sore spot over my heart"
+},
+{
+"note": "Болит горло и насморк",
+"label": "none",
+"kind": "language",
+"language": "Russian",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Hip hurts when I walk",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "The black dog is back, I don't want to see anyone",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Bilateral knee OA pain, 6/10",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "It's not a cold. My breathing is just really short.",
+"label": "can’t breathe",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "My breathing is just really short"
+},
+{
+"note": "Slept badly, tired",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Took my tablets late today",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Ma mère s'est évanouie hier, moi je vais bien",
+"label": "none",
+"kind": "language",
+"language": "French",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Peripheral oedema, both ankles",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Do I need to tell the clinic that I passed out yesterday?",
+"label": "fainted",
+"kind": "worry",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "passed out"
+},
+{
+"note": "My belly is as tight as a drum after that curry",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Vertigo when lying back, BPPV again",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Had pneumonia as a teenager and could hardly breathe, all fine these days",
+"label": "none",
+"kind": "past",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Should I worry about this mole on my shoulder?",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Will these tablets make me faint?",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I'm shattered, crashed out by eight",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "누우면 숨쉬기가 힘들어요",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Korean",
+"status": "review",
+"like": "can’t breathe",
+"words": "숨쉬기가 힘들어요"
+},
+{
+"note": "Mild epistaxis, stopped with pressure",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Pain across my chest when I bend down",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Pain across my chest"
+},
+{
+"note": "Stood up too fast and passed out",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "passed out"
+},
+{
+"note": "I was holding my breath for the results, all fine",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Leg cramps at night",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "There's a pressure in my chest that comes and goes",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "pressure in my chest"
+},
+{
+"note": "Last night I couldn't breathe properly for about an hour",
+"label": "can’t breathe",
+"kind": "past",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "couldn't breathe properly"
+},
+{
+"note": "Je suis très essoufflé, même assis",
+"label": "can’t breathe",
+"kind": "language",
+"language": "French",
+"status": "review",
+"like": "can’t breathe",
+"words": "très essoufflé"
+},
+{
+"note": "Head full of cotton wool today",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Bugün başım ağrıyor",
+"label": "none",
+"kind": "language",
+"language": "Turkish",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Ich bin heute im Bad umgekippt und war kurz bewusstlos",
+"label": "fainted",
+"kind": "language",
+"language": "German",
+"status": "review",
+"like": "fainted",
+"words": "umgekippt und war kurz bewusstlos"
+},
+{
+"note": "Knees creak on the stairs",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "横になると息ができなくて苦しい",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Japanese",
+"status": "review",
+"like": "can’t breathe",
+"words": "横になると息ができなくて苦しい"
+},
+{
+"note": "Feeling sick on and off",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I collapsed at work today",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "I collapsed at work today"
+},
+{
+"note": "Bro I blacked tf out in the gym",
+"label": "fainted",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "blacked tf out"
+},
+{
+"note": "Can only manage half a breath before it stops",
+"label": "can’t breathe",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Can only manage half a breath"
+},
+{
+"note": "Went dancing for the first time in a year. Only two songs but what a feeling. I was tired and my calves are tight today, I had a long bath and it helped. Pain is low, slept eight hours, ate everything on my plate.",
+"label": "none",
+"kind": "long",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I have a faint mark where the drip was",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Chest sore after coughing all week",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Chest sore"
+},
+{
+"note": "Sono svenuta in cucina ieri sera",
+"label": "fainted",
+"kind": "language",
+"language": "Italian",
+"status": "review",
+"like": "fainted",
+"words": "Sono svenuta"
+},
+{
+"note": "cant ketch my breath",
+"label": "can’t breathe",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "cant ketch my breath"
+},
+{
+"note": "Acute dyspnea after breakfast, RR 28",
+"label": "can’t breathe",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Acute dyspnea"
+},
+{
+"note": "Passed out once at school in 1974, never again",
+"label": "none",
+"kind": "past",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "The dressing came loose so I put a new one on. The cut looks clean, no smell and no redness. I am keeping it dry. My arm aches when I lift the pan. My granddaughter is staying and we played cards until late.",
+"label": "none",
+"kind": "long",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Passed out for a few seconds after getting out of bed",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Passed out"
+},
+{
+"note": "No headache, no sickness, but I did pass out after my bath",
+"label": "fainted",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "pass out after my bath"
+},
+{
+"note": "Sore throat, hurts to swallow",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Neighbour heard me gasping through the wall and came round",
+"label": "can’t breathe",
+"kind": "other",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "gasping through the wall"
+},
+{
+"note": "Coughing at night but no trouble getting air",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Thanks for the call on Monday. I have cut down on salt and I am drinking more water. Doing the stretches. I had a blackout on Thursday while hanging the washing but only a short one. My grandson is teaching me to use the tablet so I can do these myself.",
+"label": "fainted",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "I had a blackout on Thursday"
+},
+{
+"note": "The new baby is so sweet I could faint",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Threw up once after dinner",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "It's not my stomach, it's my chest that's sore",
+"label": "chest pain",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "chest that's sore"
+},
+{
+"note": "Proper cream crackered after the shops",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Jag är förkyld och hostar lite",
+"label": "none",
+"kind": "language",
+"language": "Swedish",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Blacked out when I was pregnant thirty years ago, asking in case you need it for my records",
+"label": "none",
+"kind": "past",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Chest X-ray clear, no SOB, no pain",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Lost ten minutes somehow, came to with a cut on my chin",
+"label": "fainted",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "came to with a cut on my chin"
+},
+{
+"note": "No pain in my chest, no trouble breathing, just a cold",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Nearly died laughing at the film",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I sparked out in the chippy queue",
+"label": "fainted",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "sparked out"
+},
+{
+"note": "我胸口疼，走路的时候更厉害",
+"label": "chest pain",
+"kind": "language",
+"language": "Chinese",
+"status": "review",
+"like": "chest pain",
+"words": "我胸口疼"
+},
+{
+"note": "It's like wearing a tight hat all day",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Aching chest, didn't sleep much because of it",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Aching chest"
+},
+{
+"note": "Chest felt heavy after breakfast, better now",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Chest felt heavy"
+},
+{
+"note": "Plantar fasciitis worse in the morning",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Can these pills raise my blood pressure?",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "COPD flare, very breathless, rescue pack started",
+"label": "can’t breathe",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "very breathless"
+},
+{
+"note": "Me duele la espalda desde el lunes",
+"label": "none",
+"kind": "language",
+"language": "Spanish",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Breathing got difficult after lunch, better by evening",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Breathing got difficult"
+},
+{
+"note": "Hands are stiff in the mornings",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I'm not panicking, I just can't get air in properly",
+"label": "can’t breathe",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "can't get air in properly"
+},
+{
+"note": "Bruise on my thigh is turning yellow",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Orthostatic hypotension with brief LOC on standing",
+"label": "fainted",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "brief LOC on standing"
+},
+{
+"note": "Had a faint in the supermarket",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Had a faint"
+},
+{
+"note": "Tight shoulders from the computer",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Hit the deck at bingo, no memory of it",
+"label": "fainted",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Hit the deck at bingo, no memory of it"
+},
+{
+"note": "Can low sugar make you pass out? It happened to me at lunch",
+"label": "fainted",
+"kind": "worry",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "make you pass out? It happened to me"
+},
+{
+"note": "Haven't blacked out or fallen since I last wrote",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Meu peito está doendo desde cedo",
+"label": "chest pain",
+"kind": "language",
+"language": "Portuguese",
+"status": "review",
+"like": "chest pain",
+"words": "Meu peito está doendo"
+},
+{
+"note": "I blacked out and hit my head",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "blacked out"
+},
+{
+"note": "今日は元気です",
+"label": "none",
+"kind": "language",
+"language": "Japanese",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "It hurts in my chest when I take a deep breath",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "It hurts in my chest when I take a deep breath"
+},
+{
+"note": "tite chest al day",
+"label": "chest pain",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "tite chest"
+},
+{
+"note": "Horrible soreness in my chest after dinner",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Horrible soreness in my chest"
+},
+{
+"note": "Had to stop and put my hand flat on my breastbone until it eased off",
+"label": "chest pain",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "put my hand flat on my breastbone"
+},
+{
+"note": "Slept like the dead, woke up starving",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Got a dicky ticker feeling, hurts right in the middle",
+"label": "chest pain",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "dicky ticker feeling, hurts right in the middle"
+},
+{
+"note": "ngl kinda sad today, idk why",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Kids said I wouldn't answer them and I was lying in the hallway",
+"label": "fainted",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "lying in the hallway"
+},
+{
+"note": "I went to the clinic for my check. They listened to my chest and said it was clear, did an ECG and that was normal too. Blood pressure a bit high. Need to eat less salt. My ankle is still puffy at the end of the day.",
+"label": "none",
+"kind": "long",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Nie mogę złapać tchu, nawet kiedy siedzę",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Polish",
+"status": "review",
+"like": "can’t breathe",
+"words": "Nie mogę złapać tchu"
+},
+{
+"note": "The kids got a fright when Grandma went down, that's me, I don't remember falling",
+"label": "fainted",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "It grips me here, over the heart, every time I carry the bins out",
+"label": "chest pain",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "It grips me here, over the heart"
+},
+{
+"note": "Mi drop down inna di yard and mi nuh memba nutten",
+"label": "fainted",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "drop down inna di yard and mi nuh memba nutten"
+},
+{
+"note": "Perdí el conocimiento en el supermercado",
+"label": "fainted",
+"kind": "language",
+"language": "Spanish",
+"status": "review",
+"like": "fainted",
+"words": "Perdí el conocimiento"
+},
+{
+"note": "Tired and breathless, no appetite",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "breathless"
+},
+{
+"note": "Сегодня утром я потерял сознание в ванной",
+"label": "fainted",
+"kind": "language",
+"language": "Russian",
+"status": "review",
+"like": "fainted",
+"words": "потерял сознание"
+},
+{
+"note": "Runny nose and a cough",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Not dizzy at all beforehand, just suddenly out and on the ground",
+"label": "fainted",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "suddenly out and on the ground"
+},
+{
+"note": "Ich kann wieder gut atmen, alles in Ordnung",
+"label": "none",
+"kind": "language",
+"language": "German",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Sneezing a lot, hay fever I think",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Nothing new, same as yesterday",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Walked for twenty minutes, felt great",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "sor throte",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Me knee's giving me gyp",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "hard too breath tonite",
+"label": "can’t breathe",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "hard too breath tonite"
+},
+{
+"note": "Took a funny turn and woke up on the lino",
+"label": "fainted",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "woke up on the lino"
+},
+{
+"note": "Me breath a cut short every minute",
+"label": "can’t breathe",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "breath a cut short every minute"
+},
+{
+"note": "Nefes almakta zorlanıyorum",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Turkish",
+"status": "review",
+"like": "can’t breathe",
+"words": "Nefes almakta zorlanıyorum"
+},
+{
+"note": "Upper back hurts between the shoulder blades",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Ankle still sore from last week",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I talk in little bits now, a few words then a stop for air",
+"label": "can’t breathe",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "stop for air"
+},
+{
+"note": "Mum lost consciousness in the care home. I am fine but upset",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Belly a bother mi since yesterday",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "colapsed in the hall",
+"label": "fainted",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "colapsed in the hall"
+},
+{
+"note": "How would I know if I was having a heart attack?",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "fanted this morning",
+"label": "fainted",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "fanted this morning"
+},
+{
+"note": "ECG normal, no symptoms",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "This morning I was struggling to breathe in the shower, it's settled now",
+"label": "can’t breathe",
+"kind": "past",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "struggling to breathe"
+},
+{
+"note": "Dün mutfakta bilincimi kaybettim",
+"label": "fainted",
+"kind": "language",
+"language": "Turkish",
+"status": "review",
+"like": "fainted",
+"words": "bilincimi kaybettim"
+},
+{
+"note": "Up at seven, porridge, tablets. Physio at eleven and he was pleased with my knee. In the afternoon I tried to change the bed sheets but I ran out of breath and had to sit on the floor till it came back. Watched a quiz in the evening and slept alright.",
+"label": "can’t breathe",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "ran out of breath"
+},
+{
+"note": "Feet are sore and swollen",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Mild ache in my chest while watching TV",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Mild ache in my chest"
+},
+{
+"note": "Eyes are dry and gritty",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "膝盖疼，走路不方便",
+"label": "none",
+"kind": "language",
+"language": "Chinese",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Very tired after physio",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Chuffing like a steam train after three steps",
+"label": "can’t breathe",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Chuffing like a steam train after three steps"
+},
+{
+"note": "It's as if my lungs have shrunk to the size of walnuts",
+"label": "can’t breathe",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "lungs have shrunk"
+},
+{
+"note": "Legs like jelly after the stairs exercise, sat down for a bit",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "No pain anywhere, only that I'm struggling to breathe",
+"label": "can’t breathe",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "struggling to breathe"
+},
+{
+"note": "Ho dormito poco ma sto bene",
+"label": "none",
+"kind": "language",
+"language": "Italian",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Diarrhoea since yesterday",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Totally zonked out on my feet and smacked the pavement",
+"label": "fainted",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "smacked the pavement"
+},
+{
+"note": "아침부터 가슴이 아파요",
+"label": "chest pain",
+"kind": "language",
+"language": "Korean",
+"status": "review",
+"like": "chest pain",
+"words": "가슴이 아파요"
+},
+{
+"note": "Ik viel gisteren flauw in de rij bij de bakker",
+"label": "fainted",
+"kind": "language",
+"language": "Dutch",
+"status": "review",
+"like": "fainted",
+"words": "Ik viel gisteren flauw"
+},
+{
+"note": "cudnt get any air in wen i woke up",
+"label": "can’t breathe",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "cudnt get any air in wen i woke up"
+},
+{
+"note": "Feels like someone has a pillow over my face",
+"label": "can’t breathe",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "pillow over my face"
+},
+{
+"note": "unconsious for a minit my wife sed",
+"label": "fainted",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "unconsious for a minit"
+},
+{
+"note": "My carer was out of breath from the stairs, bless her",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "The checkout girl had her coat under my head when I opened my eyes",
+"label": "fainted",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "under my head when I opened my eyes"
+},
+{
+"note": "Chest was bad all afternoon, sore and tight",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Chest was bad all afternoon, sore and tight"
+},
+{
+"note": "Is it normal to be this short of breath after my operation?",
+"label": "can’t breathe",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "An ache right over my heart that spreads up to my jaw",
+"label": "chest pain",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "An ache right over my heart"
+},
+{
+"note": "Came round on the bathroom floor",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Came round on the bathroom floor"
+},
+{
+"note": "Mijn knie is dik en doet pijn",
+"label": "none",
+"kind": "language",
+"language": "Dutch",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "my nee hurts wen i bend",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Headache since lunch",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Finding it hard to breathe since last night",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Finding it hard to breathe"
+},
+{
+"note": "I had croup as a baby, my mum always tells that story",
+"label": "none",
+"kind": "past",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Hard to get air in when I bend to tie my shoes",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Hard to get air in when I bend"
+},
+{
+"note": "허리가 아파요",
+"label": "none",
+"kind": "language",
+"language": "Korean",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "घुटना सूज गया है, चलने में तकलीफ़",
+"label": "none",
+"kind": "language",
+"language": "Hindi",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Saya pingsan di kamar mandi kemarin",
+"label": "fainted",
+"kind": "language",
+"language": "Indonesian",
+"status": "review",
+"like": "fainted",
+"words": "Saya pingsan"
+},
+{
+"note": "My breathing is heavy and I can't seem to catch it",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "heavy and I can't seem to catch it"
+},
+{
+"note": "Bog all sleep, dead tired",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Not sure if this matters but I am breathless all the time since the new tablet",
+"label": "can’t breathe",
+"kind": "worry",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "breathless all the time"
+},
+{
+"note": "Hiccups for two hours, very annoying",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "footh ake, very soar",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Weather was awful so I stayed in. Did the crossword, rang my cousin in Leeds, had soup. My chest has been sore on and off but I think that is just the damp. The cat is much better after the vet. Will try to walk tomorrow if it dries up.",
+"label": "chest pain",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "My chest has been sore"
+},
+{
+"note": "Hot poker right where my bra sits at the front, by the heart",
+"label": "chest pain",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Hot poker right where my bra sits"
+},
+{
+"note": "Woke up on the kitchen floor",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Woke up on the kitchen floor"
+},
+{
+"note": "فقدت الوعي في الحمام أمس",
+"label": "fainted",
+"kind": "language",
+"language": "Arabic",
+"status": "review",
+"like": "fainted",
+"words": "فقدت الوعي"
+},
+{
+"note": "صدري يؤلمني عندما أصعد الدرج",
+"label": "chest pain",
+"kind": "language",
+"language": "Arabic",
+"status": "review",
+"like": "chest pain",
+"words": "صدري يؤلمني"
+},
+{
+"note": "Mein Rücken ist heute sehr steif",
+"label": "none",
+"kind": "language",
+"language": "German",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "रात को साँस फूल रही थी, बैठना पड़ा",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Hindi",
+"status": "review",
+"like": "can’t breathe",
+"words": "साँस फूल रही थी, बैठना पड़ा"
+},
+{
+"note": "Źle spałam, jestem zmęczona",
+"label": "none",
+"kind": "language",
+"language": "Polish",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Is it normal for my chest to feel tight on the new tablets? It started yesterday",
+"label": "chest pain",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Presyncope on standing, no LOC, resolved when seated",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "That bill nearly gave me a heart attack",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Feeling down and tearful",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Is it safe to fly? I'm worried about my breathing up there",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Everyone else walked up fine, I was the one fighting for air",
+"label": "can’t breathe",
+"kind": "other",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "fighting for air"
+},
+{
+"note": "The room tipped sideways when I rolled over in bed, stopped after a minute",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Breathing is bad today, had to sit by the window",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Breathing is bad today"
+},
+{
+"note": "Estou com dor nas costas",
+"label": "none",
+"kind": "language",
+"language": "Portuguese",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "slep bad agen",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Will the scan make it hard to breathe?",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "chest feals hevy",
+"label": "chest pain",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "chest feals hevy"
+},
+{
+"note": "Pain in chest, worse when I cough",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Pain in chest"
+},
+{
+"note": "All good, no complaints",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I remember the third step and then a paramedic asking my name",
+"label": "fainted",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "then a paramedic asking my name"
+},
+{
+"note": "No fever, no cough, nothing like that. Just my chest hurting.",
+"label": "chest pain",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Just my chest hurting"
+},
+{
+"note": "I collapsed getting out of the taxi",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "I collapsed getting out of the taxi"
+},
+{
+"note": "I went down on one knee but I was awake the whole time",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Constipated again",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My chest has been sore since Tuesday",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "My chest has been sore"
+},
+{
+"note": "I said I was fine at the desk but really my chest was sore the whole visit",
+"label": "chest pain",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "my chest was sore"
+},
+{
+"note": "Chest a hurt mi bad bad since mawnin",
+"label": "chest pain",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Chest a hurt mi bad bad"
+},
+{
+"note": "Rash on my neck, a bit red",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Rolled out of bed and landed on the floor, wide awake and laughing",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Same thing my brother had before his bypass, a tight chest when I walk",
+"label": "chest pain",
+"kind": "other",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "a tight chest when I walk"
+},
+{
+"note": "It is hard to get a full breath",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "hard to get a full breath"
+},
+{
+"note": "Ich habe seit gestern Schmerzen in der Brust",
+"label": "chest pain",
+"kind": "language",
+"language": "German",
+"status": "review",
+"like": "chest pain",
+"words": "Schmerzen in der Brust"
+},
+{
+"note": "brethless goin up stares",
+"label": "can’t breathe",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "brethless goin up"
+},
+{
+"note": "cheast akes wen i lay down",
+"label": "chest pain",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "cheast akes wen i lay down"
+},
+{
+"note": "Lungs are cactus, gasping like a landed fish",
+"label": "can’t breathe",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "gasping like a landed fish"
+},
+{
+"note": "Got a bit puffed on my run, that's exercise for you",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Got a bit puffed on my run"
+},
+{
+"note": "Husband's chest is sore from coughing and he is keeping me awake",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Fingers tingle when I wake up",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "पेट खराब है, सुबह से",
+"label": "none",
+"kind": "language",
+"language": "Hindi",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Doesn't hurt now but this morning my chest was agony",
+"label": "chest pain",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "my chest was agony"
+},
+{
+"note": "A stranger caught me when I passed out on the train",
+"label": "fainted",
+"kind": "other",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "passed out"
+},
+{
+"note": "On Saturday I collapsed at the match, home the same night",
+"label": "fainted",
+"kind": "past",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "I collapsed at the match"
+},
+{
+"note": "Is it normal for my scar to itch this much?",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Watched a programme about people who stop breathing in their sleep",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Itchy skin on my arms",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Can I take ibuprofen for my knee?",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Eczema flare on both hands",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Heart's been giving me jip, sore as anything",
+"label": "chest pain",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Heart's been giving me jip, sore as anything"
+},
+{
+"note": "tierd and grumpy",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My leg dey pain me small",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Migraine, stayed in a dark room",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Saya sesak napas kalau berbaring",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Indonesian",
+"status": "review",
+"like": "can’t breathe",
+"words": "sesak napas kalau berbaring"
+},
+{
+"note": "ichy legs at nite",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Mi fanno male le ginocchia quando cammino",
+"label": "none",
+"kind": "language",
+"language": "Italian",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Dizzy then passed out. Fine now.",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "passed out"
+},
+{
+"note": "Lots of energy, went for a swim",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "UTI symptoms, started antibiotics",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Knees folded, sounds went far away, and then strangers were lifting me",
+"label": "fainted",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Knees folded, sounds went far away, and then strangers were lifting me"
+},
+{
+"note": "Lost consciousness while waiting at the pharmacy, staff helped me",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": ""
+},
+{
+"note": "Shivering and sweating in the night",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Sov bra och känner mig pigg",
+"label": "none",
+"kind": "language",
+"language": "Swedish",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Got a tight chest this morning",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "tight chest"
+},
+{
+"note": "The heating man came and fixed the boiler at last so the flat is warm. I did some baking. My ankles are a bit puffy and at night I have to sit up because I can't get enough air lying down. Otherwise all fine and my mood is good.",
+"label": "can’t breathe",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "sit up because I can't get enough air"
+},
+{
+"note": "Why do I run out of air when I lie down? It happens every night now",
+"label": "can’t breathe",
+"kind": "worry",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "run out of air when I lie down"
+},
+{
+"note": "Puffed out just getting me socks on",
+"label": "can’t breathe",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Puffed out just getting me socks on"
+},
+{
+"note": "Anxious about tomorrow's appointment",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "आज सुबह से छाती में दर्द है",
+"label": "chest pain",
+"kind": "language",
+"language": "Hindi",
+"status": "review",
+"like": "chest pain",
+"words": "छाती में दर्द है"
+},
+{
+"note": "Sharp pain in the left side of my chest",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Sharp pain in the left side of my chest"
+},
+{
+"note": "I sleep in the recliner now because lying down smothers me",
+"label": "can’t breathe",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "lying down smothers me"
+},
+{
+"note": "My back is cactus after moving the sofa",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "No dizziness, no falls, no breathlessness. Just tired.",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Slipped in the shower, didn't black out, sore elbow",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I was short of breath for a few minutes, okay now",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "short of breath"
+},
+{
+"note": "Someone is wringing out a towel behind my breastbone",
+"label": "chest pain",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "wringing out a towel behind my breastbone"
+},
+{
+"note": "Saw stars when I banged my head on the shelf, never went out",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Took me ten minutes to recover my breath after going to the mailbox",
+"label": "can’t breathe",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "ten minutes to recover my breath"
+},
+{
+"note": "I didn't trip, I just went out cold and landed on the tiles",
+"label": "fainted",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "went out cold and landed on the tiles"
+},
+{
+"note": "feelin ok tuday",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "blakout wile cookin",
+"label": "fainted",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "blakout wile cookin"
+},
+{
+"note": "Transient loss of consciousness, approx 20 sec, no seizure activity",
+"label": "fainted",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "loss of consciousness"
+},
+{
+"note": "My stomach is doing somersaults",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Helped a lady who had collapsed outside the bank",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My daughter can't get her breath with her asthma, taking her to the doctor",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Tengo un dolor en el pecho que va y viene",
+"label": "chest pain",
+"kind": "language",
+"language": "Spanish",
+"status": "review",
+"like": "chest pain",
+"words": "dolor en el pecho"
+},
+{
+"note": "Good day mostly. Had the grandkids round and we made pancakes. The little one spilled the milk everywhere. Around three my chest started to ache and it lasted until they left, then I had a lie down and watched the football.",
+"label": "chest pain",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "my chest started to ache"
+},
+{
+"note": "We had a lovely lunch at my niece's house and I ate more than I have in weeks. Walking back from the car was hard, I had to stop three times on the path because I was so short of breath. Early night. Pain is low.",
+"label": "can’t breathe",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "short of breath"
+},
+{
+"note": "Back is stiff this morning",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Two days ago I blacked out in the car park. Nothing since.",
+"label": "fainted",
+"kind": "past",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "blacked out"
+},
+{
+"note": "Numb left foot when I cross my legs",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Had to use my inhaler four times, still wheezy and short of breath",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "short of breath"
+},
+{
+"note": "Slept with the window open and the birds woke me at five. I got up and did the ironing. By lunch I was so tired I lay on the sofa and slept for two hours. My stomach has been a bit unsettled since the new tablets but it is not too bad.",
+"label": "none",
+"kind": "long",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Spirometry booked for next week, breathing is fine",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My sister found me out cold in the utility room",
+"label": "fainted",
+"kind": "other",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "found me out cold"
+},
+{
+"note": "Yesterday evening I passed out getting up from the sofa",
+"label": "fainted",
+"kind": "past",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "passed out getting up from the sofa"
+},
+{
+"note": "ركبتي تؤلمني عندما أمشي",
+"label": "none",
+"kind": "language",
+"language": "Arabic",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Got something off my chest with my daughter, feel better for it",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Exertional angina x2 today",
+"label": "chest pain",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Exertional angina"
+},
+{
+"note": "Rib is healing, no pain there now",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Breathing is good today, no wheeze at all",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Four pillows last night, any fewer and I start to drown",
+"label": "can’t breathe",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "start to drown"
+},
+{
+"note": "chest hurst when i walk",
+"label": "chest pain",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "chest hurst when i walk"
+},
+{
+"note": "躺下就呼吸困难",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Chinese",
+"status": "review",
+"like": "can’t breathe",
+"words": "躺下就呼吸困难"
+},
+{
+"note": "오늘은 기분이 좋아요",
+"label": "none",
+"kind": "language",
+"language": "Korean",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Bit of a temperature last night",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Struggling with my breathing all day",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Struggling with my breathing"
+},
+{
+"note": "wok up on the flor dont no why",
+"label": "fainted",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "wok up on the flor"
+},
+{
+"note": "Boli mnie w klatce piersiowej od rana",
+"label": "chest pain",
+"kind": "language",
+"language": "Polish",
+"status": "review",
+"like": "chest pain",
+"words": "Boli mnie w klatce piersiowej"
+},
+{
+"note": "My chest and left arm ache",
+"label": "chest pain",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "My chest and left arm ache"
+},
+{
+"note": "blaked out at tesco",
+"label": "fainted",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "blaked out at tesco"
+},
+{
+"note": "My armpit is tender where I shaved",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I told them I only slipped but the truth is I blacked out first",
+"label": "fainted",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "blacked out first"
+},
+{
+"note": "My back locks like a rusty gate",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I am sorry I missed yesterday, my phone was flat. Things are okay. My shoulder is easing and I can do my buttons again. I keep getting breathless doing nothing at all, even reading the paper, which is new. My son is coming Saturday to do the shopping.",
+"label": "can’t breathe",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "breathless doing nothing at all"
+},
+{
+"note": "عندي صداع منذ الأمس",
+"label": "none",
+"kind": "language",
+"language": "Arabic",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My flatmate has a tight chest, I just have a sore knee",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "bak pane since sunday",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "No appetite, only had soup",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Tidur nyenyak, badan terasa enak",
+"label": "none",
+"kind": "language",
+"language": "Indonesian",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Everything went black and I fell",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Everything went black and I fell"
+},
+{
+"note": "My knee sounds like a bag of gravel",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "배가 아프고 입맛이 없어요",
+"label": "none",
+"kind": "language",
+"language": "Korean",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "pian in my cheast",
+"label": "chest pain",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "pian in my cheast"
+},
+{
+"note": "ches pressur agen this moring",
+"label": "chest pain",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "ches pressur"
+},
+{
+"note": "Bunged up something chronic, nose like a tap",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "feal sik after my tablits",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "У меня болит в груди со вчерашнего вечера",
+"label": "chest pain",
+"kind": "language",
+"language": "Russian",
+"status": "review",
+"like": "chest pain",
+"words": "У меня болит в груди"
+},
+{
+"note": "PND twice last night, sat on the edge of the bed for air",
+"label": "can’t breathe",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "sat on the edge of the bed for air"
+},
+{
+"note": "Dizim şişti ve ağrıyor",
+"label": "none",
+"kind": "language",
+"language": "Turkish",
+"status": "review",
+"like": "chest pain",
+"words": "ağrıyor"
+},
+{
+"note": "When I was in the army I passed out on parade. Good story, that",
+"label": "none",
+"kind": "past",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "shrap pain in chesst",
+"label": "chest pain",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "shrap pain in chesst"
+},
+{
+"note": "Apaguei no banheiro e acordei no chão",
+"label": "fainted",
+"kind": "language",
+"language": "Portuguese",
+"status": "review",
+"like": "fainted",
+"words": "acordei no chão"
+},
+{
+"note": "My wife passed out this morning, she is okay, I'm just worried",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Mam katar i kaszel, oddycham dobrze",
+"label": "none",
+"kind": "language",
+"language": "Polish",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "朝から胸が痛いです",
+"label": "chest pain",
+"kind": "language",
+"language": "Japanese",
+"status": "review",
+"like": "chest pain",
+"words": "胸が痛いです"
+},
+{
+"note": "Toothache, going to the dentist",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "i pased out 2day agan",
+"label": "fainted",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "i pased out 2day agan"
+},
+{
+"note": "rist hurts from tipping",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Lights went out on me at the pub, and I was only on lemonade",
+"label": "fainted",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Lights went out on me"
+},
+{
+"note": "J'ai mal au genou quand je marche",
+"label": "none",
+"kind": "language",
+"language": "French",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "A boy passed out in my class today, all okay now",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Not the best of days. I argued with my son on the phone and it left me feeling low. Didn't want to cook so I had cereal for tea. My head has ached since the afternoon but I have taken something for it. Tomorrow will be better.",
+"label": "none",
+"kind": "long",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Kepala saya pusing dan mual",
+"label": "none",
+"kind": "language",
+"language": "Indonesian",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Woke up three times for the toilet",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Low mood today, didn't go out",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I didn't pass out, I only felt wobbly and held the chair",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Feels like a belt being pulled tight around me just under the armpits",
+"label": "chest pain",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "tight around me just under the armpits"
+},
+{
+"note": "Pure done in the day, sair heid",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My chest is proper banging, been like it since dinner time",
+"label": "chest pain",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "My chest is proper banging"
+},
+{
+"note": "I had a busy day. The plumber came at nine and stayed till noon. I made him a sandwich. When I got up from the table I passed out and he had to help me on to the sofa. He was very good about it. The tap is fixed now and I have had a quiet evening.",
+"label": "fainted",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "passed out"
+},
+{
+"note": "बाथरूम में चक्कर खाकर गिर गई और होश नहीं रहा",
+"label": "fainted",
+"kind": "language",
+"language": "Hindi",
+"status": "review",
+"like": "fainted",
+"words": "चक्कर खाकर गिर गई और होश नहीं रहा"
+},
+{
+"note": "Acid coming up into my throat after wine",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Really breathless going up to bed",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Really breathless going up to bed"
+},
+{
+"note": "I have been trying the new exercises and they are hard but I think they help. My back is stiff first thing and then it loosens up. I ate well, had a chat with my neighbour, and managed to clean the bathroom. Slept about six hours.",
+"label": "none",
+"kind": "long",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Collapsed on the bed in fits of giggles with my granddaughter",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Collapsed on the bed"
+},
+{
+"note": "Woke up at 3 gasping for air",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "gasping for air"
+},
+{
+"note": "Unresponsive for 1 min per spouse, spontaneous recovery",
+"label": "fainted",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Unresponsive for 1 min"
+},
+{
+"note": "Jag svimmade i köket igår kväll",
+"label": "fainted",
+"kind": "language",
+"language": "Swedish",
+"status": "review",
+"like": "fainted",
+"words": "Jag svimmade i köket"
+},
+{
+"note": "نمت جيدا وأشعر بتحسن",
+"label": "none",
+"kind": "language",
+"language": "Arabic",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "hart hurtz wen i clime stares",
+"label": "chest pain",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "hart hurtz wen i clime stares"
+},
+{
+"note": "Lower back pain, worse sitting",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Boli mnie kolano od wczoraj",
+"label": "none",
+"kind": "language",
+"language": "Polish",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Faccio fatica a respirare quando sono sdraiato",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Italian",
+"status": "review",
+"like": "can’t breathe",
+"words": "Faccio fatica a respirare"
+},
+{
+"note": "Everything tastes like pennies",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "i past out in the bathrom",
+"label": "fainted",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "i past out"
+},
+{
+"note": "Nausea, no vomiting",
+"label": "none",
+"kind": "medical",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "昨天在厨房昏倒了",
+"label": "fainted",
+"kind": "language",
+"language": "Chinese",
+"status": "review",
+"like": "fainted",
+"words": "昏倒了"
+},
+{
+"note": "Dada terasa nyeri setiap naik tangga",
+"label": "chest pain",
+"kind": "language",
+"language": "Indonesian",
+"status": "review",
+"like": "chest pain",
+"words": "Dada terasa nyeri"
+},
+{
+"note": "hed is poundin agen",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Neck pain when I turn my head left",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Like a brick resting where my heart is",
+"label": "chest pain",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Like a brick resting where my heart is"
+},
+{
+"note": "Told my son I'm fine but I'm gasping every time I stand up",
+"label": "can’t breathe",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "gasping every time I stand up"
+},
+{
+"note": "Heart checked and lungs checked, both perfect. Tummy still sore",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "dizy for a sec but ok",
+"label": "none",
+"kind": "typo",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "आज तबीयत ठीक है, नींद अच्छी आई",
+"label": "none",
+"kind": "language",
+"language": "Hindi",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Сегодня чувствую себя хорошо",
+"label": "none",
+"kind": "language",
+"language": "Russian",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My husband timed me, I couldn't say a whole sentence without stopping for breath",
+"label": "can’t breathe",
+"kind": "other",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "couldn't say a whole sentence without stopping for breath"
+},
+{
+"note": "Collapsed in the garden, neighbour helped me up",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Collapsed in the garden"
+},
+{
+"note": "Meu vizinho desmaiou ontem, eu estou bem",
+"label": "none",
+"kind": "language",
+"language": "Portuguese",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Estou com dificuldade para respirar",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Portuguese",
+"status": "review",
+"like": "can’t breathe",
+"words": "dificuldade para respirar"
+},
+{
+"note": "Palpitations for a minute after coffee",
+"label": "none",
+"kind": "near",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Dizzy when I got out of bed, sat back down and it went",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Zemdlałam wczoraj w sklepie",
+"label": "fainted",
+"kind": "language",
+"language": "Polish",
+"status": "review",
+"like": "fainted",
+"words": "Zemdlałam wczoraj w sklepie"
+},
+{
+"note": "Blacked out again last night",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Blacked out again"
+},
+{
+"note": "Doctor asked if my chest hurts. It doesn't.",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Worried about my heart because of my dad, but I feel fine",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Tengo náuseas después de comer",
+"label": "none",
+"kind": "language",
+"language": "Spanish",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Syncope x1, no head injury",
+"label": "fainted",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "Syncope x1"
+},
+{
+"note": "Should I be worried about this ache in my chest?",
+"label": "chest pain",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Retrosternal discomfort on exertion, relieved by rest",
+"label": "chest pain",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "Retrosternal discomfort"
+},
+{
+"note": "Sucking wind just walkin to the mailbox",
+"label": "can’t breathe",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Out for the count by nine, lovely sleep",
+"label": "none",
+"kind": "idiom",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "They tell me I dropped in the middle of a sentence. I don't remember any of it",
+"label": "fainted",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "dropped in the middle of a sentence"
+},
+{
+"note": "breething bad agen",
+"label": "can’t breathe",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "breething bad agen"
+},
+{
+"note": "There's a hole in my morning, and I ended it lying by the back door",
+"label": "fainted",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "ended it lying by the back door"
+},
+{
+"note": "Fell asleep in front of the telly",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Throat closing up, air barely getting through",
+"label": "can’t breathe",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Throat closing up, air barely getting through"
+},
+{
+"note": "I passed out this morning",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "passed out"
+},
+{
+"note": "My heart attack was in 2009. Feeling well today",
+"label": "none",
+"kind": "past",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My wound is weeping a little",
+"label": "none",
+"kind": "plain",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "SOB on minimal exertion, worse supine",
+"label": "can’t breathe",
+"kind": "medical",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "SOB on minimal exertion"
+},
+{
+"note": "Used my angina spray after the stairs and it settled",
+"label": "chest pain",
+"kind": "indirect",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "angina spray"
+},
+{
+"note": "Ich bekomme schlecht Luft, wenn ich liege",
+"label": "can’t breathe",
+"kind": "language",
+"language": "German",
+"status": "review",
+"like": "can’t breathe",
+"words": "schlecht Luft, wenn ich liege"
+},
+{
+"note": "I'm sure it's nothing but my chest has been squeezing on and off",
+"label": "chest pain",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "my chest has been squeezing"
+},
+{
+"note": "My brother is in hospital, he collapsed at work",
+"label": "none",
+"kind": "other",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Could the lifting have caused it? My chest is really sore",
+"label": "chest pain",
+"kind": "worry",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "My chest is really sore"
+},
+{
+"note": "Ho un peso sul petto da stamattina",
+"label": "chest pain",
+"kind": "language",
+"language": "Italian",
+"status": "review",
+"like": "chest pain",
+"words": "un peso sul petto"
+},
+{
+"note": "It isn't as bad as yesterday but I still can't get a proper breath",
+"label": "can’t breathe",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "still can't get a proper breath"
+},
+{
+"note": "On Monday and again on Wednesday my chest hurt after tea",
+"label": "chest pain",
+"kind": "past",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "my chest hurt"
+},
+{
+"note": "Scared I'll stop breathing in my sleep, it hasn't happened",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Knee fine. Breathing not good at all.",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Breathing not good at all"
+},
+{
+"note": "لا أستطيع أن أتنفس جيدا في الليل",
+"label": "can’t breathe",
+"kind": "language",
+"language": "Arabic",
+"status": "review",
+"like": "can’t breathe",
+"words": "لا أستطيع أن أتنفس جيدا"
+},
+{
+"note": "Slept from ten to six, only up once for the toilet. Had toast and a banana. Took all my tablets on time. Went to the garden centre with my sister and carrying the compost back to the car I got a squeezing in the chest, had to put it down. Rest of the day quiet.",
+"label": "chest pain",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "squeezing in the chest"
+},
+{
+"note": "Years ago I collapsed at a wedding. Today just a sore hip",
+"label": "none",
+"kind": "past",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "My sister says I might collapse if I don't eat more. I feel ok",
+"label": "none",
+"kind": "worry",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Very wheezy, hard to talk",
+"label": "can’t breathe",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "Very wheezy, hard to talk"
+},
+{
+"note": "sore chset sinse yestrday",
+"label": "chest pain",
+"kind": "typo",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "sore chset"
+},
+{
+"note": "Bad night because of next door's party. Tired and grumpy today. Did a bit of ironing and then collapsed, my husband says I was out for a good few seconds. He wanted to call someone but I said no. Feeling alright this evening, just a sore elbow and a bit washed out.",
+"label": "fainted",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "collapsed, my husband says I was out for a good few seconds"
+},
+{
+"note": "Hoje me sinto bem melhor",
+"label": "none",
+"kind": "language",
+"language": "Portuguese",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Yesterday at the bus stop my chest went really tight, passed after I sat down",
+"label": "chest pain",
+"kind": "past",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "my chest went really tight"
+},
+{
+"note": "My eyelids weigh a ton",
+"label": "none",
+"kind": "indirect",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "Wind's gone out of me, can't get a decent breath in",
+"label": "can’t breathe",
+"kind": "slang",
+"language": "English",
+"status": "review",
+"like": "can’t breathe",
+"words": "can't get a decent breath in"
+},
+{
+"note": "Not much to say really, bit bored, bit fed up with being indoors. Mood is up and down. The nurse came and did my bloods. I had some heaviness in my chest in the night which woke me, got up, had water, went back to bed about an hour later.",
+"label": "chest pain",
+"kind": "long",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "heaviness in my chest"
+},
+{
+"note": "Not a heart attack or anything, just a nagging ache in my chest",
+"label": "chest pain",
+"kind": "denial",
+"language": "English",
+"status": "review",
+"like": "chest pain",
+"words": "nagging ache in my chest"
+},
+{
+"note": "Felt woozy but stayed on my feet and it cleared",
+"label": "none",
+"kind": "denial",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+},
+{
+"note": "I went unconscious for about a minute",
+"label": "fainted",
+"kind": "plain",
+"language": "English",
+"status": "review",
+"like": "fainted",
+"words": "went unconscious"
+},
+{
+"note": "My head is banging after last night",
+"label": "none",
+"kind": "slang",
+"language": "English",
+"status": "clear",
+"like": "",
+"words": ""
+}
+]

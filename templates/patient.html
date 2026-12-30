@@ -5,11 +5,14 @@
 <p><a href="/">Back to all patients</a></p>
 <h1>{{ p.patient }}</h1><p>{{ p.about }}</p>
 {% if p.alerted %}<p>{% for r in p.alerted %}{{ r.checkin.date|day }}: <span class="bad">{{ in_words(r)|join(". ") }}</span>{{ "" if loop.last else "<br>"|safe }}{% endfor %}</p>
+{% elif p.cannot_check %}<p><b>Can't be checked yet.</b> Please look at their answers yourself.</p>
+{% elif review|selectattr(0)|map("first")|selectattr("patient", "equalto", p.patient)|list %}<p>No rule was met, but AI flagged a note.</p>
 {% else %}<p><b>No email needed.</b> Nothing they entered meets a rule.</p>{% endif %}
+{% include "flags.html" %}
 {% set care = cautions(p) + ([p.cannot_check|capitalize] if p.cannot_check else []) %}
 {% if care %}<p class="flash"><b>Be careful with this data:</b> {{ care|join(". ") }}.</p>{% endif %}
 {{ week(chart, p.patient ~ "'s pain, mood and sleep by day") }}
-<p class="key">Dashed line: what is usual for this patient, the average of the grey days. Red area: bad enough to send an email. <span class="d alert"></span>sent an email. Sleep has to be there twice in a row.</p>
+<p class="key">Dashed line: what is usual for this patient, the average of the grey days. Red area: bad enough to send an email. <span class="d alert"></span>sets off an email. Sleep has to be there twice in a row.</p>
 {% if p.alerted %}<h2>Why an email is sent</h2>
 {% for r in p.alerted %}<div class="ask"><h3>{{ r.checkin.date|day }}: {{ names(r)|replace("EMERGENCY WORD", "Emergency word") }}</h3>{% include "evidence.html" %}</div>{% endfor %}{% endif %}
 <h2>Every check-in</h2>

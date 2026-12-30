@@ -6,10 +6,10 @@
   {% if pending %}<div><h1>{{ pending }} email{{ "" if pending == 1 else "s" }} to send</h1>
   <p>AI writes what changed in each one. Code checks every number and quote. If AI gets it wrong twice, a plain summary is sent instead. The reviewers below are made-up names.</p></div>
   <form method="post" action="/send" data-wait="Writing and checking, about {{ pending * 2 + 3 }} seconds…"><button>Write and send {{ pending }} email{{ "" if pending == 1 else "s" }}</button></form>
-  {% else %}<div><h1>All {{ alerts|length }} emails sent</h1><p>Read each one, then mark it reviewed or pass it on. The reviewers are made-up names.</p></div><a href="http://127.0.0.1:8025" target="_blank">Open the test inbox</a>{% endif %}
+  {% else %}<div><h1>{{ "1 email sent" if emailed == 1 else "All " ~ emailed ~ " emails sent" }}</h1><p>Read each one, then mark it reviewed or escalated. Escalated is only a label. It does not contact anyone. The reviewers are made-up names.</p></div><a href="http://127.0.0.1:8025" target="_blank">Open the test inbox</a>{% endif %}
 </div>
 {% if alerts %}
-<form class="row filters" method="get" action="/alerts"><b>{{ new }} need attention, most urgent first.</b> Show
+<form class="row filters" method="get" action="/alerts"><b>{{ (new ~ (" needs" if new == 1 else " need") ~ " attention, most urgent first.") if new else "Nothing needs attention." }}</b> Show
   {% macro pick(name, label, options) %}<label>{{ label }} <select name="{{ name }}"><option value="">All</option>{% for v, text in options %}<option value="{{ v }}" {{ "selected" if chosen.get(name) == v }}>{{ text }}</option>{% endfor %}</select></label>{% endmacro %}
   {{ pick("status", "status", [("new", "New"), ("escalated", "Escalated"), ("reviewed", "Reviewed")]) }}
   {{ pick("urgency", "urgency", urgency.items()) }}

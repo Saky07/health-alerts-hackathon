@@ -482,3 +482,59 @@ def test_reading_notes_in_two_windows_reads_each_note_once(client, monkeypatch):
     for w in windows:
         w.join()
     assert len(seen) == len(set(seen)) == 20
+
+
+def group_of(page, patient):
+    """The heading a patient is listed under."""
+    row = page.index(f'<a href="/patient/{patient}">')
+    return re.findall(r"<h2>(.*?)</h2>", page[:row])[-1]
+
+
+def test_a_flagged_patient_is_never_shown_as_needing_nothing(client, monkeypatch):
+    flagged(client, monkeypatch)
+    page = client.get("/patient/P001").text
+    assert "No email needed" not in page and "AI flagged a note" in page
+    client.post("/review", data={"patient": "P001", "date": "2026-12-08", "decision": "email", "who": "Nurse B"})
+    page, home = client.get("/patient/P001").text, client.get("/").text
+    assert "Emailed to the care team by Nurse B" in page and "No email needed" not in page
+    assert "Emailed to the care team by Nurse B" in home and group_of(home, "P001") != "No email needed"
+
+
+def test_a_dismissed_flag_goes_back_to_no_email_needed(client, monkeypatch):
+    flagged(client, monkeypatch)
+    client.post("/review", data={"patient": "P001", "date": "2026-12-08", "decision": "dismiss", "who": "Nurse B"})
+    assert group_of(client.get("/").text, "P001") == "No email needed"
+
+
+def test_patients_who_cannot_be_checked_have_their_own_heading(client):
+    with open("data/new-patients.xlsx", "rb") as f:
+        client.post("/load", data={"file": (f, "new-patients.xlsx")})
+    page = html.unescape(client.get("/").text)
+    assert group_of(page, "S11") == group_of(page, "S10") == "Can't be checked yet"
+    assert "No email needed" not in client.get("/patient/S11").text
+
+
+def test_escalate_says_it_contacts_nobody(client):
+    client.post("/send")
+    assert "It does not contact anyone" in client.get("/alerts").text
+
+
+def test_with_ai_off_the_next_step_is_the_emails(client, monkeypatch):
+    monkeypatch.setattr(model, "ready", lambda: False)
+    page = client.get("/").text
+    assert 'class="go" href="/alerts"' in page and 'class="go" href="/second-look"' not in page
+
+
+def test_changing_levels_later_does_not_rewrite_what_was_sent(client):
+    client.post("/send")
+    client.post("/levels", data={"pain": "100", "mood": "100", "sleep": "100"})
+    assert "Emails sent about 6 of 10 patients" in client.get("/").text
+
+
+def test_one_email_is_not_called_emails(client):
+    client.post("/levels", data={"pain": "100", "mood": "100", "sleep": "100"})
+    client.post("/send")
+    page = client.get("/alerts").text
+    assert "1 email sent" in page and "All 1" not in site(client)
+    client.post("/status", data={"patient": "P010", "date": "2026-12-02", "status": "reviewed", "who": "Nurse A"})
+    assert "Nothing needs attention" in client.get("/alerts").text

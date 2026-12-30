@@ -154,14 +154,15 @@ def guide_bar():
 
 
 def groups(found, review):
-    """The patient list under three plain headings, most urgent first in each."""
-    first, worse, rest = [], [], []
-    flagged = waiting(review)
+    """The patient list under plain headings, most urgent first in each."""
+    first, worse, unknown, rest = [], [], [], []
+    flagged = {c.patient for c, _ in review if state["reviewed"].get(c, {}).get("choice") != "dismiss"}
     for p in most_urgent_first(found, review):
         urgent = p.patient in flagged or any(a.kind == "emergency" for r in p.alerted for a in r.alerts)
-        (first if urgent else worse if p.alerted else rest).append(p)
+        (first if urgent else worse if p.alerted else unknown if p.cannot_check else rest).append(p)
     return [("Look at these first", "Used an emergency word, or AI flagged a note.", first),
             ("Worse than usual", "A reading is far enough from their usual level to send an email.", worse),
+            ("Can't be checked yet", "Not enough answers to know what is usual for them, so please look yourself.", unknown),
             ("No email needed", "Nothing they entered meets a rule.", rest)]
 
 
@@ -185,6 +186,7 @@ def tab(template, **extra):
         template, reports=found, groups=groups(found, review), key=key, review=review, waiting=waiting(review),
         unread=unread(found), alerts=everything, new=sum(i["status"] == "new" for i in everything),
         pending=sum(i["summary"] is None for i in everything), people=PEOPLE,
+        emailed=len(state["sent"]), about={checkin.patient for checkin, _ in state["sent"]},
         ai_ready=model.ready(), inbox_ready=mailer.ready(), **state, **extra)
 
 
