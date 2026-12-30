@@ -20,7 +20,7 @@ Planted mistakes caught by the checker: 21 of 21
 
 ## Job 2: find emergencies in other words
 
-415 made-up notes. Set 1 is the fair test: 171 notes in 20 languages, put aside before the current instructions were chosen. The other sets were written before an earlier version was run, and some of their mistakes led to changes.
+415 made-up notes. Set 1 is the main test: 171 notes in 20 languages, put aside before the current instructions were chosen. The other sets were written before an earlier version was run, and some of their mistakes led to changes.
 
 ### 1. The exam: set aside before the instructions were chosen: 171 notes
 

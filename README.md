@@ -4,7 +4,7 @@ Hackathon prototype. Not a medical device. It gives no medical advice and uses m
 
 Care teams can't read every daily check-in, so they can miss when someone gets worse. This tool compares each check-in with the patient's usual level and emails a nurse when a patient gets worse. Fixed rules decide who gets an alert. AI has two jobs: it writes what changed, which code then checks, and it takes a second look for emergencies said in other words, which a person then reviews.
 
-The AI runs on this computer, so check-ins are never sent to an online service. It is free and needs no account or key.
+The AI runs on this computer. The app sends check-ins only to Ollama here, not to an online service. It is free and needs no account or key.
 
 ## Run it
 
@@ -50,11 +50,11 @@ Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about 15 minutes).
 
 **Second look.** The AI can only answer with an emergency from the list, "unclear" or "none". It must also copy the words it relied on, and code checks that the patient wrote them. A person then decides.
 
-- The fair test: 171 notes in 20 languages, put aside before we chose the AI's instructions. It found 84 of 87 emergencies. The word list alone found 0. It wrongly marked 5 of 84 ordinary notes.
+- Our main test: 171 notes in 20 languages. They were labelled and put aside before we chose the current instructions and examples, and none of the examples is a test note. It found 84 of 87 emergencies. The word list alone found 0. It wrongly marked 5 of 84 ordinary notes.
 - It missed "Air just will not go down", and wrongly marked "Collapsed into bed after a long day".
 - Clearer instructions and ten worked examples raised this from 75 of 87.
-- Across all 415 test notes it found 205 of 209 and wrongly marked 7 of 206. Some of those notes helped us improve it, so trust the fair test more.
-- All the notes were made up with Claude Code, and no native speakers checked the other languages. Real patients would turn up more misses.
+- Across all 415 test notes it found 205 of 209 and wrongly marked 7 of 206. Some of those notes helped us improve it, so trust the main test more.
+- This is our own test, not an independent one. Claude Code wrote the notes, the right answers, the examples and the instructions, and no native speakers checked the other languages. Real patients would turn up more misses.
 
 Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 

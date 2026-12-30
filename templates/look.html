@@ -18,6 +18,6 @@
   {% else %}{{ person(people, who) }}<button name="decision" value="email">Email the care team</button><button class="plain" name="decision" value="dismiss">Not an emergency</button>{% endif %}</div>
 </form>
 {% endfor %}
-<p class="small">AI only looks for the words above. It does not look for other emergencies, such as signs of a stroke.</p>
+<p class="small">AI is only a helper, and it can miss emergencies: in our test it missed 3 of 87. It does not look for other emergencies, such as signs of a stroke.</p>
 <div class="next">{% if pending %}<b>Next:</b> write and send the emails. <a class="go {{ 'plain' if unread }}" href="/alerts">Go to emails</a>{% else %}<a href="/alerts">Go to emails</a>{% endif %}</div>
 {% endblock %}

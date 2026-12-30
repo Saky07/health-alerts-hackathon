@@ -73,17 +73,9 @@ def emergency_sentences(result):
     for i in keep:
         if last is not None and i > last + 1:
             parts.append("...")
-        parts.append(around(sentences[i], has_one) if is_long(sentences[i]) else sentences[i])
+        parts.append(sentences[i])  # whole, however long: a "not" can be far from the emergency word
         last = i
     return " ".join(parts)
-
-
-def around(sentence, has_one):
-    """A very long sentence: 20 words either side of the first emergency word."""
-    words = sentence.split()
-    end = next((n for n in range(1, len(words) + 1) if has_one(" ".join(words[:n]))), len(words))
-    start = max(0, end - 20)
-    return ("... " if start else "") + " ".join(words[start:end + 20]) + (" ..." if end + 20 < len(words) else "")
 
 
 def request_text(result):
@@ -125,8 +117,9 @@ def write(result, ask=ask):
             tries.append({"text": text, "problems": problems})
             if not problems:
                 if quoted_by_code(result):
-                    text += f' They wrote "{emergency_sentences(result)}"'
-                    return Summary(f"{text} {PART}", "ai", tries)
+                    copied = emergency_sentences(result)
+                    text += f' They wrote "{copied}"' + ("." if is_whole(copied, note) else f" {PART}")
+                    return Summary(text, "ai", tries)
                 cut = any(not is_whole(q, note) for q in quotes_in(text))
                 return Summary(f"{text} {PART}" if cut else text, "ai", tries)
             prompt = (f"{request}\n\nAn earlier draft failed these checks:\n- "

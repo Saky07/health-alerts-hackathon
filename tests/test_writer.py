@@ -97,9 +97,16 @@ def test_a_denial_is_never_lost_from_a_long_note():
     assert "I said no." in written(asked, CHEST)[0].text
 
 
-def test_a_long_note_with_no_full_stops_is_cut_around_the_word():
-    text = written("and then " * 40 + "I fainted in the hall " + "and so on " * 40, FAINT)[0].text
-    assert "I fainted in the hall" in text and len(text.split()) < 70
+def test_a_very_long_sentence_is_copied_whole_so_an_early_not_is_kept():
+    sentence = ("I have not had any of the things that you asked me about on the phone last week when you rang after "
+                "lunch while my daughter was here with the children and the dog, such as chest pain or anything like that.")
+    assert sentence in written(START + sentence + " My knee is sore.", CHEST)[0].text
+
+
+def test_a_note_that_is_one_long_sentence_is_not_called_part_of_a_longer_one():
+    note = "and then " * 40 + "I fainted in the hall " + "and so on " * 40
+    text = written(note.strip(), FAINT)[0].text
+    assert note.strip() in text and writer.PART not in text
 
 
 def test_dashes_do_not_count_as_words():

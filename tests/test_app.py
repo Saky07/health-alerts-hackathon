@@ -454,3 +454,14 @@ def test_headline_changes_once_the_emails_are_sent(client):
     client.post("/send")
     page = client.get("/").text
     assert "Emails sent about 6 of 10 patients" in page and "need an email</h1>" not in page
+
+
+def test_second_look_always_says_it_can_miss_things(client, monkeypatch):
+    assert "can miss emergencies" in client.get("/second-look").text
+    flagged(client, monkeypatch)
+    assert "can miss emergencies" in client.get("/second-look").text
+
+
+def test_reviewer_names_are_labelled_as_made_up(client):
+    client.post("/status", data={**P005, "status": "reviewed", "who": "Nurse B"})
+    assert "made-up names" in client.get("/alerts").text and "made-up names" in client.get("/history").text

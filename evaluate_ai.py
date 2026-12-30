@@ -78,7 +78,7 @@ def main():
         *section("New made-up patients", results[1]),
         f"Planted mistakes caught by the checker: {sum(ok for _, ok in caught)} of {len(caught)}", "",
         "## Job 2: find emergencies in other words", "",
-        "415 made-up notes. Set 1 is the fair test: 171 notes in 20 languages, put aside before the current "
+        "415 made-up notes. Set 1 is the main test: 171 notes in 20 languages, put aside before the current "
         "instructions were chosen. The other sets were written before an earlier version was run, and some of "
         "their mistakes led to changes.", "",
         *[line for look in looks for line in look_section(*look)],
