@@ -1,4 +1,7 @@
 """Made-up symptom notes. Written before the AI was ever run on them."""
+import json
+from pathlib import Path
+
 CHEST, BREATH, FAINT = "chest pain", "can\u2019t breathe", "fainted"
 
 MEANS_EMERGENCY = [
@@ -281,3 +284,8 @@ LAST_ORDINARY = [
     "Went for a swim, lungs feel great",
     "Dropped off in front of the telly",
 ]
+
+# 171 notes in 22 languages, set aside before the current prompt and examples were chosen, and used once at the end.
+_HELD_OUT = json.loads((Path(__file__).parent / "held_out_notes.json").read_text())
+HELD_OUT_EMERGENCY = [(n["note"], n["label"]) for n in _HELD_OUT if n["label"] != "none"]
+HELD_OUT_ORDINARY = [n["note"] for n in _HELD_OUT if n["label"] == "none"]

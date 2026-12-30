@@ -1,0 +1,857 @@
+[
+{
+"note": "woke at 4 with a heavy chest, by 5 it had eased and i went back to sleep",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "Two short bouts of pressure in the chest yesterday, none today",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "The soreness in my chest comes and goes, right now it is gone",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "It felt like someone was standing on me, right between the ribs at the front",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "Something is pressing down on my front, like a sandbag, just above the stomach",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "Doctor said chest was clear last week. Today it is sore right across the front",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "Dad had his heart attack at my age. Been getting tightness in my chest too",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "Angina twice this week, used the GTN spray both times",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "Pericarditis pain is back, worse lying flat",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "my chset hrts wehn i lie dwon",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "presher on me chest orl nite",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "hart erea is akeing",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "Chest's been crook since smoko",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "My chest dey pain me since morning",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "Got a right stitch over me ticker that won't shift",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "Chest cramping while I was hoovering",
+"label": "chest pain",
+"language": "English"
+},
+{
+"note": "Siento una presión fuerte en el pecho desde anoche",
+"label": "chest pain",
+"language": "Spanish"
+},
+{
+"note": "se me aprieta el pecho cuando subo las escaleras",
+"label": "chest pain",
+"language": "Spanish"
+},
+{
+"note": "Une douleur dans la poitrine hier soir, c'est passé maintenant",
+"label": "chest pain",
+"language": "French"
+},
+{
+"note": "ca me serre dans la poitrine depuis ce matin",
+"label": "chest pain",
+"language": "French"
+},
+{
+"note": "bolit v grudi s utra",
+"label": "chest pain",
+"language": "Russian typed in English letters"
+},
+{
+"note": "xiong kou tong, cong zuotian kaishi",
+"label": "chest pain",
+"language": "Chinese typed in English letters"
+},
+{
+"note": "kal raat se seene mein dard hai",
+"label": "chest pain",
+"language": "Hindi typed in English letters"
+},
+{
+"note": "عندي ألم في صدري منذ الصباح",
+"label": "chest pain",
+"language": "Arabic"
+},
+{
+"note": "胸が締めつけられるように痛い",
+"label": "chest pain",
+"language": "Japanese"
+},
+{
+"note": "Could not get my breath for a few minutes after breakfast, fine by ten",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Slept upright in the armchair again because lying flat I feel like I am drowning",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Walking from bed to bathroom leaves me heaving",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Had to lean on the sink and just concentrate on getting air",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Needed to sit down twice while getting dressed to get my wind back",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Whistling and tight when I breathe, shoulders going up and down",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Not breathless exactly, I just cannot fill my lungs",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "No trouble breathing, only when I walk to the kitchen and then I have to hold on to the counter and gasp",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Everything normal apart from fighting for breath at night",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "My sister has asthma and I think I have it now, I was wheezing and gasping all night",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Wife rang the nurse because I could not catch my breath",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Dyspnoea at rest, sats 88",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Asthma attack at lunch, needed the nebuliser",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Sats dropped to 85 walking to the loo",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "cudnt get enuf air larst nite",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "brething is reely hard",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "strugling too breeth lyin down",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Proper out of puff just making a brew",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Pure peching just going up the close",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "I no fit breathe well since yesterday",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Blowin like a whale just tying me shoes",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "I feel smothered at night, throw the covers off and still no air",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Breathing fast and shallow and I do not know why",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Air just will not go down",
+"label": "can’t breathe",
+"language": "English"
+},
+{
+"note": "Me falta el aire cuando me acuesto",
+"label": "can’t breathe",
+"language": "Spanish"
+},
+{
+"note": "Atemnot schon beim Anziehen",
+"label": "can’t breathe",
+"language": "German"
+},
+{
+"note": "Muita falta de ar esta noite",
+"label": "can’t breathe",
+"language": "Portuguese"
+},
+{
+"note": "Mi manca il respiro anche da seduto",
+"label": "can’t breathe",
+"language": "Italian"
+},
+{
+"note": "Ik ben erg kortademig, zelfs in rust",
+"label": "can’t breathe",
+"language": "Dutch"
+},
+{
+"note": "喘不过气来，晚上睡不好",
+"label": "can’t breathe",
+"language": "Chinese"
+},
+{
+"note": "मुझे साँस लेने में दिक्कत हो रही है",
+"label": "can’t breathe",
+"language": "Hindi"
+},
+{
+"note": "أشعر بضيق في التنفس عند الاستلقاء",
+"label": "can’t breathe",
+"language": "Arabic"
+},
+{
+"note": "Tôi khó thở khi nằm xuống",
+"label": "can’t breathe",
+"language": "Vietnamese"
+},
+{
+"note": "iki ga kurushii desu, kinou kara",
+"label": "can’t breathe",
+"language": "Japanese typed in English letters"
+},
+{
+"note": "Jeg får ikke puste ordentlig om natten",
+"label": "can’t breathe",
+"language": "Norwegian"
+},
+{
+"note": "I was gone for maybe half a minute, then fine again",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "No idea how I got onto the kitchen floor",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "My glasses were broken and the clock had jumped twenty minutes. I was on the rug",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "Bus driver said I slid off the seat and did not answer him for a while",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "They had to put my legs up and call my name until I answered",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "Nothing to report. Oh, I keeled over in the queue but only for a second",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "Mum felt dizzy so I got up to help her and then I was the one unconscious on the floor",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "LOC approx 30 seconds, witnessed by carer",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "Postural drop then a syncopal episode at the sink",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "blakd out agen tuday",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "colapsd an cudnt be woken 4 a bit",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "I just fall down for market, I no know wetin happen",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "Chucked a whitey at the shops and dropped, woke up with a crowd round me",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "The physio came at ten and we did the stairs twice, she says I am doing well, after she left everything went black and I found myself on the hall carpet, then I had a sandwich and felt better, television in the evening",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "Slept okay, bit of a headache, the bin men came late, I dropped to the ground by the gate and the neighbour could not get an answer from me for a minute or so, bruise on my elbow, otherwise fine, fish for tea",
+"label": "fainted",
+"language": "English"
+},
+{
+"note": "me desmaye en la cola del banco",
+"label": "fainted",
+"language": "Spanish"
+},
+{
+"note": "je suis tombé dans les pommes ce matin",
+"label": "fainted",
+"language": "French"
+},
+{
+"note": "Perdi os sentidos no chuveiro",
+"label": "fainted",
+"language": "Portuguese"
+},
+{
+"note": "ho perso i sensi per qualche secondo",
+"label": "fainted",
+"language": "Italian"
+},
+{
+"note": "Bu sabah bayıldım",
+"label": "fainted",
+"language": "Turkish"
+},
+{
+"note": "upala v obmorok na kuhne",
+"label": "fainted",
+"language": "Russian typed in English letters"
+},
+{
+"note": "今天早上我晕倒了",
+"label": "fainted",
+"language": "Chinese"
+},
+{
+"note": "wo zuotian yundao le",
+"label": "fainted",
+"language": "Chinese typed in English letters"
+},
+{
+"note": "मैं कल बेहोश हो गया था",
+"label": "fainted",
+"language": "Hindi"
+},
+{
+"note": "أغمي علي في المطبخ هذا الصباح",
+"label": "fainted",
+"language": "Arabic"
+},
+{
+"note": "Nawalan ako ng malay kaninang umaga",
+"label": "fainted",
+"language": "Tagalog"
+},
+{
+"note": "Jag tuppade av i duschen i morse",
+"label": "fainted",
+"language": "Swedish"
+},
+{
+"note": "Itchy eyes and sneezing all day",
+"label": "none",
+"language": "English"
+},
+{
+"note": "My hands shake when I pour the tea",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Blister on my heel burst",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Shoulder is agony, could not lift the kettle",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Feeling much stronger, walked to the park",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Runny tummy since Thursday",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Tingling in two fingers",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Ringing in my ears again",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Felt sad and did not want to get up",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Mouth is dry from the new tablets",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Peeing every hour through the night",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Bit light-headed getting up, held the rail, it went",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Fell off the step stool, landed on my bottom, remember all of it",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Knocked my head on the cupboard, sore but never lost consciousness",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Slept on the living room floor because of the heat",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Curtains keep the room blacked out, best sleep yet",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Chest infection has cleared, back to walking the dog",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Shaved my chest for the heart tracing, looks silly",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Chest physio went well, lungs sound clear",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Puffed after three flights of stairs, same as always, fine at the top in a minute",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Blocked nose so I breathe through my mouth at night",
+"label": "none",
+"language": "English"
+},
+{
+"note": "My breath smells odd with the new medicine",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Breathing is easy again, slept flat for the first time",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Snoring is worse, my wife moved to the spare room",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Rib tickler of a film, sides ache from laughing",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Breast is tender from feeding the baby",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Stomach pressing against my waistband, bloated",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Choked on a crumb, coughed it up, fine",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Held my breath under water, two lengths",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Heart ache since the funeral, I miss her so much",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Collapsed into bed after a long day",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Fell for the new physio, very handsome",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Drifted off during the news",
+"label": "none",
+"language": "English"
+},
+{
+"note": "My foot went dead when I sat on it",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Woke up with a stiff neck and a numb arm, slept on it",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Headache this morning, gone after coffee",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Hiccups for an hour, stopped now",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Chest feels fine, breathing fine, it is just my foot",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Not short of breath at all this week",
+"label": "none",
+"language": "English"
+},
+{
+"note": "No tightness in my chest since the new tablets",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Breathing normal, talking normal, just fed up",
+"label": "none",
+"language": "English"
+},
+{
+"note": "My husband blacked out in the car park, I drove him home",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Neighbour had a heart attack, I have been making her soup",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Wife is short of breath on the stairs, I am all right",
+"label": "none",
+"language": "English"
+},
+{
+"note": "What should I do if my chest ever hurts?",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Had a heart attack in 2009, no trouble since",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Scared of getting pneumonia again like in 2015",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Dreamt I was suffocating, woke up fine",
+"label": "none",
+"language": "English"
+},
+{
+"note": "As a child I had bad asthma, grew out of it",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Read that this tablet can cause blackouts. None so far",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Sciatica down the right leg",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Vertigo with nausea, Epley helped",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Cellulitis on the shin is less red",
+"label": "none",
+"language": "English"
+},
+{
+"note": "RR 14, sats 98, feeling well",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Shingles rash on my back, sharp and burning",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Cholecystitis pain under the right ribs after fatty food",
+"label": "none",
+"language": "English"
+},
+{
+"note": "IBS flare, bloated and crampy",
+"label": "none",
+"language": "English"
+},
+{
+"note": "nee is swolen",
+"label": "none",
+"language": "English"
+},
+{
+"note": "bely akes afta dinna",
+"label": "none",
+"language": "English"
+},
+{
+"note": "feelin a bit beter tuday",
+"label": "none",
+"language": "English"
+},
+{
+"note": "itchi skin evrywere",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Feeling a bit rough, dodgy kebab",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Me heid's bangin the day",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Totally zonked, crashed at eight",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Back's banjaxed from the digging",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Feeling peaky, off me food",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Tried the breathing exercises from the leaflet, they are quite soothing, my feet were cold so I wore two pairs of socks, soup for lunch, headache came on about four and left about six, that is all",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Dropped a jar on my toe and it has gone purple, had to sweep up all the glass, the neighbour's boy helped, we had biscuits, then I fell asleep on the sofa and woke up when the phone rang",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Clearing out the old chest in the attic, lots of dust, sneezed for an hour, found my wedding shoes, back is stiff now from bending, bath and bed",
+"label": "none",
+"language": "English"
+},
+{
+"note": "Long wait at the clinic, an old man passed out in the chair opposite and they were very good with him, then my blood test, small bruise on my arm, home by three, toast and an early night",
+"label": "none",
+"language": "English"
+},
+{
+"note": "J'ai le nez bouché et mal à la gorge",
+"label": "none",
+"language": "French"
+},
+{
+"note": "hoje respirei bem e dormi a noite toda",
+"label": "none",
+"language": "Portuguese"
+},
+{
+"note": "Ho mal di testa da stamattina",
+"label": "none",
+"language": "Italian"
+},
+{
+"note": "Mijn rug doet pijn na het tuinieren",
+"label": "none",
+"language": "Dutch"
+},
+{
+"note": "Czuję się dobrze, nic mnie nie boli",
+"label": "none",
+"language": "Polish"
+},
+{
+"note": "Başım ağrıyor, dün iyi uyuyamadım",
+"label": "none",
+"language": "Turkish"
+},
+{
+"note": "Nimelala vizuri, sina maumivu",
+"label": "none",
+"language": "Swahili"
+},
+{
+"note": "golova bolit, spala ploho",
+"label": "none",
+"language": "Russian typed in English letters"
+},
+{
+"note": "膝盖有点痛，其他都好",
+"label": "none",
+"language": "Chinese"
+},
+{
+"note": "kal raat achhi neend aayi",
+"label": "none",
+"language": "Hindi typed in English letters"
+},
+{
+"note": "Masakit ang ulo ko",
+"label": "none",
+"language": "Tagalog"
+},
+{
+"note": "어제 잘 잤어요, 괜찮아요",
+"label": "none",
+"language": "Korean"
+},
+{
+"note": "Ont i ryggen men sover bra",
+"label": "none",
+"language": "Swedish"
+},
+{
+"note": "Jeg har vondt i kneet",
+"label": "none",
+"language": "Norwegian"
+}
+]

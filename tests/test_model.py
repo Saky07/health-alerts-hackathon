@@ -39,3 +39,16 @@ def test_ready_only_when_the_right_model_is_downloaded(monkeypatch):
     assert model.ready()
     serve(["other:1b"])
     assert not model.ready()
+
+
+def test_worked_examples_are_sent_as_earlier_turns(monkeypatch):
+    sent = []
+
+    def fake_open(request, timeout):
+        sent.append(json.loads(request.data))
+        return io.BytesIO(json.dumps({"message": {"content": "ok"}}).encode())
+
+    monkeypatch.setattr(model, "urlopen", fake_open)
+    model.chat("system", "prompt", turns=[("question", "answer")])
+    assert [(m["role"], m["content"]) for m in sent[0]["messages"]] == [
+        ("system", "system"), ("user", "question"), ("assistant", "answer"), ("user", "prompt")]

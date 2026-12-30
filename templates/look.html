@@ -4,7 +4,7 @@
 {% block body %}
 <div class="head">
   <div><h1>AI second look</h1><p>The rules only know exact emergency words. AI reads the other notes for the same thing said differently, such as "passed out". It only looks for {{ rules.phrases|join(", ") }}. It does not look for other emergencies, such as signs of a stroke.</p></div>
-  {% if unread %}<form method="post" action="/second-look" data-wait="Reading, about {{ (unread|length * 2)|int + 3 }} seconds…"><button class="big">Read {{ unread|length }} symptom note{{ "" if unread|length == 1 else "s" }}</button></form>{% endif %}
+  {% if unread %}<form method="post" action="/second-look" data-wait="Reading, about {{ (unread|length * 2)|int + 8 }} seconds…"><button class="big">Read {{ unread|length }} symptom note{{ "" if unread|length == 1 else "s" }}</button></form>{% endif %}
 </div>
 {% if unread %}<div class="card"><b>{{ unread|length }} note{{ "" if unread|length == 1 else "s" }} not read yet.</b> If AI finds something, it highlights the patient's own words and you decide what to do. Nothing is emailed without you.</div>
 {% elif not review %}<div class="card"><b>Nothing to review.</b> The AI read every symptom note, but it can miss things.</div>{% endif %}

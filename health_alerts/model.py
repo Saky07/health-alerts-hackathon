@@ -21,10 +21,12 @@ def ready():
         return False
 
 
-def chat(system, prompt, schema=None, temperature=0.3):
+def chat(system, prompt, schema=None, temperature=0.3, turns=()):
+    """turns: earlier (question, answer) pairs that show the model what a good answer looks like."""
+    shown = [m for q, a in turns for m in ({"role": "user", "content": q}, {"role": "assistant", "content": a})]
     body = {
         "model": MODEL,
-        "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+        "messages": [{"role": "system", "content": system}, *shown, {"role": "user", "content": prompt}],
         "stream": False,
         "think": False,
         "keep_alive": "30m",

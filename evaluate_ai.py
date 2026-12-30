@@ -1,5 +1,5 @@
 """Measures both AI jobs and the checker, and writes AI_RESULTS.md.
-Run: uv run evaluate_ai.py   (about five minutes)"""
+Run: uv run evaluate_ai.py   (about 15 minutes)"""
 import sys
 from pathlib import Path
 
@@ -8,16 +8,19 @@ from health_alerts.checker import check
 from health_alerts.loader import load
 from health_alerts.rules import evaluate, loose
 from tests.second_look_phrases import (EVIDENCE_EMERGENCY, EVIDENCE_ORDINARY, FINAL_EMERGENCY, FINAL_ORDINARY, FRESH_EMERGENCY, FRESH_ORDINARY,
-                                          HARD_EMERGENCY, HARD_ORDINARY, MEANS_EMERGENCY, NOT_EMERGENCY)
+                                          HARD_EMERGENCY, HARD_ORDINARY, HELD_OUT_EMERGENCY, HELD_OUT_ORDINARY,
+                                          LAST_EMERGENCY, LAST_ORDINARY, MEANS_EMERGENCY, NOT_EMERGENCY)
 from tests.test_checker import PLANTED
 
 
 NOTE_SETS = [
-    ("1. Plain wording", MEANS_EMERGENCY, NOT_EMERGENCY),
-    ("2. Typos, slang, other languages and near misses", HARD_EMERGENCY, HARD_ORDINARY),
-    ("3. More of the same", FRESH_EMERGENCY, FRESH_ORDINARY),
-    ("4. Written before the AI was told to flag when unsure", FINAL_EMERGENCY, FINAL_ORDINARY),
-    ("5. Written before the AI had to show the words it relied on", EVIDENCE_EMERGENCY, EVIDENCE_ORDINARY),
+    ("1. The exam: set aside first, used once at the end", HELD_OUT_EMERGENCY, HELD_OUT_ORDINARY),
+    ("2. Languages, heavy typos and medical words", LAST_EMERGENCY, LAST_ORDINARY),
+    ("3. Plain wording", MEANS_EMERGENCY, NOT_EMERGENCY),
+    ("4. Typos, slang and near misses", HARD_EMERGENCY, HARD_ORDINARY),
+    ("5. More of the same", FRESH_EMERGENCY, FRESH_ORDINARY),
+    ("6. Written for an earlier version", FINAL_EMERGENCY, FINAL_ORDINARY),
+    ("7. Written for another earlier version", EVIDENCE_EMERGENCY, EVIDENCE_ORDINARY),
 ]
 PHRASES = ("chest pain", "can\u2019t breathe", "fainted")
 
@@ -75,8 +78,9 @@ def main():
         *section("New made-up patients", results[1]),
         f"Planted mistakes caught by the checker: {sum(ok for _, ok in caught)} of {len(caught)}", "",
         "## Job 2: find emergencies in other words", "",
-        "194 made-up notes. The AI's instructions were changed twice: after set 3 and after set 4. "
-        "Set 5 was written before the current version was run, and nothing was changed after it.", "",
+        "415 made-up notes. Set 1 is the fair test: 171 notes in 22 languages, put aside before the current "
+        "instructions were chosen. The other sets were written before an earlier version was run, and some of "
+        "their mistakes led to changes.", "",
         *[line for look in looks for line in look_section(*look)],
     ]
     lines += ["## Planted mistakes", "",

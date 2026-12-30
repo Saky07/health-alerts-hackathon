@@ -1,7 +1,9 @@
 import json
 
 from health_alerts.model import ModelError
-from health_alerts.second_look import read
+from health_alerts.second_look import EXAMPLES, example_turns, find, read
+
+from tests import second_look_phrases as phrases
 
 PHRASES = ("chest pain", "can\u2019t breathe", "fainted")
 
@@ -58,3 +60,21 @@ def test_highlight_uses_whole_words():
 def test_highlight_still_works_in_a_language_without_spaces():
     note = "\u4eca\u5929\u80f8\u53e3\u5f88\u75db"
     assert read(note, PHRASES, answers("chest pain", "\u80f8\u53e3\u5f88\u75db")).words == "\u80f8\u53e3\u5f88\u75db"
+
+
+def test_worked_examples_are_right_about_their_own_words():
+    for note, answer in EXAMPLES:
+        assert (answer["same_as"] in PHRASES) == bool(answer["words"])
+        assert not answer["words"] or find(answer["words"], note) == answer["words"]
+
+
+def test_examples_follow_the_emergency_words_in_the_file():
+    turns = example_turns(("fainted", "seizure"))
+    assert all(json.loads(question)["emergencies"] == ["fainted", "seizure"] for question, _ in turns)
+    assert {json.loads(answer)["same_as"] for _, answer in turns} == {"fainted", "none"}
+
+
+def test_examples_are_not_also_test_notes():
+    seen = {n for name in dir(phrases) if name.isupper() and isinstance(getattr(phrases, name), list)
+            for n in (x if isinstance(x, str) else x[0] for x in getattr(phrases, name))}
+    assert not seen & {note for note, _ in EXAMPLES}
