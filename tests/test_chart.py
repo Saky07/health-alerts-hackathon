@@ -59,3 +59,11 @@ def test_strip_shows_which_days_set_off_an_alert():
 
 def test_a_patient_with_nothing_to_draw_does_not_crash():
     assert week(made_up(), DATA.rules)["columns"] == [] and strip(made_up()) == []
+
+
+def test_red_zone_is_high_for_pain_and_low_for_mood_and_sleep():
+    for patient, measure in (("P003", "pain"), ("P005", "mood"), ("P005", "sleep")):
+        r = row(patient, measure)
+        alerts = [p for p in r["points"] if p["alert"]]
+        assert alerts and all(r["zone"]["y"] <= p["y"] <= r["zone"]["y"] + r["zone"]["h"] for p in alerts)
+        assert (r["zone"]["y"] < r["usual"]) == (measure == "pain")

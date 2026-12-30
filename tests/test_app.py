@@ -465,3 +465,20 @@ def test_second_look_always_says_it_can_miss_things(client, monkeypatch):
 def test_reviewer_names_are_labelled_as_made_up(client):
     client.post("/status", data={**P005, "status": "reviewed", "who": "Nurse B"})
     assert "made-up names" in client.get("/alerts").text and "made-up names" in client.get("/history").text
+
+
+def test_reading_notes_in_two_windows_reads_each_note_once(client, monkeypatch):
+    seen = []
+
+    def slow(text, phrases):
+        time.sleep(0.005)
+        seen.append(text)
+        return Reading("clear")
+
+    monkeypatch.setattr(second_look, "read", slow)
+    windows = [threading.Thread(target=lambda: web.app.test_client().post("/second-look")) for _ in range(2)]
+    for w in windows:
+        w.start()
+    for w in windows:
+        w.join()
+    assert len(seen) == len(set(seen)) == 20

@@ -138,3 +138,12 @@ def test_numbers_are_shown_as_answered_and_averages_rounded(value, text):
 @pytest.mark.parametrize("note,quote", [("Knee sore\U0001F62D", "Knee sore \U0001F62D"), ("Knee / hip sore", "Knee/hip sore")])
 def test_spacing_around_symbols_does_not_matter(note, quote):
     assert check(FELL + f'The patient wrote "{quote}".', PAIN, note) == []
+
+
+def test_a_made_up_quote_from_a_long_note_is_caught():
+    note = OPENING + "that I sat down for a while in the garden, but my knee is swollen and hot when I walk to the gate and back again"
+    assert check(FELL + 'The patient wrote "I feel much better".', PAIN, note)
+
+
+def test_a_short_note_must_be_quoted_whole():
+    assert check(FELL + 'The patient wrote "throbbing in left leg".', PAIN, SWELLING)
