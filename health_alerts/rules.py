@@ -14,6 +14,7 @@ class Alert:
     usual: float | None = None
     previous: float | None = None  # sleep only: the check-in before
     phrase: str = ""
+    low_in_a_row: int = 2  # sleep only: this check-in and the low ones just before it
 
     @property
     def change(self):
@@ -34,6 +35,7 @@ class PatientReport:
     usual: dict[str, float | None]
     results: list[Result]
     watch: str = ""
+    cannot_check: str = ""
 
     @property
     def alerted(self):
@@ -60,7 +62,7 @@ def reaches(amount, level):
     return amount is not None and amount >= level - 1e-9
 
 
-def find_alerts(checkin, previous, usual, rules):
+def find_alerts(checkin, previous, usual, rules, low_in_a_row):
     alerts = []
     symptoms = plain(checkin.symptoms)
     for phrase in rules.phrases:
@@ -72,11 +74,9 @@ def find_alerts(checkin, previous, usual, rules):
         value = getattr(checkin, measure)
         if reaches(worse_by(measure, value, usual[measure]), getattr(rules, measure)):
             alerts.append(Alert(measure, value, usual[measure]))
-    if previous and all(
-        reaches(worse_by("sleep", c.sleep, usual["sleep"]), rules.sleep)
-        for c in (previous, checkin)
-    ):
-        alerts.append(Alert("sleep", checkin.sleep, usual["sleep"], previous.sleep))
+    if low_in_a_row >= 2:
+        alerts.append(Alert("sleep", checkin.sleep, usual["sleep"], previous.sleep,
+                            low_in_a_row=low_in_a_row))
     return alerts
 
 
@@ -94,19 +94,32 @@ def slow_change(results, usual, rules):
     return ""
 
 
+def missing_usual(results, usual):
+    """Why some alerts can't be worked out. "No alert" must not be read as "fine"."""
+    if len(results) <= BASELINE:
+        return "still in the first three check-ins, so only emergency words are checked"
+    unknown = [m for m in MEASURES if usual[m] is None]
+    if unknown:
+        return f"no usual level for {' or '.join(unknown)}: left blank in the first three check-ins"
+    return ""
+
+
 def evaluate(data: Data, rules: Rules | None = None):
     rules = rules or data.rules
     reports = []
     for patient, about in data.patients.items():
         rows = sorted((c for c in data.checkins if c.patient == patient), key=lambda c: c.date)
         usual = {m: average(getattr(c, m) for c in rows[:BASELINE]) for m in MEASURES}
-        results = []
+        results, low = [], 0
         for i, checkin in enumerate(rows):
             early = i < BASELINE
-            previous = rows[i - 1] if i > BASELINE else None
-            alerts = find_alerts(checkin, previous, None if early else usual, rules)
+            short = not early and reaches(worse_by("sleep", checkin.sleep, usual["sleep"]), rules.sleep)
+            low = low + 1 if short else 0
+            previous = rows[i - 1] if i else None
+            alerts = find_alerts(checkin, previous, None if early else usual, rules, low)
             results.append(Result(checkin, early, alerts))
-        report = PatientReport(patient, about, usual, results)
+        report = PatientReport(patient, about, usual, results,
+                               cannot_check=missing_usual(results, usual))
         if not report.alerted:
             report.watch = slow_change(results, usual, rules)
         reports.append(report)

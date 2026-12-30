@@ -26,7 +26,8 @@
         {% else %}<span class="tag ok">No alert</span>{% endif %}</td>
       <td>{% for r in p.alerted %}<div>{{ r.checkin.date }}: <b>{{ names(r) }}</b>
           {% if key(r) in sent %}<span class="muted">sent, {{ "AI summary" if sent[key(r)].source == "ai" else "plain summary" }}</span>{% endif %}</div>{% endfor %}
-        {% if p.watch %}<span class="tag watch">Slow change</span> {{ p.watch }}{% endif %}</td>
+        {% if p.watch %}<span class="tag watch">Slow change</span> {{ p.watch }}{% endif %}
+        {% if p.cannot_check %}<div><span class="tag watch">Can't check</span> {{ p.cannot_check }}</div>{% endif %}</td>
     </tr>
     {% endfor %}
   </table>

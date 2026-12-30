@@ -16,7 +16,7 @@ You need [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com/) and [Ma
 4. Load `data/check-ins.xlsx`, press "Read symptom notes" for the AI second look, then "Write and send".
 
 If Ollama is off, it still sends every alert, with a plain summary that says no AI was used.
-Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py 3`.
+Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about two minutes).
 
 ## How it works
 
@@ -34,17 +34,24 @@ Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py 3`.
 
 **Writing what changed.** Every number, direction and quote is compared with the check-in. Causes, advice, guesses and false reassurance are rejected.
 
-- 24 summaries (the 8 real alerts, 3 times each): all 24 passed every check on the first try. An earlier run had 23, and the last one passed after a retry.
-- 13 of 13 planted mistakes were caught. Three of them come from our first live tests, when the checker missed them. One was "Sleep was 4 check-ins in a row", where 4 was the hours of sleep.
-- We improved the prompt and the checker using these same 8 alerts, so expect lower scores on new data.
+- The 8 real alerts: all 8 summaries passed on the first try. We built the prompt and the checker using these.
+- 18 alerts from 30 new made-up patients it had never seen: 16 passed on the first run. The other 2 had speech marks or a very long note, so they went out as plain summaries.
+- Reading those 18 by hand also turned up a mistake the checker missed: a third short night in a row was called "the second". We fixed all three. Now 17 pass on the first try and the last one after a retry.
+- 14 of 14 planted mistakes were caught. Four of them come from our live tests, when the checker missed them. One was "Sleep was 4 check-ins in a row", where 4 was the hours of sleep.
 
 **Second look.** The AI can only answer with an emergency from the list, or "none". The page shows the patient's own words, and a person decides.
 
 - It found 12 of 12 emergencies in other words, such as "Passed out in the shower". The word list alone finds 0 of 12.
-- It wrongly marked 0 of 12 ordinary notes, and 0 of 20 notes in the given file.
+- It wrongly marked 0 of 12 ordinary notes.
 - These notes were made up with Claude Code, before running the AI on them. 24 is a small test, so real patients would turn up misses.
 
 Every result is in [AI_RESULTS.md](AI_RESULTS.md).
+
+## How well the rules do
+
+- The given file: 8 alerts for 6 of the 10 patients. Separate code gives the same answer.
+- `data/new-patients.xlsx`: 30 more made-up patients. 16 are awkward cases, such as blank answers, missed days and a rise of exactly the alert level, with the right answers decided by hand first. 14 are random and checked by separate code. All 30 match.
+- If a patient has no usual level yet, the page says "Can't check", so "No alert" isn't read as "fine".
 
 ## Choices we made where the rules are silent
 
@@ -62,7 +69,7 @@ Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 
 ## Made up or mocked
 
-All patients and check-ins are made up. Email goes only to a test inbox, never to a real address.
+All patients and check-ins are made up. `make_test_data.py` made the 30 extra patients. Email goes only to a test inbox, never to a real address.
 
 ## Tools used
 

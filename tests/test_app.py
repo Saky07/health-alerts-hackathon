@@ -99,3 +99,9 @@ def test_a_level_that_would_switch_an_alert_off_is_refused(client, bad):
     page = client.post("/levels", data={"pain": bad, "mood": "2", "sleep": "2.5"},
                        follow_redirects=True).text
     assert "Write and send 8 emails" in page
+
+
+def test_page_says_when_a_patient_cannot_be_checked(client):
+    with open("data/new-patients.xlsx", "rb") as f:
+        client.post("/load", data={"file": (f, "new-patients.xlsx")})
+    assert "Can't check" in client.get("/").text.replace("&#39;", "'")

@@ -25,6 +25,18 @@ def show(value):
     return f"{value:.1f}".removesuffix(".0")
 
 
+def nth_low(alert):
+    """Sleep alerts say which short night this is, for example "third low check-in in a row"."""
+    words = ("second", "third", "fourth", "fifth", "sixth", "seventh")
+    which = words[alert.low_in_a_row - 2] if alert.low_in_a_row <= 7 else "latest"
+    return f"{which} low check-in in a row"
+
+
+def single_quotes(text):
+    """Speech marks inside a note become single ones, so the note can be quoted whole."""
+    return re.sub('["\u201c\u201d]', "'", text)
+
+
 def check(text, alerts, symptoms):
     """Returns a list of problems. An empty list means the summary passed."""
     problems = []
@@ -34,9 +46,9 @@ def check(text, alerts, symptoms):
     if not clean.strip():
         return ["The summary is empty"]
     if len(clean.split()) > MAX_WORDS:
-        problems.append(f"Longer than {MAX_WORDS} words")
+        problems.append(f"Longer than {MAX_WORDS} words: quote only the most important part")
     for quote in re.findall(r'"([^"]*)"', clean):
-        if quote.strip(" .,") not in plain(symptoms):
+        if quote.strip(" .,") not in plain(single_quotes(symptoms)):
             problems.append(f'Quotes words the patient did not write: "{quote}"')
     for alert in alerts:
         if alert.kind == "emergency" and plain(alert.phrase) not in clean:
@@ -82,8 +94,8 @@ def check(text, alerts, symptoms):
         hours = show(by_kind["sleep"].now)
         if not re.search(rf"(?<![\w.]){re.escape(hours)} hours\b", own):
             problems.append(f'Must give sleep as "{hours} hours"')
-        if "second low check-in in a row" not in own:
-            problems.append('Must say sleep is "the second low check-in in a row"')
+        if nth_low(by_kind["sleep"]) not in own:
+            problems.append(f'Must say sleep is "the {nth_low(by_kind["sleep"])}"')
     for kind, alert in by_kind.items():
         if show(alert.now) not in seen[kind]:
             problems.append(f"Leaves out the {kind} number, {show(alert.now)}")
