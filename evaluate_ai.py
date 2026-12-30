@@ -1,5 +1,5 @@
 """Measures both AI jobs and the checker, and writes AI_RESULTS.md.
-Run: uv run evaluate_ai.py   (about four minutes)"""
+Run: uv run evaluate_ai.py   (about five minutes)"""
 import sys
 from pathlib import Path
 
@@ -7,7 +7,7 @@ from health_alerts import model, second_look, writer
 from health_alerts.checker import check
 from health_alerts.loader import load
 from health_alerts.rules import evaluate, loose
-from tests.second_look_phrases import (FINAL_EMERGENCY, FINAL_ORDINARY, FRESH_EMERGENCY, FRESH_ORDINARY,
+from tests.second_look_phrases import (EVIDENCE_EMERGENCY, EVIDENCE_ORDINARY, FINAL_EMERGENCY, FINAL_ORDINARY, FRESH_EMERGENCY, FRESH_ORDINARY,
                                           HARD_EMERGENCY, HARD_ORDINARY, MEANS_EMERGENCY, NOT_EMERGENCY)
 from tests.test_checker import PLANTED
 
@@ -16,7 +16,8 @@ NOTE_SETS = [
     ("1. Plain wording", MEANS_EMERGENCY, NOT_EMERGENCY),
     ("2. Typos, slang, other languages and near misses", HARD_EMERGENCY, HARD_ORDINARY),
     ("3. More of the same", FRESH_EMERGENCY, FRESH_ORDINARY),
-    ("4. Final set", FINAL_EMERGENCY, FINAL_ORDINARY),
+    ("4. Written before the AI was told to flag when unsure", FINAL_EMERGENCY, FINAL_ORDINARY),
+    ("5. Written before the AI had to show the words it relied on", EVIDENCE_EMERGENCY, EVIDENCE_ORDINARY),
 ]
 PHRASES = ("chest pain", "can\u2019t breathe", "fainted")
 
@@ -29,6 +30,7 @@ def score_second_look(read, emergencies=MEANS_EMERGENCY, ordinary=NOT_EMERGENCY,
         "found": sum(m != "none" and r.status == "review" for _, m, r in rows),
         "false_flags": sum(m == "none" and r.status == "review" for _, m, r in rows),
         "by_word_list": sum(any(loose(p) in loose(t) for p in phrases) for t, _ in emergencies),
+        "with_words": sum(bool(r.words) for _, _, r in rows),
         "unread": sum(r.status == "unread" for _, _, r in rows),
     }
 
@@ -37,7 +39,8 @@ def look_section(title, look, emergencies, ordinary):
     lines = [f"### {title}: {len(look['rows'])} notes", "",
              f"- Emergencies found by the AI: {look['found']} of {len(emergencies)}",
              f"- Emergencies found by the word list alone: {look['by_word_list']} of {len(emergencies)}",
-             f"- Ordinary notes wrongly marked for review: {look['false_flags']} of {len(ordinary)}", "",
+             f"- Ordinary notes wrongly marked for review: {look['false_flags']} of {len(ordinary)}",
+             f"- Flags that point to words the patient really wrote: {look['with_words']} of {look['found'] + look['false_flags']}", "",
              "| Note | Should be | AI said | |", "|---|---|---|---|"]
     for text, meaning, r in look["rows"]:
         said = r.like or "none"
@@ -72,8 +75,8 @@ def main():
         *section("New made-up patients", results[1]),
         f"Planted mistakes caught by the checker: {sum(ok for _, ok in caught)} of {len(caught)}", "",
         "## Job 2: find emergencies in other words", "",
-        "164 made-up notes. The AI's instructions were changed once, after the third set. "
-        "Only the last set was written for the final version and never used to improve it.", "",
+        "194 made-up notes. The AI's instructions were changed twice: after set 3 and after set 4. "
+        "Set 5 was written before the current version was run, and nothing was changed after it.", "",
         *[line for look in looks for line in look_section(*look)],
     ]
     lines += ["## Planted mistakes", "",

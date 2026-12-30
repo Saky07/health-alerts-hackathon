@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="hero">
+  <h1>Know when a patient gets worse</h1>
+  <p>Nurses can't read every daily check-in. This tool reads them all, and emails the care team about the patients who need attention.</p>
+  <div class="row centre">
+    <form method="post" action="/guide"><button class="big" name="go" value="start">Show me a guided example</button></form>
+    <form method="post" action="/load-sample"><button class="big quiet">Use the sample file</button></form>
+  </div>
+  <form class="row centre upload" method="post" action="/load" enctype="multipart/form-data">
+    <label>Or load your own check-ins <input type="file" name="file" accept=".xlsx" aria-label="Excel file"></label> <button class="quiet">Load file</button>
+  </form>
+</div>
+<h2 class="centre-text">How it works</h2>
+<div class="how">
+  <div class="card"><span class="step">1</span><b>Rules decide</b><p>Each check-in is compared with the patient's usual level, the average of their first three. Fixed rules pick who gets an alert. No AI here.</p></div>
+  <div class="card"><span class="step">2</span><b>AI writes</b><p>AI on this computer writes a short summary of what changed. Code checks every number and quote before it is emailed.</p></div>
+  <div class="card"><span class="step">3</span><b>A person has the last word</b><p>AI also spots emergencies said in other words, such as "passed out". A person chooses whether to email those.</p></div>
+</div>
+{% endblock %}

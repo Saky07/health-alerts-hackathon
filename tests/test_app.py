@@ -24,8 +24,13 @@ def client(monkeypatch):
     return client
 
 
+def site(client):
+    """All four tabs, as one text."""
+    return "".join(client.get(p, follow_redirects=True).text for p in ("/", "/alerts", "/second-look", "/history"))
+
+
 def test_page_lists_all_ten_patients(client):
-    page = client.get("/").text
+    page = site(client)
     assert all(f"P{n:03}" in page for n in range(1, 11))
     assert "Write and send 8 emails" in page and mailer.DISCLAIMER in page
 
@@ -38,7 +43,7 @@ def test_sending_twice_sends_once(client):
 
 def test_changing_a_level_changes_who_gets_an_alert(client):
     client.post("/levels", data={"pain": "2", "mood": "2", "sleep": "2.5"})
-    assert "Write and send 13 emails" in client.get("/").text
+    assert "Write and send 13 emails" in site(client)
 
 
 def test_new_emergency_check_in_with_a_missing_answer(client):
@@ -71,7 +76,8 @@ def fake_read(symptoms, phrases):
 def test_second_look_asks_a_person_to_review_but_sends_no_email(client, monkeypatch):
     monkeypatch.setattr(second_look, "read", fake_read)
     passed_out(client)
-    page = client.post("/second-look", follow_redirects=True).text
+    client.post("/second-look")
+    page = site(client)
     assert "Please review" in page and "Passed out" in page
     assert "Write and send 8 emails" in page
 
@@ -88,14 +94,15 @@ def test_second_look_reads_each_text_only_once(client, monkeypatch):
     monkeypatch.setattr(second_look, "read", fake_read)
     client.post("/second-look")
     passed_out(client)
-    assert "Read 1 symptom note" in client.get("/").text
+    assert "Read 1 symptom note" in site(client)
 
 
 def test_when_the_ai_is_off_the_page_says_not_read(client, monkeypatch):
     calls = []
     off = Reading("unread", error="Could not reach Ollama. Is it running?")
     monkeypatch.setattr(second_look, "read", lambda s, p: calls.append(s) or off)
-    page = client.post("/second-look", follow_redirects=True).text
+    client.post("/second-look")
+    page = client.get("/second-look").text
     assert "Could not reach Ollama" in page and "not read yet" in page
     assert "Nothing to review" not in page
     assert len(calls) == 1
@@ -111,11 +118,11 @@ def test_a_level_that_would_switch_an_alert_off_is_refused(client, bad):
 def test_page_says_when_a_patient_cannot_be_checked(client):
     with open("data/new-patients.xlsx", "rb") as f:
         client.post("/load", data={"file": (f, "new-patients.xlsx")})
-    assert "Can't check" in client.get("/").text.replace("&#39;", "'")
+    assert "Can't check" in site(client).replace("&#39;", "'")
 
 
 def order(client):
-    return re.findall(r'<td><a href="/patient/(\w+)"', client.get("/").text)
+    return re.findall(r'<td><a href="/patient/(\w+)"', site(client))
 
 
 def test_most_urgent_patients_come_first(client):
@@ -141,13 +148,13 @@ def test_a_person_can_approve_a_review_and_it_is_emailed_once(client, monkeypatc
     assert [m["Subject"] for m in client.outbox] == ["[PLEASE REVIEW] P001, check-in 2026-12-08"]
     text = client.outbox[0].get_body(("plain",)).get_content()
     assert "Passed out" in text and "approved by a person" in text and mailer.DISCLAIMER in text
-    assert "Write and send 8 emails" in client.get("/").text
+    assert "Write and send 8 emails" in site(client)
 
 
 def test_a_person_can_dismiss_a_review_and_nothing_is_sent(client, monkeypatch):
     flagged(client, monkeypatch)
     client.post("/review", data={"patient": "P001", "date": "2026-12-08", "decision": "dismiss"})
-    page = client.get("/").text
+    page = site(client)
     assert client.outbox == [] and 'value="dismiss"' not in page and "not an emergency" in page
 
 
@@ -168,7 +175,7 @@ def test_patient_page_draws_a_chart_with_the_usual_level(client):
 
 def test_first_screen_explains_the_tool_and_offers_the_sample_file(client):
     web.state.update(data=None)
-    page = client.get("/").text
+    page = site(client)
     assert "How it works" in page and "Use the sample file" in page
 
 
@@ -178,16 +185,16 @@ def test_sample_file_loads_with_one_click(client):
 
 
 def test_page_says_when_the_ai_or_inbox_is_off(client, monkeypatch):
-    page = client.get("/").text
+    page = site(client)
     assert "AI ready" in page and "Test inbox ready" in page
     monkeypatch.setattr(model, "ready", lambda: False)
     monkeypatch.setattr(mailer, "ready", lambda: False)
-    page = client.get("/").text
+    page = site(client)
     assert "AI is off" in page and "Test inbox is off" in page
 
 
 def test_page_states_the_alert_rules_in_use(client):
-    assert "pain is 3 or more above usual" in client.get("/").text
+    assert "pain is 3 or more above usual" in site(client)
     page = client.post("/levels", data={"pain": "2", "mood": "2", "sleep": "2.5"}, follow_redirects=True).text
     assert "pain is 2 or more above usual" in page and "Changed from the file" in page
 
@@ -197,14 +204,14 @@ def test_page_shows_what_was_written_and_how_it_was_checked(client, monkeypatch)
              {"text": "Good text.", "problems": []}]
     monkeypatch.setattr(writer, "write", lambda r: writer.Summary("Good text.", "ai", tries))
     client.post("/send")
-    page = client.get("/").text
+    page = site(client)
     assert page.count("Good text.") == 8 and "Passed the checks" in page
     assert "Pain is 9." in page and "9 is not one of the pain numbers" in page
 
 
 @pytest.mark.parametrize("path,data,place", [
-    ("/levels", {"pain": "2", "mood": "2", "sleep": "2.5"}, "#who"),
-    ("/second-look", {}, "#look"), ("/send", {}, "#send"),
+    ("/levels", {"pain": "2", "mood": "2", "sleep": "2.5"}, "/"),
+    ("/second-look", {}, "/second-look"), ("/send", {}, "/alerts"),
 ])
 def test_page_stays_where_the_person_was_working(client, monkeypatch, path, data, place):
     monkeypatch.setattr(second_look, "read", fake_read)
@@ -212,7 +219,7 @@ def test_page_stays_where_the_person_was_working(client, monkeypatch, path, data
 
 
 def test_dates_are_easy_to_read(client):
-    page = client.get("/").text
+    page = site(client)
     assert "Dec 5" in page and "2026-12-05:" not in page
 
 
@@ -228,7 +235,7 @@ def test_the_words_the_ai_relied_on_are_highlighted_and_safe(client, monkeypatch
 
 def test_a_flag_without_matching_words_says_so(client, monkeypatch):
     flagged(client, monkeypatch)
-    assert "did not match the note" in client.get("/").text
+    assert "did not match the note" in site(client)
 
 
 def test_patient_page_shows_the_evidence_for_each_alert(client):
@@ -241,7 +248,7 @@ def test_a_blank_answer_never_looks_reassuring(client):
                                                 "sleep": "7", "symptoms": ""})
     page = client.get("/patient/P001").text
     assert "Not fully checked" in page
-    home = client.get("/").text
+    home = site(client)
     assert "Dec 8: pain not answered" in home
 
 
@@ -252,37 +259,37 @@ def test_email_says_which_rule_was_met(client):
 
 
 def queue(page):
-    return re.findall(r'<details class="item[^>]*data-id="([^"]+)"', page)
+    return re.findall(r'<details class="card item[^>]*data-id="([^"]+)"', page)
 
 
 P005 = {"patient": "P005", "date": "2026-12-05"}
 
 
 def test_queue_puts_emergencies_then_several_signs_first(client):
-    items = queue(client.get("/").text)
+    items = queue(site(client))
     assert len(items) == 8 and items[:2] == ["P010 2026-12-02", "P005 2026-12-05"]
 
 
 def test_reviewing_an_alert_records_who_and_when_and_moves_it_down(client):
-    assert "8 need attention" in client.get("/").text
+    assert "8 need attention" in site(client)
     client.post("/status", data={**P005, "status": "reviewed", "who": "Nurse B"})
-    page = client.get("/").text
+    page = site(client)
     assert "7 need attention" in page and queue(page)[-1] == "P005 2026-12-05"
     assert re.search(r"Reviewed by Nurse B at \d\d:\d\d", page)
 
 
 def test_alert_can_be_escalated_and_reopened(client):
     client.post("/status", data={**P005, "status": "escalated", "who": "Nurse A"})
-    assert "Escalated by Nurse A" in client.get("/").text
+    assert "Escalated by Nurse A" in site(client)
     client.post("/status", data={**P005, "status": "new", "who": "Nurse A"})
-    assert "8 need attention" in client.get("/").text
+    assert "8 need attention" in site(client)
 
 
 def test_made_up_statuses_people_and_alerts_are_ignored(client):
     client.post("/status", data={**P005, "status": "deleted", "who": "Nurse A"})
     client.post("/status", data={**P005, "status": "reviewed", "who": "<script>"})
     client.post("/status", data={"patient": "P001", "date": "2026-12-05", "status": "reviewed", "who": "Nurse A"})
-    assert "8 need attention" in client.get("/").text
+    assert "8 need attention" in site(client)
 
 
 @pytest.mark.parametrize("query,expected", [
@@ -290,29 +297,29 @@ def test_made_up_statuses_people_and_alerts_are_ignored(client):
     ("patient=P003&date=2026-12-06", 1), ("status=reviewed", 0), ("status=new", 8), ("urgency=nonsense", 8),
 ])
 def test_filters_narrow_the_queue(client, query, expected):
-    page = client.get("/?" + query).text
+    page = client.get("/alerts?" + query).text
     assert len(queue(page)) == expected
     assert ("No alerts match" in page) == (expected == 0)
 
 
 def test_filters_stay_on_after_a_review(client):
     r = client.post("/status", data={**P005, "status": "reviewed", "who": "Nurse A"},
-                    headers={"Referer": "http://127.0.0.1:5005/?patient=P005&bad=1#alerts"})
-    assert r.location.endswith("/?patient=P005#alerts")
+                    headers={"Referer": "http://127.0.0.1:5005/alerts?patient=P005&bad=1"})
+    assert r.location.endswith("/alerts?patient=P005")
 
 
 def test_note_is_beside_the_summary_and_the_rule_is_named_as_the_decider(client):
-    page = client.get("/?patient=P005").text
+    page = client.get("/alerts?patient=P005").text
     assert "Feel low, not eating much" in page and "Not written yet" in page
     assert "Decided by fixed rules, not AI" in page
     client.post("/send")
-    assert "Plain summary, no AI" in client.get("/?patient=P005").text
+    assert "Plain summary, no AI" in client.get("/alerts?patient=P005").text
 
 
 def test_ai_flag_decision_records_who_and_when(client, monkeypatch):
     flagged(client, monkeypatch)
     client.post("/review", data={"patient": "P001", "date": "2026-12-08", "decision": "dismiss", "who": "Doctor A"})
-    assert re.search(r"Marked as not an emergency by Doctor A at \d\d:\d\d", client.get("/").text)
+    assert re.search(r"Marked as not an emergency by Doctor A at \d\d:\d\d", site(client))
 
 
 def test_history_records_what_happened_in_order(client, monkeypatch):
@@ -326,7 +333,7 @@ def test_history_records_what_happened_in_order(client, monkeypatch):
     expected = ["Loaded check-ins.xlsx", "Refused bad.xlsx", "pain 3 to 2", "Added a check-in for P001",
                 "AI read", "P001, Dec 8: emailed", "Sent 13 alert emails", "P005, Dec 5: marked reviewed"]
     assert len(log) == len(expected) and all(e in t for e, t in zip(expected, log))
-    assert "Session history" in client.get("/").text
+    assert "Sent 13 alert emails" in client.get("/history").text
 
 
 def test_guided_example_walks_through_four_steps(client):
@@ -335,8 +342,26 @@ def test_guided_example_walks_through_four_steps(client):
     page = client.get(r.location).text
     assert "Step 1 of 4" in page and "All patients are made up" in page
     places = [client.post("/guide", data={"go": "next"}).location for _ in range(3)]
-    assert [p.split("5005")[-1] for p in places] == ["/patient/P005", "/#look", "/#look"]
-    assert "Step 4 of 4" in client.get("/").text
+    assert [p.split("5005")[-1] for p in places] == ["/patient/P005", "/second-look", "/second-look"]
+    assert "Step 4 of 4" in site(client)
     assert "passed out" in client.get("/patient/P002").text.lower()
     client.post("/guide", data={"go": "next"})
-    assert "of 4" not in client.get("/").text
+    assert "of 4" not in site(client)
+
+
+def test_each_tab_does_one_job(client):
+    patients, alerts = client.get("/").text, client.get("/alerts").text
+    assert "Who needs an alert" in patients and "Mark reviewed" not in patients
+    assert "Mark reviewed" in alerts and "Try different alert levels" not in alerts
+    assert 'aria-current="page"' in patients
+
+
+def test_tabs_lead_back_to_the_start_until_a_file_is_loaded(client):
+    web.state.update(data=None)
+    for path in ("/alerts", "/second-look", "/patient/P001"):
+        assert client.get(path).location == "/"
+
+
+def test_email_button_also_names_how_many_are_left(client):
+    client.post("/send")
+    assert "All 8 alerts emailed" in client.get("/").text

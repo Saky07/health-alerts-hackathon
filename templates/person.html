@@ -1,0 +1,1 @@
+{% macro person(people, who) %}<label>I am <select name="who">{% for w in people %}<option {{ "selected" if w == who }}>{{ w }}</option>{% endfor %}</select></label>{% endmacro %}

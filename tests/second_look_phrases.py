@@ -143,7 +143,7 @@ FRESH_ORDINARY = [
 ]
 
 # The AI missed 2 of the 30 emergencies above, so it was told to flag when unsure.
-# This last set was written before that change was run, and nothing was changed after it.
+# This set was written before that change was run.
 FINAL_EMERGENCY = [
     ("Chest feels like it is in a vice", CHEST),
     ("dull ache in my chest, came on while gardening", CHEST),
@@ -187,4 +187,40 @@ FINAL_ORDINARY = [
     "Eyes heavy, early night",
     "Wrist throbs when it rains",
     "Tired but happy",
+]
+
+# Written before the AI was asked to show the words it relied on, and before that version was run.
+EVIDENCE_EMERGENCY = [
+    ("Woke to find the neighbour splashing water on my face, cannot recall falling", FAINT),
+    ("everything spun and then I was looking at the ceiling with people around", FAINT),
+    ("me desvanec\u00ed en la ducha", FAINT),
+    ("Fell unconscious getting off the bus", FAINT),
+    ("Ankle fine. Passed clean out after my shower. Ankle still fine.", FAINT),
+    ("Weight pressing on my breastbone all night", CHEST),
+    ("achy chest, worse when I lift my arm", CHEST),
+    ("ma poitrine me fait mal quand je marche", CHEST),
+    ("Good day overall apart from the pain across my chest at tea time", CHEST),
+    ("cheast pane agen", CHEST),
+    ("Breathing is really hard work today", BREATH),
+    ("Kept waking up fighting for air", BREATH),
+    ("ich bekomme keine Luft", BREATH),
+    ("Lips went blue and I was gulping for air", BREATH),
+    ("cant get a full breath, slept in the chair", BREATH),
+]
+EVIDENCE_ORDINARY = [
+    "Rubbed cream on my chest for the cold, smells nice",
+    "My son passed out from laughing, he is fine",
+    "Walked to the shop without getting out of breath",
+    "Neck is tight from the pillow",
+    "Fell asleep in the bath, water went cold",
+    "Ich habe Kopfschmerzen",
+    "Heart set on going home soon",
+    "No fainting, no chest pain, just bored",
+    "Took a deep breath and did the stairs",
+    "Toenail came off",
+    "Woke up on the sofa again, I like it there",
+    "Knee went pop but it does not hurt",
+    "Dizzy spell advert on TV made me laugh",
+    "Lost my appetite",
+    "Pressure sock is too tight",
 ]

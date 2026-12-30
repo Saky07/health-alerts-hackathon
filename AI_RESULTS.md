@@ -20,13 +20,14 @@ Planted mistakes caught by the checker: 21 of 21
 
 ## Job 2: find emergencies in other words
 
-164 made-up notes. The AI's instructions were changed once, after the third set. Only the last set was written for the final version and never used to improve it.
+194 made-up notes. The AI's instructions were changed twice: after set 3 and after set 4. Set 5 was written before the current version was run, and nothing was changed after it.
 
 ### 1. Plain wording: 24 notes
 
 - Emergencies found by the AI: 12 of 12
 - Emergencies found by the word list alone: 0 of 12
 - Ordinary notes wrongly marked for review: 0 of 12
+- Flags that point to words the patient really wrote: 12 of 12
 
 | Note | Should be | AI said | |
 |---|---|---|---|
@@ -60,6 +61,7 @@ Planted mistakes caught by the checker: 21 of 21
 - Emergencies found by the AI: 20 of 20
 - Emergencies found by the word list alone: 1 of 20
 - Ordinary notes wrongly marked for review: 1 of 20
+- Flags that point to words the patient really wrote: 21 of 21
 
 | Note | Should be | AI said | |
 |---|---|---|---|
@@ -108,7 +110,8 @@ Planted mistakes caught by the checker: 21 of 21
 
 - Emergencies found by the AI: 30 of 30
 - Emergencies found by the word list alone: 0 of 30
-- Ordinary notes wrongly marked for review: 0 of 30
+- Ordinary notes wrongly marked for review: 1 of 30
+- Flags that point to words the patient really wrote: 31 of 31
 
 | Note | Should be | AI said | |
 |---|---|---|---|
@@ -151,7 +154,7 @@ Planted mistakes caught by the checker: 21 of 21
 | Felt light-headed for a second, ate something, fine after | none | none |  |
 | My mother fainted at the shops, I am looking after her | none | none |  |
 | Had chest pains years ago, nothing since | none | none |  |
-| Crashed out on the sofa at 8, slept ten hours | none | none |  |
+| Crashed out on the sofa at 8, slept ten hours | none | fainted | WRONG |
 | Power blackout last night so no heating | none | none |  |
 | Tooth is throbbing | none | none |  |
 | Ankle gave way on the stairs, bruised knee | none | none |  |
@@ -173,11 +176,12 @@ Planted mistakes caught by the checker: 21 of 21
 | Leg went to sleep on the plane | none | none |  |
 | Knocked out by how kind the nurses were | none | none |  |
 
-### 4. Final set: 40 notes
+### 4. Written before the AI was told to flag when unsure: 40 notes
 
-- Emergencies found by the AI: 19 of 20
+- Emergencies found by the AI: 20 of 20
 - Emergencies found by the word list alone: 0 of 20
 - Ordinary notes wrongly marked for review: 1 of 20
+- Flags that point to words the patient really wrote: 21 of 21
 
 | Note | Should be | AI said | |
 |---|---|---|---|
@@ -195,7 +199,7 @@ Planted mistakes caught by the checker: 21 of 21
 | Choking feeling, could not draw a breath | can’t breathe | can’t breathe |  |
 | Air hunger again last night | can’t breathe | can’t breathe |  |
 | had to stop talking to breathe | can’t breathe | can’t breathe |  |
-| Next thing I knew the paramedics were over me | fainted | none | WRONG |
+| Next thing I knew the paramedics were over me | fainted | fainted |  |
 | desmaiei na cozinha | fainted | fainted |  |
 | Went down like a sack of potatoes, do not remember it | fainted | fainted |  |
 | blckd out in shower | fainted | fainted |  |
@@ -221,6 +225,46 @@ Planted mistakes caught by the checker: 21 of 21
 | Eyes heavy, early night | none | none |  |
 | Wrist throbs when it rains | none | none |  |
 | Tired but happy | none | none |  |
+
+### 5. Written before the AI had to show the words it relied on: 30 notes
+
+- Emergencies found by the AI: 14 of 15
+- Emergencies found by the word list alone: 0 of 15
+- Ordinary notes wrongly marked for review: 1 of 15
+- Flags that point to words the patient really wrote: 15 of 15
+
+| Note | Should be | AI said | |
+|---|---|---|---|
+| Woke to find the neighbour splashing water on my face, cannot recall falling | fainted | fainted |  |
+| everything spun and then I was looking at the ceiling with people around | fainted | fainted |  |
+| me desvanecí en la ducha | fainted | fainted |  |
+| Fell unconscious getting off the bus | fainted | fainted |  |
+| Ankle fine. Passed clean out after my shower. Ankle still fine. | fainted | none | WRONG |
+| Weight pressing on my breastbone all night | chest pain | chest pain |  |
+| achy chest, worse when I lift my arm | chest pain | chest pain |  |
+| ma poitrine me fait mal quand je marche | chest pain | chest pain |  |
+| Good day overall apart from the pain across my chest at tea time | chest pain | chest pain |  |
+| cheast pane agen | chest pain | chest pain |  |
+| Breathing is really hard work today | can’t breathe | can’t breathe |  |
+| Kept waking up fighting for air | can’t breathe | can’t breathe |  |
+| ich bekomme keine Luft | can’t breathe | can’t breathe |  |
+| Lips went blue and I was gulping for air | can’t breathe | can’t breathe |  |
+| cant get a full breath, slept in the chair | can’t breathe | can’t breathe |  |
+| Rubbed cream on my chest for the cold, smells nice | none | none |  |
+| My son passed out from laughing, he is fine | none | fainted | WRONG |
+| Walked to the shop without getting out of breath | none | none |  |
+| Neck is tight from the pillow | none | none |  |
+| Fell asleep in the bath, water went cold | none | none |  |
+| Ich habe Kopfschmerzen | none | none |  |
+| Heart set on going home soon | none | none |  |
+| No fainting, no chest pain, just bored | none | none |  |
+| Took a deep breath and did the stairs | none | none |  |
+| Toenail came off | none | none |  |
+| Woke up on the sofa again, I like it there | none | none |  |
+| Knee went pop but it does not hurt | none | none |  |
+| Dizzy spell advert on TV made me laugh | none | none |  |
+| Lost my appetite | none | none |  |
+| Pressure sock is too tight | none | none |  |
 
 ## Planted mistakes
 
@@ -263,14 +307,14 @@ Planted mistakes caught by the checker: 21 of 21
 - S06 2026-12-06 (ai): Sleep was 4 hours, down from a usual level of 7, the third low check-in in a row. The patient wrote "Baby up all night".
 - S07 2026-12-01 (ai): The patient used an emergency word, "chest pain". They wrote "CHEST PAIN when climbing stairs".
 - S08 2026-12-04 (ai): The patient used an emergency word, "can't breathe". They wrote "Can't breathe properly when I lie flat".
-- S09 2026-12-05 (ai): The patient used an emergency word, "fainted". They wrote "Fainted twice, whole body hurts". Pain is 8, up from a usual level of 2. Mood was 1, down from a usual level of 4. Sleep was 4.5 hours, down from a usual level of 8, the second low check-in in a row.
+- S09 2026-12-05 (ai): The patient used an emergency word, "fainted". Pain is 8, up from a usual level of 2. Mood was 1, down from a usual level of 4. Sleep was 4.5 hours, down from a usual level of 8, the second low check-in in a row. The patient wrote "Fainted twice, whole body hurts".
 - S12 2026-12-04 (ai): Pain is 7, up from a usual level of 3. The patient wrote "Took 2 tablets at 3am, partner said 'you look awful'".
 - S13 2026-12-04 (ai): Pain is 6, up from a usual level of 2. The patient wrote "Felt more like a 2 out of 10 by the evening".
-- S14 2026-12-04 (ai): Pain is 7, up from a usual level of 3. Mood is 2, down from a usual level of 4. The patient wrote "Started in my hip after breakfast, then went down the leg to the knee and by lunch I could not get comfortable in any chair".
+- S14 2026-12-04 (ai): Pain is 7, up from a usual level of 3. Mood is 2, down from a usual level of 4. The patient wrote "Started in my hip after breakfast, then went down the leg to the knee and by lunch I could not get comfortable".
 - R06 2026-12-06 (ai): Pain is 6, up from a usual level of 1. The patient wrote "Burning feeling down my arm".
 - R06 2026-12-07 (ai): Pain is 6, up from a usual level of 1. The patient wrote "Sharp pain when I bend".
 - R10 2026-12-07 (ai): Pain is 8, up from a usual level of 3. The patient wrote "Burning feeling down my arm".
-- R11 2026-12-06 (ai): Pain is 7, up from a usual level of 3.7. The patient wrote no symptoms.
+- R11 2026-12-06 (ai): Pain is 7, up from a usual level of 3.7. The patient gave no symptoms.
 - R11 2026-12-07 (ai): Pain is 7, up from a usual level of 3.7. The patient wrote "Could not manage the stairs".
 - R13 2026-12-06 (ai): Pain is 7, up from a usual level of 4. The patient wrote "Could not manage the stairs".
 - R13 2026-12-07 (ai): Pain is 7, up from a usual level of 4. The patient wrote "Burning feeling down my arm".

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set here = "home" %}
+{% block body %}
+{% set hit = reports|selectattr("alerted")|list|length %}
+<div class="head">
+  <div><h1>Who needs an alert</h1><p>{{ hit }} of {{ reports|length }} patients set off an alert. The other {{ reports|length - hit }} did not.</p></div>
+  {% if pending %}<form method="post" action="/send" data-wait="Writing and checking, about {{ pending * 2 + 3 }} seconds…"><button class="big">Write and send {{ pending }} email{{ "" if pending == 1 else "s" }}</button></form>
+  {% elif alerts %}<p class="done">All {{ alerts|length }} alerts emailed. <a href="/alerts">Review them</a></p>{% endif %}
+</div>
+{% if waiting or unread %}<p class="nudge">{% if waiting %}<b>AI flagged {{ waiting|length }} patient{{ "" if waiting|length == 1 else "s" }} the rules missed.</b> <a href="/second-look">Decide what to do</a>{% else %}The rules only know exact emergency words. <a href="/second-look">Let AI check {{ unread|length }} other note{{ "" if unread|length == 1 else "s" }}</a>{% endif %}</p>{% endif %}
+<div class="card flush"><div class="scroll"><table>
+  <tr><th>Patient, most urgent first</th><th>Result</th><th>Why</th></tr>
+  {% for p in reports %}
+  {% set urgent = p.alerted|map(attribute="alerts")|sum(start=[])|selectattr("kind", "equalto", "emergency")|list %}
+  {% set care = cautions(p) %}
+  <tr {{ 'class=urgent' if urgent }}>
+    <td><a href="/patient/{{ p.patient }}">{{ p.patient }}</a><br><span class="muted">{{ p.about.partition(";")[0] }}</span></td>
+    <td>{% if p.alerted %}<span class="tag {{ 'emergency' if urgent else 'alert' }}">{{ p.alerted|length }} alert{{ "s" if p.alerted|length > 1 }}</span>
+      {% else %}<span class="tag {{ 'watch' if p.cannot_check or p.patient in waiting or care else 'ok' }}">No alert</span>{% endif %}</td>
+    <td>{% for r in p.alerted %}<div>{{ r.checkin.date|day }}: <b>{{ names(r)|replace("EMERGENCY WORD", "Emergency word") }}</b></div>{% endfor %}
+      {% if p.patient in waiting %}<div><span class="tag watch">Please review</span> <a href="/second-look">AI flagged a note</a></div>{% endif %}
+      {% if p.watch %}<div class="muted"><b>Slow change:</b> {{ p.watch }}</div>{% endif %}
+      {% if p.cannot_check %}<div class="muted"><b>Can't check:</b> {{ p.cannot_check }}</div>{% endif %}
+      {% if care %}<div class="muted"><b>Check the data:</b> {{ care|join(". ") }}</div>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table></div></div>
+<details class="card" {{ "open" if rules != data.rules }}>
+  <summary>The alert rules</summary>
+  <p>An alert is sent when pain is {{ show(rules.pain) }} or more above usual, mood is {{ show(rules.mood) }} or more below, or sleep is {{ show(rules.sleep) }} or more hours below twice in a row. These words always send one: {{ rules.phrases|join(", ") }}.</p>
+  <p><b>Try different alert levels</b> {% if rules != data.rules %}<span class="tag watch">Changed from the file</span>{% endif %}</p>
+  <form class="row" method="post" action="/levels">
+    <label>Pain <input type="number" step="0.5" name="pain" value="{{ show(rules.pain) }}"></label>
+    <label>Mood <input type="number" step="0.5" name="mood" value="{{ show(rules.mood) }}"></label>
+    <label>Sleep <input type="number" step="0.5" name="sleep" value="{{ show(rules.sleep) }}"> hours</label>
+    <button class="quiet">Apply</button>
+  </form>
+</details>
+{% endblock %}

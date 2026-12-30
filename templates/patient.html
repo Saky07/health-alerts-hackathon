@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block body %}
-<p class="lead"><a href="/">Back to all patients</a></p>
-{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+{% set here = "home" %}
+<p><a href="/">All patients</a></p>
+<div class="head"><div><h1>{{ p.patient }}</h1><p>{{ p.about }}</p></div></div>
 <div class="card">
-  <h2>{{ p.patient }} <span class="muted">{{ p.about }}</span></h2>
   <p class="muted">The dashed line is the usual level: the average of the first three check-ins, blanks left out. Red dots set off an alert.</p>
   <div class="charts">
   {% for m, name in (("pain", "Pain"), ("mood", "Mood"), ("sleep", "Sleep, hours")) %}{% set c = charts[m] %}

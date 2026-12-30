@@ -13,10 +13,10 @@ You need [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com/) and [Ma
 1. Run `ollama serve` in one terminal, and `ollama pull qwen3.5:9b` once (7.6 GB; tested on a Mac with 16 GB of memory).
 2. Run `mailpit` in a second terminal. The test inbox is at http://127.0.0.1:8025
 3. Run `uv run app.py` in a third, then open http://127.0.0.1:5005
-4. Load `data/check-ins.xlsx`, press "Read symptom notes" for the AI second look, then "Write and send".
+4. Press "Show me a guided example" for a four-step tour, or "Use the sample file" to go straight in.
 
 If Ollama is off, it still sends every alert, with a plain summary that says no AI was used.
-Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about four minutes).
+Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about five minutes).
 
 ## How it works
 
@@ -24,11 +24,20 @@ Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about four minutes).
 |---|---|
 | `health_alerts/loader.py` | Reads the check-ins and the alert rules from the Excel file |
 | `health_alerts/rules.py` | Works out usual levels and who gets an alert. No AI |
+| `health_alerts/explain.py` | Shows why each alert was set off, and which data to be careful with. No AI |
 | `health_alerts/writer.py` | Asks the AI what changed, retries once, then uses plain facts |
 | `health_alerts/checker.py` | Compares the AI's summary with the check-in. No AI |
 | `health_alerts/second_look.py` | Asks the AI if a symptom note means an emergency in other words. A person decides what to do |
 | `health_alerts/model.py` | Talks to the AI model on this computer |
 | `health_alerts/mailer.py` | Sends the email to the test inbox on this computer only |
+
+## What a nurse can do
+
+- See why each alert was set off: the check-in, the sum behind the usual level, the gap and the rule that was met.
+- Work through the alerts, most urgent first. Filter them, then mark each one reviewed or escalated. The tool records who did it and when.
+- Read the patient's own note beside the summary, which says if AI wrote it.
+- See missing or odd data, such as a usual level based on two answers. A blank answer never shows as a green "No alert".
+- Look back at the session history: files loaded, levels changed, emails sent and decisions made.
 
 ## How well the AI does
 
@@ -39,13 +48,13 @@ Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about four minutes).
 - For a long, rambling note, the AI picks the part to quote. The full note is always in the email too.
 - 21 of 21 planted mistakes were caught. The checker had missed 12 of them at first. We found those by reading live results and by attacking it on purpose. One was "Sleep was 4 check-ins in a row", where 4 was the hours of sleep.
 
-**Second look.** The AI can only answer with an emergency from the list, or "none". A person sees the patient's own words, then emails the care team or marks it as not an emergency.
+**Second look.** The AI can only answer with an emergency from the list, or "none". It must also copy the words it relied on, and code checks that the patient wrote them. A person then decides.
 
-- On a final set of 40 notes, written for this version and never used to improve it, the AI found 19 of 20 emergencies. The word list alone found 0. It missed "Next thing I knew the paramedics were over me", and wrongly marked 1 of 20 ordinary notes: "Out of breath after my run, as usual".
-- Across all 164 notes, including typos, slang and other languages, it found 81 of 82 and wrongly marked 2 of 82. Some of these helped us improve it, so trust the final set more.
+- On the last set of 30 notes, written before this version was run, it found 14 of 15 emergencies and the word list alone found 0. It missed "Ankle fine. Passed clean out after my shower. Ankle still fine." It wrongly marked 1 of 15 ordinary notes: "My son passed out from laughing, he is fine".
+- Across all 194 notes, including typos, slang and other languages, it found 96 of 97 and wrongly marked 4 of 97. Earlier sets helped us improve it, so trust the last set more.
+- All 100 of its flags pointed to words the patient really wrote.
 - After it missed 2 of 30 in an earlier set, we told it to flag a note when unsure. A person checks every flag, so an extra one costs less than a miss.
 - These notes were made up with Claude Code, before running the AI on them. Real patients would turn up more misses.
-
 Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 
 ## How well the rules do
@@ -66,7 +75,9 @@ Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 ## What doesn't work yet
 
 - It runs when someone presses a button, not on a schedule.
-- A restart clears added check-ins and the list of sent alerts.
+- A restart clears everything: added check-ins, reviews and the history.
+- There is no sign-in. "Nurse A" and the other names are made up, and anyone can pick any of them.
+- "Escalated" is only a label. It doesn't contact anyone.
 - An emergency in other words is emailed only after a person approves it on the page, because the given rules decide who gets an alert.
 - The checker can't tell if the AI quoted the most important part of a long note.
 

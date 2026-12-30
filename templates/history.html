@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% set here = "history" %}
+{% block body %}
+<div class="head"><div><h1>History</h1><p>Everything done since the app was started, newest first. A restart clears it.</p></div></div>
+<div class="card flush"><table class="dates"><tr><th>Time</th><th>What happened</th><th>Who</th></tr>
+{% for e in log|reverse %}<tr><td>{{ e.time }}</td><td>{{ e.text }}</td><td>{{ e.who or "" }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

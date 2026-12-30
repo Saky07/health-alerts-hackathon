@@ -30,10 +30,10 @@ GUIDE = [
      "/patient/P001"),
     ("A rule-based alert", "On Dec 5, P005's mood and sleep are both well below usual. The table shows the sum, the gap "
      "and the rule that was met. AI had no say in this.", "/patient/P005"),
-    ("An AI flag", "We added a note for P002: \"Passed out in the shower\". The word list misses it. Press the Read button "
-     "in step 3 and AI will flag it.", "/#look"),
+    ("An AI flag", "We added a note for P002: \"Passed out in the shower\". The word list misses it. Press the "
+     "Read button and AI will flag it.", "/second-look"),
     ("A human decision", "AI only suggests. Choose who you are, then email the care team or mark P002's note as not an "
-     "emergency. Your choice appears in the session history.", "/#look"),
+     "emergency. Your choice is recorded under History.", "/second-look"),
 ]
 
 
@@ -47,10 +47,10 @@ def pairs(values, dates=False):
 
 
 def back(place):
-    """Returns to the part of the page the person was using, with their filters still on."""
+    """Returns to the tab the person was using, with their filters still on."""
     query = parse_qs(urlsplit(request.referrer or "").query)
     kept = {name: query[name][0] for name in FILTERS if name in query}
-    return redirect(url_for("home", _anchor=place, **kept))
+    return redirect(url_for(place, **kept))
 
 
 # One user on one computer, so the state lives in memory. A restart clears it.
@@ -162,16 +162,40 @@ def chart(report, measure):
             "usual": None if usual is None else y(usual)}
 
 
+def tab(template, **extra):
+    """One tab of the site, with what the navigation bar needs."""
+    if not state["data"]:
+        return render_template("start.html", ai_ready=model.ready(), inbox_ready=mailer.ready(), log=state["log"])
+    found = reports()
+    review, everything = flags(found), queue(found)
+    return render_template(
+        template, reports=most_urgent_first(found, review), key=key, review=review, waiting=waiting(review),
+        unread=unread(found), alerts=everything, new=sum(i["status"] == "new" for i in everything),
+        pending=sum(i["summary"] is None for i in everything), people=PEOPLE,
+        ai_ready=model.ready(), inbox_ready=mailer.ready(), **state, **extra)
+
+
 @app.get("/")
 def home():
-    found = reports()
-    review, alerts = flags(found), queue(found)
-    shown, chosen = filtered(alerts)
-    pending = [r for p in found for r in p.alerted if key(r) not in state["sent"]]
-    return render_template("index.html", reports=most_urgent_first(found, review), pending=pending, key=key,
-                           review=review, waiting=waiting(review), unread=unread(found),
-                           alerts=alerts, shown=shown, chosen=chosen,
-                           people=PEOPLE, urgency=URGENCY, statuses=STATUSES, ai_ready=model.ready(), inbox_ready=mailer.ready(), **state)
+    return tab("patients.html")
+
+
+@app.get("/alerts")
+def alerts():
+    if not state["data"]:
+        return redirect(url_for("home"))
+    shown, chosen = filtered(queue(reports()))
+    return tab("alerts.html", shown=shown, chosen=chosen, urgency=URGENCY)
+
+
+@app.get("/second-look")
+def look():
+    return tab("look.html") if state["data"] else redirect(url_for("home"))
+
+
+@app.get("/history")
+def history():
+    return tab("history.html")
 
 
 def use(data, name):
@@ -220,7 +244,7 @@ def levels():
         if changes:
             record("Changed alert levels: " + ", ".join(changes))
         state["rules"] = replace(state["rules"], **new)
-    return back("who")
+    return redirect(url_for("home"))
 
 
 @app.get("/patient/<patient>")
@@ -228,8 +252,7 @@ def patient(patient):
     report = next((p for p in reports() if p.patient == patient), None)
     if not report:
         return redirect(url_for("home"))
-    return render_template("patient.html", p=report, key=key, sent=state["sent"], rules=state["rules"],
-                           charts={m: chart(report, m) for m in ("pain", "mood", "sleep")})
+    return tab("patient.html", p=report, charts={m: chart(report, m) for m in ("pain", "mood", "sleep")})
 
 
 @app.post("/patient/<patient>/check-in")
@@ -332,7 +355,7 @@ def send():
         by_ai = sum(state["sent"][key(r)].source == "ai" for _, r in jobs[:count])
         record(f"Sent {count} alert email{'' if count == 1 else 's'}: {by_ai} written by AI, {count - by_ai} plain")
     flash(f"{count} alert email{'' if count == 1 else 's'} sent to the test inbox.")
-    return back("send")
+    return back("alerts")
 
 
 if __name__ == "__main__":
