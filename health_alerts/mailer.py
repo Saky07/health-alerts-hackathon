@@ -20,7 +20,8 @@ def names(result):
 
 def build_review(report, result, like):
     """For a check-in the AI flagged and a person approved. The alert rules did not send it."""
-    text = f'The patient wrote "{result.checkin.symptoms}". This may mean "{like}".'
+    guess = f'This may mean "{like}".' if like else "AI could not tell what this means."
+    text = f'The patient wrote "{result.checkin.symptoms}". {guess}'
     note = "Flagged by AI and approved by a person. The alert rules did not send this."
     return build(report, result, title="PLEASE REVIEW", text=text, note=note)
 

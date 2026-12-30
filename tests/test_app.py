@@ -365,3 +365,17 @@ def test_tabs_lead_back_to_the_start_until_a_file_is_loaded(client):
 def test_email_button_also_names_how_many_are_left(client):
     client.post("/send")
     assert "All 8 alerts emailed" in client.get("/").text
+
+
+def test_a_note_the_ai_could_not_make_out_is_shown_and_can_be_emailed(client, monkeypatch):
+    monkeypatch.setattr(second_look, "read", lambda s, p: Reading("review") if s == "Passed out" else Reading("clear"))
+    passed_out(client)
+    client.post("/second-look")
+    assert "could not tell what this means" in client.get("/second-look").text
+    client.post("/review", data={"patient": "P001", "date": "2026-12-08", "decision": "email"})
+    text = client.outbox[0].get_body(("plain",)).get_content()
+    assert "could not tell what this means" in text and '""' not in text
+
+
+def test_second_look_says_what_it_does_not_look_for(client):
+    assert "does not look for other emergencies" in client.get("/second-look").text

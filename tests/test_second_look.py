@@ -43,3 +43,18 @@ def test_the_words_the_ai_relied_on_are_kept_as_the_patient_wrote_them():
 def test_words_the_patient_did_not_write_are_dropped_but_the_note_is_still_reviewed():
     reading = read("Legs went and I was on the floor", PHRASES, answers("fainted", "lost consciousness"))
     assert (reading.status, reading.words) == ("review", "")
+
+
+def test_a_note_the_ai_cannot_make_out_goes_to_a_person():
+    reading = read("glorp zint", PHRASES, answers("unclear"))
+    assert (reading.status, reading.like) == ("review", "")
+
+
+def test_highlight_uses_whole_words():
+    assert read("The drain is blocked. LOC 20 seconds", PHRASES, answers("fainted", "LOC")).words == "LOC"
+    assert read("Unblocked", PHRASES, answers("fainted", "block")).words == ""
+
+
+def test_highlight_still_works_in_a_language_without_spaces():
+    note = "\u4eca\u5929\u80f8\u53e3\u5f88\u75db"
+    assert read(note, PHRASES, answers("chest pain", "\u80f8\u53e3\u5f88\u75db")).words == "\u80f8\u53e3\u5f88\u75db"
