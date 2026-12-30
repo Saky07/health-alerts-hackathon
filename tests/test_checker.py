@@ -5,6 +5,8 @@ from health_alerts.rules import Alert
 
 PAIN = [Alert("pain", 6, 2)]
 BOTH = [Alert("mood", 2, 4), Alert("sleep", 4.5, 22 / 3, 4.5)]
+SLEEP = [Alert("sleep", 4, 7, 4.5)]
+WOKE = "Woke up a lot"
 SWELLING = "Swelling and throbbing in left leg"
 LOW = "Feel low, not eating much"
 
@@ -12,7 +14,7 @@ GOOD = [
     ('Pain is 6, up from a usual level of 2. The patient wrote "Swelling and throbbing in left leg."',
      PAIN, SWELLING),
     ("Mood is 2, down from a usual level of 4. Sleep was 4.5 hours, below a usual level of 7.3, "
-     'for two check-ins in a row. The patient wrote "Feel low, not eating much".', BOTH, LOW),
+     'the second low check-in in a row. The patient wrote "Feel low, not eating much".', BOTH, LOW),
     ('The patient reported "Fainted in the kitchen this morning".',
      [Alert("emergency", phrase="fainted")], "Fainted in the kitchen this morning"),
 ]
@@ -26,8 +28,16 @@ PLANTED = [
     ("invented quote", 'Pain is 6, up from a usual level of 2. The patient wrote "I fell".', PAIN, SWELLING),
     ("missing alert", "Mood is 2, down from a usual level of 4.", BOTH, LOW),
     ("measures mixed up", "Mood is 4.5, down from a usual level of 7.3. Sleep was 2 hours, "
-     "below a usual level of 4, for two check-ins in a row.", BOTH, LOW),
+     "below a usual level of 4, the second low check-in in a row.", BOTH, LOW),
     ("emergency word left out", "The patient reported feeling unwell this morning.",
+     [Alert("emergency", phrase="fainted")], "Fainted in the kitchen this morning"),
+    # The next four come from our first live tests. The checker missed them at the time.
+    ("hours written as check-ins", "Sleep was 4 check-ins in a row, compared with the usual level of 7.",
+     SLEEP, WOKE),
+    ("same hours claimed for both check-ins", "Sleep was 4 hours for two check-ins in a row, "
+     "compared with the usual level of 7.", SLEEP, WOKE),
+    ("second low check-in left out", "Sleep was 4 hours, compared with a usual level of 7.", SLEEP, WOKE),
+    ("false reassurance", 'Emergency: fainted. There were no changes to usual measures reported.',
      [Alert("emergency", phrase="fainted")], "Fainted in the kitchen this morning"),
 ]
 

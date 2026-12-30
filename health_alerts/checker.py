@@ -14,6 +14,7 @@ NOT_ALLOWED = (
     r"medicine|treat\w*|prescri\w*|consider|likely|probably|might|may|suggests?|"
     r"indicat\w*|caus\w*|because|due to|risk|he|she|his|her)\b"
 )
+REASSURING = r"\b(no (?:other )?changes?|unchanged|normal|stable|fine|okay|not? (?:serious|urgent))\b"
 NUMBER = r"(?<![\w.])\d+(?:\.\d+)?"
 NUMBER_WORDS = r"\b(two|three|four|five|six|seven|eight|nine|ten|twice|double\w*|half)\b"
 MAX_WORDS = 60
@@ -43,10 +44,11 @@ def check(text, alerts, symptoms):
 
     # Patient words are checked above; the rest is checked as the AI's own claims.
     own = re.sub(r'"[^"]*"', "", clean)
-    own = re.sub(r"\btwo check-ins in a row|\blast two check-ins", "", own)
     own = re.sub(r"(?<=\d) out of (?:5|10)\b|(?<=\d)/(?:5|10)\b", "", own)
     for word in re.findall(NOT_ALLOWED, own):
         problems.append(f'Uses "{word}": no causes, advice, guesses or he/she')
+    for word in re.findall(REASSURING, own):
+        problems.append(f'Uses "{word}": say only what got worse')
     for word in re.findall(NUMBER_WORDS, own):
         problems.append(f'Write "{word}" as a digit so it can be checked')
 
@@ -76,6 +78,12 @@ def check(text, alerts, symptoms):
             stated_usual.add(alert.kind)
             if show(float(n)) != show(alert.usual):
                 problems.append(f"Usual {alert.kind} level is {show(alert.usual)}, not {n}")
+    if "sleep" in by_kind:
+        hours = show(by_kind["sleep"].now)
+        if not re.search(rf"(?<![\w.]){re.escape(hours)} hours\b", own):
+            problems.append(f'Must give sleep as "{hours} hours"')
+        if "second low check-in in a row" not in own:
+            problems.append('Must say sleep is "the second low check-in in a row"')
     for kind, alert in by_kind.items():
         if show(alert.now) not in seen[kind]:
             problems.append(f"Leaves out the {kind} number, {show(alert.now)}")
