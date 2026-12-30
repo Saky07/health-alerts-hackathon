@@ -1,6 +1,7 @@
 """Local web app. Run: uv run app.py, then open http://127.0.0.1:5005"""
 from dataclasses import replace
 from datetime import date
+from math import isfinite
 
 from flask import Flask, flash, redirect, render_template, request, url_for
 
@@ -67,7 +68,7 @@ def load_file():
 def levels():
     try:
         new = {m: float(request.form[m]) for m in ("pain", "mood", "sleep")}
-        if min(new.values()) <= 0:
+        if not all(isfinite(v) and v > 0 for v in new.values()):
             raise ValueError
     except ValueError:
         flash("Alert levels must be numbers above 0.")
