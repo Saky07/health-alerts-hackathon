@@ -32,8 +32,17 @@
   </table>
   <p class="muted">Slow change is our own extra list. It never sends an email.</p>
 </div>
+<form class="card" method="post" action="/second-look">
+  <b>4. AI second look</b> <span class="muted">Finds emergencies the word list misses, such as "passed out". A person decides. It never sends an email.</span>
+  {% for c, like in review %}
+  <p><span class="tag watch">Please review</span> <a href="/patient/{{ c.patient }}">{{ c.patient }}</a>, {{ c.date }}: "{{ c.symptoms }}" <span class="muted">may mean {{ like }}</span></p>
+  {% endfor %}
+  {% if unread %}<p class="muted">{{ unread|length }} symptom note{{ "" if unread|length == 1 else "s" }} not read yet.</p>
+  <button>Read {{ unread|length }} symptom note{{ "" if unread|length == 1 else "s" }}</button>
+  {% elif not review %}<p>Nothing to review. The AI read every symptom note, but it can miss things.</p>{% endif %}
+</form>
 <form class="card" method="post" action="/send">
-  <b>4. Send alerts</b> <span class="muted">One email per check-in, to the test inbox on this computer.</span><br><br>
+  <b>5. Send alerts</b> <span class="muted">One email per check-in, to the test inbox on this computer.</span><br><br>
   <button {{ "disabled" if not pending }}>Write and send {{ pending|length }} email{{ "" if pending|length == 1 else "s" }}</button>
   <a href="http://127.0.0.1:8025" target="_blank">Open the test inbox</a>
 </form>

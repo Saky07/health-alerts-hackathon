@@ -4,7 +4,7 @@ from datetime import date
 
 from flask import Flask, flash, redirect, render_template, request, url_for
 
-from health_alerts import mailer, writer
+from health_alerts import mailer, second_look, writer
 from health_alerts.checker import show
 from health_alerts.loader import CheckIn, load, number
 from health_alerts.rules import evaluate
@@ -14,7 +14,7 @@ app.secret_key = "local-demo-only"  # signs on-screen messages, protects nothing
 app.jinja_env.globals.update(show=show, names=mailer.names, disclaimer=mailer.DISCLAIMER)
 
 # One user on one computer, so the state lives in memory. A restart clears it.
-state = {"data": None, "rules": None, "file": "", "sent": {}}
+state = {"data": None, "rules": None, "file": "", "sent": {}, "readings": {}}
 
 
 def reports():
@@ -26,11 +26,26 @@ def key(result):
     return result.checkin, tuple((a.kind, a.phrase) for a in result.alerts)
 
 
+def notes(found):
+    """Check-ins with symptoms that did not already set off an emergency alert."""
+    return [r.checkin for p in found for r in p.results
+            if r.checkin.symptoms and all(a.kind != "emergency" for a in r.alerts)]
+
+
+def unread(found):
+    texts = dict.fromkeys(c.symptoms for c in notes(found))
+    return [t for t in texts if t not in state["readings"]]
+
+
 @app.get("/")
 def home():
     found = reports()
     pending = [r for p in found for r in p.alerted if key(r) not in state["sent"]]
-    return render_template("index.html", reports=found, pending=pending, key=key, **state)
+    review = [(c, state["readings"][c.symptoms].like) for c in notes(found)
+              if c.symptoms in state["readings"]
+              and state["readings"][c.symptoms].status == "review"]
+    return render_template("index.html", reports=found, pending=pending, key=key,
+                           review=review, unread=unread(found), **state)
 
 
 @app.post("/load")
@@ -44,7 +59,7 @@ def load_file():
     except Exception as e:
         flash(f"Could not load that file: {e}")
         return redirect(url_for("home"))
-    state.update(data=data, rules=data.rules, file=upload.filename, sent={})
+    state.update(data=data, rules=data.rules, file=upload.filename, sent={}, readings={})
     return redirect(url_for("home"))
 
 
@@ -84,6 +99,17 @@ def add_checkin(patient):
     except ValueError as e:
         flash(f"Check-in not added: {e}.")
     return redirect(url_for("patient", patient=patient))
+
+
+@app.post("/second-look")
+def look_again():
+    for text in unread(reports()):
+        reading = second_look.read(text, state["rules"].phrases)
+        if reading.status == "unread":
+            flash(f"The AI second look stopped. {reading.error}")
+            break
+        state["readings"][text] = reading
+    return redirect(url_for("home"))
 
 
 @app.post("/send")
