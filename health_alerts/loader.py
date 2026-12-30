@@ -34,18 +34,37 @@ class Data:
     rules: Rules
 
 
+def brief(value):
+    text = str(value)
+    return repr(text if len(text) <= 30 else text[:30] + "...")
+
+
 def number(value, measure):
     """Blank stays None (never 0). Anything off the scale is an error, not a guess."""
     if value is None or str(value).strip() == "":
         return None
     low, high = SCALES[measure]
-    try:
-        result = float(value)
-    except (TypeError, ValueError):
-        raise ValueError(f"{measure} must be a number, not {value!r}")
+    if isinstance(value, bool) or not re.fullmatch(r"\s*[-+]?(\d+\.?\d*|\.\d+)\s*", str(value), re.ASCII):
+        raise ValueError(f"{measure} must be a number, not {brief(value)}")
+    result = float(value)
     if not low <= result <= high:
-        raise ValueError(f"{measure} must be from {low} to {high}, not {value}")
+        raise ValueError(f"{measure} must be from {low} to {high}, not {brief(value)}")
     return result
+
+
+def one_line(value):
+    return " ".join(str("" if value is None else value).split())
+
+
+def read_date(value):
+    try:
+        if isinstance(value, date):  # a real date cell. Its time of day, if any, is not needed
+            return f"{value:%Y-%m-%d}"
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d( 00:00:00)?", one_line(value), re.ASCII):
+            raise ValueError
+        return date.fromisoformat(one_line(value)[:10]).isoformat()
+    except ValueError:
+        raise ValueError(f"the date must look like 2026-12-01, not {brief(value) if value else 'blank'}")
 
 
 def tidy_note(text):
@@ -57,15 +76,12 @@ def tidy_note(text):
 def read_checkin(row, patients):
     """Refuses a row it can't place, so a check-in is never lost without anyone knowing."""
     patient, day, mood, pain, sleep, symptoms = row[:6]
-    patient = str(patient or "").strip()
+    patient = one_line(patient)
     if not patient:
         raise ValueError("the patient is blank")
     if patient not in patients:
-        raise ValueError(f"{patient} is not in the Patients tab")
-    try:
-        day = date.fromisoformat(str(day)[:10]).isoformat()
-    except ValueError:
-        raise ValueError(f"the date must look like 2026-12-01, not {day or 'blank'}")
+        raise ValueError(f"{patient[:30]} is not in the Patients tab")
+    day = read_date(day)
     return CheckIn(patient, day, number(mood, "mood"), number(pain, "pain"), number(sleep, "sleep"),
                    tidy_note(symptoms))
 
@@ -96,7 +112,7 @@ def load(source):
         body = book[tab].iter_rows(min_row=2, values_only=True)
         return [r for r in body if r[0] is not None]
 
-    patients = {str(r[0]).strip(): r[1] or "" for r in rows("Patients")}
+    patients = {one_line(r[0]): one_line(r[1]) for r in rows("Patients")}
     checkins, seen = [], set()
     for n, r in enumerate(book["Check-ins"].iter_rows(min_row=2, values_only=True), 2):
         if all(v is None for v in r):

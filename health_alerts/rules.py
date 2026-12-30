@@ -50,8 +50,8 @@ def plain(text):
 
 def loose(text):
     """For matching emergency words: "CANT  BREATHE" is still "can't breathe"."""
-    text = unicodedata.normalize("NFKC", text).casefold()
-    text = re.sub("['`\u00b4\u2018\u2019\u00ad\u200b-\u200d\u2060\ufeff]", "", text)
+    text = unicodedata.normalize("NFKC", text.replace("\u00b4", "'")).casefold()
+    text = re.sub("['`\u00b4\u02b9\u02bc\u2018\u2019\u2032\u00ad\u200b-\u200d\u2060\ufeff]", "", text)
     return " ".join(re.sub("[-\u2010-\u2015\u2212]", " ", text).split())
 
 

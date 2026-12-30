@@ -3,6 +3,7 @@ from dataclasses import replace
 from datetime import date, datetime
 from math import isfinite
 from pathlib import Path
+from threading import Lock
 from urllib.parse import parse_qs, urlsplit
 from zipfile import BadZipFile
 
@@ -12,7 +13,7 @@ from health_alerts import mailer, model, second_look, writer
 from health_alerts.checker import show
 from health_alerts.explain import cautions, evidence, unanswered
 from health_alerts.explain import day as day_name
-from health_alerts.loader import CheckIn, load, number, tidy_note
+from health_alerts.loader import CheckIn, load, number, read_date, tidy_note
 from health_alerts.rules import evaluate
 
 app = Flask(__name__)
@@ -69,6 +70,9 @@ def decision(name):
         return None
     state["who"] = who
     return {"choice": name, "who": who, "when": f"{datetime.now():%H:%M}"}
+
+
+AI_LOCK = Lock()  # a second window waits, so nothing is read or sent twice
 
 
 def reports():
@@ -232,6 +236,8 @@ def load_sample():
 
 @app.post("/levels")
 def levels():
+    if not state["data"]:
+        return redirect(url_for("home"))
     try:
         new = {m: float(request.form[m]) for m in ("pain", "mood", "sleep")}
         if not all(isfinite(v) and v > 0 for v in new.values()):
@@ -247,7 +253,7 @@ def levels():
     return redirect(url_for("home"))
 
 
-@app.get("/patient/<patient>")
+@app.get("/patient/<path:patient>")
 def patient(patient):
     report = next((p for p in reports() if p.patient == patient), None)
     if not report:
@@ -255,13 +261,13 @@ def patient(patient):
     return tab("patient.html", p=report, charts={m: chart(report, m) for m in ("pain", "mood", "sleep")})
 
 
-@app.post("/patient/<patient>/check-in")
+@app.post("/patient/<path:patient>/check-in")
 def add_checkin(patient):
     form, data = request.form, state["data"]
     try:
         if not data or patient not in data.patients:
             raise ValueError("Load the file first")
-        day = date.fromisoformat(form["date"]).isoformat()
+        day = read_date(form["date"])
         if any(c.patient == patient and c.date == day for c in data.checkins):
             raise ValueError(f"{patient} already has a check-in on {day}")
         data.checkins.append(CheckIn(
@@ -275,16 +281,17 @@ def add_checkin(patient):
 
 @app.post("/second-look")
 def look_again():
-    before = len(state["readings"])
-    for text in unread(reports()):
-        reading = second_look.read(text, state["rules"].phrases)
-        if reading.status == "unread":
-            flash(f"The AI second look stopped. {reading.error}")
-            break
-        state["readings"][text] = reading
-    if read := len(state["readings"]) - before:
-        record(f"AI read {read} symptom note{'' if read == 1 else 's'} and flagged {len(flags(reports()))}")
-    return back("look")
+    with AI_LOCK:
+        before = len(state["readings"])
+        for text in unread(reports()):
+            reading = second_look.read(text, state["rules"].phrases)
+            if reading.status == "unread":
+                flash(f"The AI second look stopped. {reading.error}")
+                break
+            state["readings"][text] = reading
+        if read := len(state["readings"]) - before:
+            record(f"AI read {read} symptom note{'' if read == 1 else 's'} and flagged {len(flags(reports()))}")
+        return back("look")
 
 
 @app.post("/review")
@@ -339,23 +346,24 @@ def guide():
 
 @app.post("/send")
 def send():
-    jobs = [(p, r) for p in reports() for r in p.alerted if key(r) not in state["sent"]]
-    count = 0
-    for report, result in jobs:
-        summary = writer.write(result)
-        try:
-            mailer.send(mailer.build(report, result, summary,
-                                     why=evidence(report, result, state["rules"])))
-        except OSError:
-            flash("No test inbox found. Start Mailpit, then press Send again.")
-            break
-        state["sent"][key(result)] = summary
-        count += 1
-    if count:
-        by_ai = sum(state["sent"][key(r)].source == "ai" for _, r in jobs[:count])
-        record(f"Sent {count} alert email{'' if count == 1 else 's'}: {by_ai} written by AI, {count - by_ai} plain")
-    flash(f"{count} alert email{'' if count == 1 else 's'} sent to the test inbox.")
-    return back("alerts")
+    with AI_LOCK:
+        jobs = [(p, r) for p in reports() for r in p.alerted if key(r) not in state["sent"]]
+        count = 0
+        for report, result in jobs:
+            summary = writer.write(result)
+            try:
+                mailer.send(mailer.build(report, result, summary,
+                                         why=evidence(report, result, state["rules"])))
+            except OSError:
+                flash("No test inbox found. Start Mailpit, then press Send again.")
+                break
+            state["sent"][key(result)] = summary
+            count += 1
+        if count:
+            by_ai = sum(state["sent"][key(r)].source == "ai" for _, r in jobs[:count])
+            record(f"Sent {count} alert email{'' if count == 1 else 's'}: {by_ai} written by AI, {count - by_ai} plain")
+        flash(f"{count} alert email{'' if count == 1 else 's'} sent to the test inbox.")
+        return back("alerts")
 
 
 if __name__ == "__main__":

@@ -43,7 +43,7 @@
     {% endfor %}
   </table></div>
 </div>
-<form class="card" method="post" action="/patient/{{ p.patient }}/check-in">
+<form class="card" method="post" action="{{ url_for('add_checkin', patient=p.patient) }}">
   <h2>Add a made-up check-in</h2>
   <p class="muted">Leave an answer blank if the patient skipped it.</p>
   <div class="row">

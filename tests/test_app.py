@@ -1,7 +1,10 @@
 import html
 import io
 import re
+import threading
+import time
 
+import openpyxl
 import pytest
 
 import app as web
@@ -379,3 +382,49 @@ def test_a_note_the_ai_could_not_make_out_is_shown_and_can_be_emailed(client, mo
 
 def test_second_look_says_what_it_does_not_look_for(client):
     assert "does not look for other emergencies" in client.get("/second-look").text
+
+
+def test_changing_levels_before_a_file_is_loaded_does_not_crash(client):
+    web.state.update(data=None, rules=None)
+    assert client.post("/levels", data={"pain": "2", "mood": "2", "sleep": "2.5"}).status_code == 302
+
+
+def test_level_boxes_show_the_exact_level(client):
+    client.post("/levels", data={"pain": "2.125", "mood": "2", "sleep": "2.5"})
+    assert 'value="2.125"' in client.get("/").text
+
+
+@pytest.mark.parametrize("odd", ["P/01", "P\n01", "<script>zq7()</script>", "P 01?x=1#y"])
+def test_odd_patient_ids_still_open_and_send(client, odd):
+    book = openpyxl.load_workbook("data/check-ins.xlsx")
+    for tab in ("Patients", "Check-ins"):
+        for row in book[tab].iter_rows(min_row=2):
+            if row[0].value == "P003":
+                row[0].value = odd
+    out = io.BytesIO()
+    book.save(out)
+    out.seek(0)
+    client.post("/load", data={"file": (out, "odd.xlsx")})
+    links = [html.unescape(l) for l in re.findall(r'<td><a href="([^"]+)"', client.get("/").text)]
+    assert all(client.get(l).status_code == 200 and "Every check-in" in client.get(l).text for l in links)
+    client.post("/send")
+    assert len(client.outbox) == 8 and "<script>zq7" not in site(client)
+
+
+def test_a_long_wrong_answer_still_gets_a_message(client):
+    form = {"date": "2026-12-08", "pain": "x" * 6000, "mood": "4", "sleep": "7", "symptoms": ""}
+    assert "Check-in not added" in client.post("/patient/P001/check-in", data=form, follow_redirects=True).text
+
+
+def test_pressing_send_in_two_windows_sends_each_alert_once(client, monkeypatch):
+    def slow(result):
+        time.sleep(0.02)
+        return writer.Summary("Text", "plain")
+
+    monkeypatch.setattr(writer, "write", slow)
+    windows = [threading.Thread(target=lambda: web.app.test_client().post("/send")) for _ in range(2)]
+    for w in windows:
+        w.start()
+    for w in windows:
+        w.join()
+    assert len(client.outbox) == 8

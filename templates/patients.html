@@ -14,7 +14,7 @@
   {% set urgent = p.alerted|map(attribute="alerts")|sum(start=[])|selectattr("kind", "equalto", "emergency")|list %}
   {% set care = cautions(p) %}
   <tr {{ 'class=urgent' if urgent }}>
-    <td><a href="/patient/{{ p.patient }}">{{ p.patient }}</a><br><span class="muted">{{ p.about.partition(";")[0] }}</span></td>
+    <td><a href="{{ url_for('patient', patient=p.patient) }}">{{ p.patient }}</a><br><span class="muted">{{ p.about.partition(";")[0] }}</span></td>
     <td>{% if p.alerted %}<span class="tag {{ 'emergency' if urgent else 'alert' }}">{{ p.alerted|length }} alert{{ "s" if p.alerted|length > 1 }}</span>
       {% else %}<span class="tag {{ 'watch' if p.cannot_check or p.patient in waiting or care else 'ok' }}">No alert</span>{% endif %}</td>
     <td>{% for r in p.alerted %}<div>{{ r.checkin.date|day }}: <b>{{ names(r)|replace("EMERGENCY WORD", "Emergency word") }}</b></div>{% endfor %}
@@ -30,9 +30,9 @@
   <p>An alert is sent when pain is {{ show(rules.pain) }} or more above usual, mood is {{ show(rules.mood) }} or more below, or sleep is {{ show(rules.sleep) }} or more hours below twice in a row. These words always send one: {{ rules.phrases|join(", ") }}.</p>
   <p><b>Try different alert levels</b> {% if rules != data.rules %}<span class="tag watch">Changed from the file</span>{% endif %}</p>
   <form class="row" method="post" action="/levels">
-    <label>Pain <input type="number" step="0.5" name="pain" value="{{ show(rules.pain) }}"></label>
-    <label>Mood <input type="number" step="0.5" name="mood" value="{{ show(rules.mood) }}"></label>
-    <label>Sleep <input type="number" step="0.5" name="sleep" value="{{ show(rules.sleep) }}"> hours</label>
+    <label>Pain <input type="number" step="any" name="pain" value="{{ "%g"|format(rules.pain) }}"></label>
+    <label>Mood <input type="number" step="any" name="mood" value="{{ "%g"|format(rules.mood) }}"></label>
+    <label>Sleep <input type="number" step="any" name="sleep" value="{{ "%g"|format(rules.sleep) }}"> hours</label>
     <button class="quiet">Apply</button>
   </form>
 </details>

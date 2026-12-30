@@ -46,7 +46,8 @@ def test_only_p004_is_a_slow_change(data):
     assert [p.patient for p in evaluate(data) if p.watch] == ["P004"]
 
 
-@pytest.mark.parametrize("note", ["cant breathe", "CAN\u2018T BREATHE", "chest  pain", "chest-pain all day", "chest\u2011pain", "chest\u200b pain"])
+@pytest.mark.parametrize("note", ["cant breathe", "CAN\u2018T BREATHE", "chest  pain", "chest-pain all day", "chest\u2011pain", "chest\u200b pain", "can\u02bct breathe",
+                                  "can\uff07t breathe", "can\u2032t breathe", "can\u00b4t breathe"])
 def test_emergency_words_match_with_untidy_spacing_or_apostrophes(note):
     checkin = CheckIn("X", "2026-12-01", 3, 3, 7, note)
     rules = Rules(3, 2, 2.5, ("chest pain", "can\u2019t breathe", "fainted"))

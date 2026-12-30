@@ -33,7 +33,7 @@
     <input type="hidden" name="patient" value="{{ i.patient }}"><input type="hidden" name="date" value="{{ i.date }}">
     {% if i.status == "new" %}{{ person(people, who) }}<button name="status" value="reviewed">Mark reviewed</button><button class="quiet" name="status" value="escalated">Escalate</button>
     {% else %}<span>{{ i.status|capitalize }} by {{ i.done.who }} at {{ i.done.when }}</span><button class="quiet" name="status" value="new">Reopen</button>{% endif %}
-    <a href="/patient/{{ i.patient }}">See {{ i.patient }}'s week</a>
+    <a href="{{ url_for('patient', patient=i.patient) }}">See {{ i.patient }}'s week</a>
   </form>
 </details>
 {% endfor %}

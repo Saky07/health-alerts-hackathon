@@ -1,4 +1,5 @@
 import io
+from datetime import datetime
 
 import openpyxl
 import pytest
@@ -49,3 +50,32 @@ def test_harmless_untidiness_is_accepted():
 @pytest.mark.parametrize("typed,kept", [("Sore\nand  stiff\n", "Sore and stiff"), ("-", ""), (" ... ", ""), ("\U0001F62D", "\U0001F62D")])
 def test_notes_are_tidied_the_way_people_type_them(typed, kept):
     assert load(edited("F5", typed)).checkins[3].symptoms == kept
+
+
+@pytest.mark.parametrize("cell,value,message", [
+    ("C5", True, "mood must be a number"), ("D5", "1_0", "pain must be a number"), ("E5", "7h", "sleep must be a number"),
+    ("B5", "2026-12-201", "the date"), ("B5", "2026-12-20 to 2026-12-22", "the date"), ("B5", 46000, "the date"),
+])
+def test_values_that_only_look_right_are_refused(cell, value, message):
+    with pytest.raises(ValueError, match=message):
+        load(edited(cell, value))
+
+
+def test_a_very_long_bad_value_is_cut_short_in_the_message():
+    with pytest.raises(ValueError) as error:
+        load(edited("C5", "x" * 6000))
+    assert len(str(error.value)) < 200
+
+
+def test_dates_typed_as_real_dates_still_work():
+    assert load(edited("B5", datetime(2026, 12, 4))).checkins[3].date == "2026-12-04"
+
+
+@pytest.mark.parametrize("about", [1990, 4.5, True, datetime(1990, 5, 1)])
+def test_about_can_hold_any_kind_of_cell(about):
+    book = openpyxl.load_workbook("data/check-ins.xlsx")
+    book["Patients"]["B2"] = about
+    out = io.BytesIO()
+    book.save(out)
+    out.seek(0)
+    assert isinstance(load(out).patients["P001"], str)
