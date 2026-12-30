@@ -16,7 +16,7 @@ You need [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com/) and [Ma
 4. Load `data/check-ins.xlsx`, press "Read symptom notes" for the AI second look, then "Write and send".
 
 If Ollama is off, it still sends every alert, with a plain summary that says no AI was used.
-Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about two minutes).
+Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about four minutes).
 
 ## How it works
 
@@ -37,13 +37,14 @@ Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about two minutes).
 - The 8 real alerts: all 8 summaries passed on the first try. We built the prompt and the checker using these.
 - 18 alerts from 30 new made-up patients: on the first run, 16 passed and 2 went out as plain summaries. We fixed the causes, so later runs on them are no longer a fresh test. The latest run is in AI_RESULTS.md.
 - For a long, rambling note, the AI picks the part to quote. The full note is always in the email too.
-- 20 of 20 planted mistakes were caught. The checker had missed 11 of them at first. We found those by reading live results and by attacking it on purpose. One was "Sleep was 4 check-ins in a row", where 4 was the hours of sleep.
+- 21 of 21 planted mistakes were caught. The checker had missed 12 of them at first. We found those by reading live results and by attacking it on purpose. One was "Sleep was 4 check-ins in a row", where 4 was the hours of sleep.
 
 **Second look.** The AI can only answer with an emergency from the list, or "none". A person sees the patient's own words, then emails the care team or marks it as not an emergency.
 
-- 24 notes in plain wording: it found 12 of 12 emergencies, and the word list alone found 0. It wrongly marked 0 of 12 ordinary notes.
-- 40 harder notes with typos, slang, Spanish, French and near misses: it found 20 of 20, and the word list found 1. It wrongly marked 1 of 20: "Nearly fainted with boredom in the waiting room".
-- These notes were made up with Claude Code, before running the AI on them. 64 is still a small test, so real patients would turn up misses.
+- On a final set of 40 notes, written for this version and never used to improve it, the AI found 19 of 20 emergencies. The word list alone found 0. It missed "Next thing I knew the paramedics were over me", and wrongly marked 1 of 20 ordinary notes: "Out of breath after my run, as usual".
+- Across all 164 notes, including typos, slang and other languages, it found 81 of 82 and wrongly marked 2 of 82. Some of these helped us improve it, so trust the final set more.
+- After it missed 2 of 30 in an earlier set, we told it to flag a note when unsure. A person checks every flag, so an extra one costs less than a miss.
+- These notes were made up with Claude Code, before running the AI on them. Real patients would turn up more misses.
 
 Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 

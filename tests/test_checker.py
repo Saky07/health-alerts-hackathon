@@ -50,6 +50,7 @@ PLANTED = [
     ("minus number", "Mood is -2, down from a usual level of 4.", [Alert("mood", 2, 4)], LOW),
     ("says no symptoms when there are some", "Pain is 6, up from a usual level of 2. "
      "The patient gave no symptoms.", PAIN, SWELLING),
+    ("empty quote", 'Pain is 6, up from a usual level of 2. The patient wrote "".', PAIN, SWELLING),
     ("false reassurance", 'Emergency: fainted. There were no changes to usual measures reported.',
      [Alert("emergency", phrase="fainted")], "Fainted in the kitchen this morning"),
 ]

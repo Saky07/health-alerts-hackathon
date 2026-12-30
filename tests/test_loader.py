@@ -44,3 +44,8 @@ def test_a_row_that_would_be_lost_is_an_error_that_names_the_row(cell, value, me
 def test_harmless_untidiness_is_accepted():
     assert load(edited("A5", " P001 ")).checkins[3].patient == "P001"
     assert load(edited("F5", 12)).checkins[3].symptoms == "12"
+
+
+@pytest.mark.parametrize("typed,kept", [("Sore\nand  stiff\n", "Sore and stiff"), ("-", ""), (" ... ", ""), ("\U0001F62D", "\U0001F62D")])
+def test_notes_are_tidied_the_way_people_type_them(typed, kept):
+    assert load(edited("F5", typed)).checkins[3].symptoms == kept

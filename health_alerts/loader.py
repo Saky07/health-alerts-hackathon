@@ -1,5 +1,6 @@
 """Reads the workbook: patients, check-ins and the alert rules written in it."""
 import re
+import string
 from dataclasses import dataclass
 from datetime import date
 
@@ -47,6 +48,12 @@ def number(value, measure):
     return result
 
 
+def tidy_note(text):
+    """One line, single spaces. A lone dash or dots means the patient had nothing to add."""
+    text = " ".join(str(text or "").split())
+    return text if text.strip(string.punctuation + " ") else ""
+
+
 def read_checkin(row, patients):
     """Refuses a row it can't place, so a check-in is never lost without anyone knowing."""
     patient, day, mood, pain, sleep, symptoms = row[:6]
@@ -60,7 +67,7 @@ def read_checkin(row, patients):
     except ValueError:
         raise ValueError(f"the date must look like 2026-12-01, not {day or 'blank'}")
     return CheckIn(patient, day, number(mood, "mood"), number(pain, "pain"), number(sleep, "sleep"),
-                   "" if symptoms is None else str(symptoms).strip())
+                   tidy_note(symptoms))
 
 
 def read_rules(rows):

@@ -1,5 +1,5 @@
 """Measures both AI jobs and the checker, and writes AI_RESULTS.md.
-Run: uv run evaluate_ai.py   (about two minutes)"""
+Run: uv run evaluate_ai.py   (about four minutes)"""
 import sys
 from pathlib import Path
 
@@ -7,10 +7,17 @@ from health_alerts import model, second_look, writer
 from health_alerts.checker import check
 from health_alerts.loader import load
 from health_alerts.rules import evaluate, loose
-from tests.second_look_phrases import HARD_EMERGENCY, HARD_ORDINARY, MEANS_EMERGENCY, NOT_EMERGENCY
+from tests.second_look_phrases import (FINAL_EMERGENCY, FINAL_ORDINARY, FRESH_EMERGENCY, FRESH_ORDINARY,
+                                          HARD_EMERGENCY, HARD_ORDINARY, MEANS_EMERGENCY, NOT_EMERGENCY)
 from tests.test_checker import PLANTED
 
 
+NOTE_SETS = [
+    ("1. Plain wording", MEANS_EMERGENCY, NOT_EMERGENCY),
+    ("2. Typos, slang, other languages and near misses", HARD_EMERGENCY, HARD_ORDINARY),
+    ("3. More of the same", FRESH_EMERGENCY, FRESH_ORDINARY),
+    ("4. Final set", FINAL_EMERGENCY, FINAL_ORDINARY),
+]
 PHRASES = ("chest pain", "can\u2019t breathe", "fainted")
 
 
@@ -52,9 +59,8 @@ def main():
     given, new = load("data/check-ins.xlsx"), load("data/new-patients.xlsx")
     results = [[(r, writer.write(r)) for p in evaluate(data) for r in p.alerted]
                for data in (given, new)]
-    look = score_second_look(second_look.read)
-    hard = score_second_look(second_look.read, HARD_EMERGENCY, HARD_ORDINARY)
-    if look["unread"] or hard["unread"] or any(not s.tries for group in results for _, s in group):
+    looks = [(title, score_second_look(second_look.read, *notes), *notes) for title, *notes in NOTE_SETS]
+    if any(look["unread"] for _, look, *_ in looks) or any(not s.tries for group in results for _, s in group):
         sys.exit("The model did not answer every time. Is Ollama running?")
 
     caught = [(name, bool(check(text, a, sym))) for name, text, a, sym in PLANTED]
@@ -66,9 +72,9 @@ def main():
         *section("New made-up patients", results[1]),
         f"Planted mistakes caught by the checker: {sum(ok for _, ok in caught)} of {len(caught)}", "",
         "## Job 2: find emergencies in other words", "",
-        "64 made-up notes, all written before the AI was run on them.", "",
-        *look_section("Plain wording", look, MEANS_EMERGENCY, NOT_EMERGENCY),
-        *look_section("Typos, slang, other languages and near misses", hard, HARD_EMERGENCY, HARD_ORDINARY),
+        "164 made-up notes. The AI's instructions were changed once, after the third set. "
+        "Only the last set was written for the final version and never used to improve it.", "",
+        *[line for look in looks for line in look_section(*look)],
     ]
     lines += ["## Planted mistakes", "",
               *[f"- {name}: {'caught' if ok else 'MISSED'}" for name, ok in caught], "",

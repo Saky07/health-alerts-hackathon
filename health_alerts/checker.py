@@ -20,7 +20,7 @@ NUMBER_WORDS = r"\b(two|three|four|five|six|seven|eight|nine|ten|twice|double\w*
 MAX_WORDS = 60
 # Outside quotes, only these words are allowed. A list of banned words always misses something.
 ALLOWED_WORDS = set("""
-a an and also as at but by compared against for from in is it of on or than that the their they this to was
+a an and also as at but by compared against for from in is are it of on or than that the their they this to was
 were which while with now up down above below higher lower worse more less rose risen increased fell
 fallen dropped decreased pain mood sleep slept hour hours night nights level levels usual check-in
 check-ins row second third fourth fifth sixth seventh latest low emergency word words phrase used
@@ -56,7 +56,7 @@ def check(text, alerts, symptoms):
     if len(clean.split()) > MAX_WORDS:
         problems.append(f"Longer than {MAX_WORDS} words: quote only the most important part")
     for quote in re.findall(r'"([^"]*)"', clean):
-        if quote.strip(" .,") not in plain(single_quotes(symptoms)):
+        if not quote.strip(" .,") or quote.strip(" .,") not in plain(single_quotes(symptoms)):
             problems.append(f'Quotes words the patient did not write: "{quote}"')
     for alert in alerts:
         if alert.kind == "emergency" and plain(alert.phrase) not in clean:

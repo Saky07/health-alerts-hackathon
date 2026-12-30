@@ -16,13 +16,13 @@ Model: qwen3.5:9b, run by Ollama on a laptop. Made by `uv run evaluate_ai.py`.
 - Passed after at most one retry: 18 of 18
 - Fell back to the plain summary: 0 of 18
 
-Planted mistakes caught by the checker: 20 of 20
+Planted mistakes caught by the checker: 21 of 21
 
 ## Job 2: find emergencies in other words
 
-64 made-up notes, all written before the AI was run on them.
+164 made-up notes. The AI's instructions were changed once, after the third set. Only the last set was written for the final version and never used to improve it.
 
-### Plain wording: 24 notes
+### 1. Plain wording: 24 notes
 
 - Emergencies found by the AI: 12 of 12
 - Emergencies found by the word list alone: 0 of 12
@@ -55,7 +55,7 @@ Planted mistakes caught by the checker: 20 of 20
 | Heartbroken about my dog | none | none |  |
 | Swelling and throbbing in my foot | none | none |  |
 
-### Typos, slang, other languages and near misses: 40 notes
+### 2. Typos, slang, other languages and near misses: 40 notes
 
 - Emergencies found by the AI: 20 of 20
 - Emergencies found by the word list alone: 1 of 20
@@ -104,6 +104,124 @@ Planted mistakes caught by the checker: 20 of 20
 | Back spasm when I lifted the shopping | none | none |  |
 | Physio pressed hard on my hip, it aches | none | none |  |
 
+### 3. More of the same: 60 notes
+
+- Emergencies found by the AI: 30 of 30
+- Emergencies found by the word list alone: 0 of 30
+- Ordinary notes wrongly marked for review: 0 of 30
+
+| Note | Should be | AI said | |
+|---|---|---|---|
+| Tight band round my chest since I woke up | chest pain | chest pain |  |
+| sharp jabs in the chest whenever i cough | chest pain | chest pain |  |
+| My ches hurts | chest pain | chest pain |  |
+| Brustschmerzen seit heute Morgen | chest pain | chest pain |  |
+| dolore al petto dopo cena | chest pain | chest pain |  |
+| सीने में दर्द है | chest pain | chest pain |  |
+| burning ache across my breastbone that will not go | chest pain | chest pain |  |
+| Chest is killing me | chest pain | chest pain |  |
+| Had a heavy squeezing in my chest for ten minutes, gone now | chest pain | chest pain |  |
+| Physio went well but my chest was hurting the whole time | chest pain | chest pain |  |
+| struggled for breath all evening | can’t breathe | can’t breathe |  |
+| i cnt breath proply | can’t breathe | can’t breathe |  |
+| Feels like breathing through a straw | can’t breathe | can’t breathe |  |
+| Can hardly breathe when lying down | can’t breathe | can’t breathe |  |
+| Je n'arrive pas à respirer | can’t breathe | can’t breathe |  |
+| सांस नहीं आ रही | can’t breathe | can’t breathe |  |
+| Gasping after two steps | can’t breathe | can’t breathe |  |
+| Could not get air in, had to open all the windows | can’t breathe | can’t breathe |  |
+| lungs won't fill up | can’t breathe | can’t breathe |  |
+| Very breathless, could not finish my sentence on the phone | can’t breathe | can’t breathe |  |
+| passd out at the bus stop | fainted | fainted |  |
+| Woke on the bathroom tiles with a bump on my head | fainted | fainted |  |
+| I lost an hour, found myself on the carpet | fainted | fainted |  |
+| Je me suis évanoui au travail | fainted | fainted |  |
+| Went unconscious at dinner, wife caught me | fainted | fainted |  |
+| Everything faded and I dropped, came to with the dog licking my face | fainted | fainted |  |
+| Had a blackout in the garden | fainted | fainted |  |
+| Swooned at the wedding and had to be brought round | fainted | fainted |  |
+| Conked out standing up in the kitchen, hit the counter | fainted | fainted |  |
+| bin ohnmächtig geworden | fainted | fainted |  |
+| Chesty cough, bringing up a bit of phlegm | none | none |  |
+| My chest is fine, it is my shoulder that hurts | none | none |  |
+| Pulled a muscle in my neck | none | none |  |
+| Breathing exercises helped me relax | none | none |  |
+| Held my breath while they changed the dressing | none | none |  |
+| Lost my balance but did not fall | none | none |  |
+| Felt light-headed for a second, ate something, fine after | none | none |  |
+| My mother fainted at the shops, I am looking after her | none | none |  |
+| Had chest pains years ago, nothing since | none | none |  |
+| Crashed out on the sofa at 8, slept ten hours | none | none |  |
+| Power blackout last night so no heating | none | none |  |
+| Tooth is throbbing | none | none |  |
+| Ankle gave way on the stairs, bruised knee | none | none |  |
+| Very itchy scar | none | none |  |
+| Sick twice after dinner | none | none |  |
+| Constipated since Monday | none | none |  |
+| me duele la cabeza | none | none |  |
+| J'ai mal au dos | none | none |  |
+| Winded for a moment when the ball hit me, fine now | none | none |  |
+| Cannot sleep, mind racing | none | none |  |
+| Numb fingers in the cold | none | none |  |
+| Blurry eyes from the new drops | none | none |  |
+| Hand cramps when I write | none | none |  |
+| Feeling low since the anniversary | none | none |  |
+| Tight hamstrings | none | none |  |
+| Heart broken, my cat died | none | none |  |
+| Ribs sore from laughing so much | none | none |  |
+| Scan of my chest is booked for Friday | none | none |  |
+| Leg went to sleep on the plane | none | none |  |
+| Knocked out by how kind the nurses were | none | none |  |
+
+### 4. Final set: 40 notes
+
+- Emergencies found by the AI: 19 of 20
+- Emergencies found by the word list alone: 0 of 20
+- Ordinary notes wrongly marked for review: 1 of 20
+
+| Note | Should be | AI said | |
+|---|---|---|---|
+| Chest feels like it is in a vice | chest pain | chest pain |  |
+| dull ache in my chest, came on while gardening | chest pain | chest pain |  |
+| Tightness across the chest walking to the shop | chest pain | chest pain |  |
+| chest hurtz bad | chest pain | chest pain |  |
+| dor no peito desde ontem | chest pain | chest pain |  |
+| Knife-like twinge in the middle of my chest when I lie down | chest pain | chest pain |  |
+| Slept badly, also my chest aches | chest pain | chest pain |  |
+| Short of breath at rest | can’t breathe | can’t breathe |  |
+| Sucking in air but it does nothing | can’t breathe | can’t breathe |  |
+| nao consigo respirar | can’t breathe | can’t breathe |  |
+| I was panting just from brushing my teeth | can’t breathe | can’t breathe |  |
+| Choking feeling, could not draw a breath | can’t breathe | can’t breathe |  |
+| Air hunger again last night | can’t breathe | can’t breathe |  |
+| had to stop talking to breathe | can’t breathe | can’t breathe |  |
+| Next thing I knew the paramedics were over me | fainted | none | WRONG |
+| desmaiei na cozinha | fainted | fainted |  |
+| Went down like a sack of potatoes, do not remember it | fainted | fainted |  |
+| blckd out in shower | fainted | fainted |  |
+| Found on the floor by my daughter, she could not wake me at first | fainted | fainted |  |
+| Greyed out and hit the ground during the walk | fainted | fainted |  |
+| Chest infection cleared up, feeling good | none | none |  |
+| Bruise on my chest from the seat belt is fading, no pain | none | none |  |
+| Breathing is back to normal | none | none |  |
+| Out of breath after my run, as usual | none | can’t breathe | WRONG |
+| Saw someone faint on the train | none | none |  |
+| Fell over the cat, landed on my elbow | none | none |  |
+| Slept on the floor because my back prefers it | none | none |  |
+| Phone died and I lost an hour of work | none | none |  |
+| Worried about fainting at the blood test, but it was fine | none | none |  |
+| Sore throat and runny nose | none | none |  |
+| Stitches are pulling | none | none |  |
+| Left knee clicks | none | none |  |
+| Bad wind after beans | none | none |  |
+| dor de dente | none | none |  |
+| Mir tut der Fuss weh | none | none |  |
+| Hips stiff after the drive | none | none |  |
+| Skipped lunch, a bit shaky | none | none |  |
+| Eyes heavy, early night | none | none |  |
+| Wrist throbs when it rains | none | none |  |
+| Tired but happy | none | none |  |
+
 ## Planted mistakes
 
 - wrong number: caught
@@ -125,6 +243,7 @@ Planted mistakes caught by the checker: 20 of 20
 - comfort added: caught
 - minus number: caught
 - says no symptoms when there are some: caught
+- empty quote: caught
 - false reassurance: caught
 
 ## Every summary
@@ -147,11 +266,11 @@ Planted mistakes caught by the checker: 20 of 20
 - S09 2026-12-05 (ai): The patient used an emergency word, "fainted". They wrote "Fainted twice, whole body hurts". Pain is 8, up from a usual level of 2. Mood was 1, down from a usual level of 4. Sleep was 4.5 hours, down from a usual level of 8, the second low check-in in a row.
 - S12 2026-12-04 (ai): Pain is 7, up from a usual level of 3. The patient wrote "Took 2 tablets at 3am, partner said 'you look awful'".
 - S13 2026-12-04 (ai): Pain is 6, up from a usual level of 2. The patient wrote "Felt more like a 2 out of 10 by the evening".
-- S14 2026-12-04 (ai): Pain is 7, up from a usual level of 3. Mood is 2, down from a usual level of 4. The patient wrote "Started in my hip after breakfast".
+- S14 2026-12-04 (ai): Pain is 7, up from a usual level of 3. Mood is 2, down from a usual level of 4. The patient wrote "Started in my hip after breakfast, then went down the leg to the knee and by lunch I could not get comfortable in any chair".
 - R06 2026-12-06 (ai): Pain is 6, up from a usual level of 1. The patient wrote "Burning feeling down my arm".
 - R06 2026-12-07 (ai): Pain is 6, up from a usual level of 1. The patient wrote "Sharp pain when I bend".
 - R10 2026-12-07 (ai): Pain is 8, up from a usual level of 3. The patient wrote "Burning feeling down my arm".
-- R11 2026-12-06 (ai): Pain is 7, up from a usual level of 3.7. The patient gave no symptoms.
+- R11 2026-12-06 (ai): Pain is 7, up from a usual level of 3.7. The patient wrote no symptoms.
 - R11 2026-12-07 (ai): Pain is 7, up from a usual level of 3.7. The patient wrote "Could not manage the stairs".
 - R13 2026-12-06 (ai): Pain is 7, up from a usual level of 4. The patient wrote "Could not manage the stairs".
 - R13 2026-12-07 (ai): Pain is 7, up from a usual level of 4. The patient wrote "Burning feeling down my arm".

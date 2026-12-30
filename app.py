@@ -8,7 +8,7 @@ from flask import Flask, flash, redirect, render_template, request, url_for
 
 from health_alerts import mailer, second_look, writer
 from health_alerts.checker import show
-from health_alerts.loader import CheckIn, load, number
+from health_alerts.loader import CheckIn, load, number, tidy_note
 from health_alerts.rules import evaluate
 
 app = Flask(__name__)
@@ -142,7 +142,7 @@ def add_checkin(patient):
             raise ValueError(f"{patient} already has a check-in on {day}")
         data.checkins.append(CheckIn(
             patient, day, *(number(form[m], m) for m in ("mood", "pain", "sleep")),
-            form["symptoms"].strip()))
+            tidy_note(form["symptoms"])))
     except ValueError as e:
         flash(f"Check-in not added: {e}.")
     return redirect(url_for("patient", patient=patient))
