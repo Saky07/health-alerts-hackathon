@@ -77,7 +77,8 @@ def place(quote, note):
 
 
 def is_whole(quote, note):
-    return [b for _, b in words_of(quote)] == [b for _, b in words_of(note)]
+    joined = lambda text: "".join(b for _, b in words_of(text))
+    return joined(quote) == joined(note)
 
 
 def check_quote(quote, note):

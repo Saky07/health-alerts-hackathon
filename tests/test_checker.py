@@ -133,3 +133,8 @@ def test_one_hour_is_not_one_hours():
 @pytest.mark.parametrize("value,text", [(5.25, "5.25"), (7.75, "7.75"), (22 / 3, "7.3"), (6.0, "6"), (4.5, "4.5"), (0, "0")])
 def test_numbers_are_shown_as_answered_and_averages_rounded(value, text):
     assert show(value) == text
+
+
+@pytest.mark.parametrize("note,quote", [("Knee sore\U0001F62D", "Knee sore \U0001F62D"), ("Knee / hip sore", "Knee/hip sore")])
+def test_spacing_around_symbols_does_not_matter(note, quote):
+    assert check(FELL + f'The patient wrote "{quote}".', PAIN, note) == []

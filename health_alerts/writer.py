@@ -87,10 +87,12 @@ def around(sentence, has_one):
 
 
 def request_text(result):
-    text = json.dumps(facts(result), ensure_ascii=False)
+    known = facts(result)
     if quoted_by_code(result):
-        text += "\n\nDo not quote or mention the symptoms note. It is added after your text."
-    elif is_long(result.checkin.symptoms):
+        del known["symptoms"]
+        return json.dumps(known, ensure_ascii=False) + "\n\nWrite nothing about symptoms. The note is added by code."
+    text = json.dumps(known, ensure_ascii=False)
+    if is_long(result.checkin.symptoms):
         text += ("\n\nThis note is long. Do not quote all of it. Quote only the part that matters most to a nurse, "
                  "at most 25 words, copied word for word.")
     return text
@@ -117,6 +119,8 @@ def write(result, ask=ask):
     try:
         for _ in range(2):
             text = ask(prompt)
+            if quoted_by_code(result):  # drop anything the AI says about a note it has not seen
+                text = re.split(r"\s*\b(?:The patient|They) (?:wrote|said|reported|gave)\b", text)[0]
             problems = check(text, result.alerts, note, quoted_by_code(result))
             tries.append({"text": text, "problems": problems})
             if not problems:

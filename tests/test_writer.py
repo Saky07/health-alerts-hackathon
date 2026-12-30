@@ -1,3 +1,5 @@
+import pytest
+
 from health_alerts import writer
 from health_alerts.checker import check
 from health_alerts.loader import CheckIn, load
@@ -82,7 +84,7 @@ def test_code_copies_the_emergency_sentences_from_a_long_note():
     note = START + ("I fainted at breakfast. My wife made soup and I slept in the chair until the afternoon. "
                     "Then I had chest pain on the stairs.")
     summary, prompt = written(note, CHEST, FAINT)
-    assert summary.source == "ai" and "Do not quote" in prompt
+    assert summary.source == "ai" and "added by code" in prompt
     assert '"I fainted at breakfast. ... Then I had chest pain on the stairs."' in summary.text
     assert summary.text.endswith(writer.PART)
 
@@ -103,3 +105,13 @@ def test_a_long_note_with_no_full_stops_is_cut_around_the_word():
 def test_dashes_do_not_count_as_words():
     result = Result(CheckIn("X", "2026-12-04", 4, 6, 7, " - ".join(["knee sore"] * 18)), False, [Alert("pain", 6, 2)])
     assert "This note is long" not in writer.request_text(result)
+
+
+@pytest.mark.parametrize("extra", ['The patient gave no symptoms.', 'They wrote "I feel fine".', 'The patient wrote "toast"'])
+def test_code_replaces_any_quote_the_ai_adds_to_a_long_emergency_note(extra):
+    note = START + "Then I fainted in the hall. My wife caught me and made some sweet tea, and I sat in the chair all day."
+    model = FakeModel(f'The patient used an emergency word, "fainted". {extra}')
+    result = Result(CheckIn("X", "2026-12-04", 4, 1, 7, note), False, [FAINT])
+    text = writer.write(result, model).text
+    assert "toast" not in model.prompts[0]
+    assert text == f'The patient used an emergency word, "fainted". They wrote "Then I fainted in the hall." {writer.PART}'
