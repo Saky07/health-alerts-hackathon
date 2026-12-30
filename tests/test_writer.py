@@ -1,8 +1,8 @@
 from health_alerts import writer
 from health_alerts.checker import check
-from health_alerts.loader import load
+from health_alerts.loader import CheckIn, load
 from health_alerts.model import ModelError
-from health_alerts.rules import evaluate
+from health_alerts.rules import Alert, Result, evaluate
 
 
 class FakeModel:
@@ -64,3 +64,42 @@ def test_a_cut_note_is_marked_as_part_of_a_longer_one():
             'The patient wrote "nothing helped".')
     assert writer.write(result, FakeModel(text)).text == text + " " + writer.PART
     assert writer.PART not in writer.write(first_alert("P003")[1], FakeModel(GOOD)).text
+
+
+START = "I had a slow morning and made some toast, then my neighbour came round and we talked about the garden for an hour. "
+CHEST, BREATH, FAINT = (Alert("emergency", phrase=p) for p in ("chest pain", "can\u2019t breathe", "fainted"))
+
+
+def written(note, *alerts):
+    names = [f'"{a.phrase}"' for a in alerts]
+    word = "an emergency word" if len(names) == 1 else "emergency words"
+    model = FakeModel(f"The patient used {word}, {' and '.join(names)}.")
+    summary = writer.write(Result(CheckIn("X", "2026-12-04", 4, 1, 7, note), False, list(alerts)), model)
+    return summary, model.prompts[0]
+
+
+def test_code_copies_the_emergency_sentences_from_a_long_note():
+    note = START + ("I fainted at breakfast. My wife made soup and I slept in the chair until the afternoon. "
+                    "Then I had chest pain on the stairs.")
+    summary, prompt = written(note, CHEST, FAINT)
+    assert summary.source == "ai" and "Do not quote" in prompt
+    assert '"I fainted at breakfast. ... Then I had chest pain on the stairs."' in summary.text
+    assert summary.text.endswith(writer.PART)
+
+
+def test_a_denial_is_never_lost_from_a_long_note():
+    told = START + ("The nurse asked me lots of things and I told her I have no fever or chest pain and no rash, only "
+                    "that my knee is swollen.")
+    assert "I have no fever or chest pain" in written(told, CHEST)[0].text
+    asked = START + "The nurse asked if I had chest pain at any point this week. I said no. My hip is sore and stiff today."
+    assert "I said no." in written(asked, CHEST)[0].text
+
+
+def test_a_long_note_with_no_full_stops_is_cut_around_the_word():
+    text = written("and then " * 40 + "I fainted in the hall " + "and so on " * 40, FAINT)[0].text
+    assert "I fainted in the hall" in text and len(text.split()) < 70
+
+
+def test_dashes_do_not_count_as_words():
+    result = Result(CheckIn("X", "2026-12-04", 4, 6, 7, " - ".join(["knee sore"] * 18)), False, [Alert("pain", 6, 2)])
+    assert "This note is long" not in writer.request_text(result)

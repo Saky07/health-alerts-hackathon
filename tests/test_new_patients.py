@@ -67,5 +67,5 @@ def test_long_or_quoted_notes_reach_the_ai_in_a_form_it_can_copy():
 
 
 def test_a_long_note_comes_with_its_own_reminder_to_quote_one_part():
-    assert "at most 20 words" in request_text(REPORTS["S14"].alerted[0])
-    assert "at most 20 words" not in request_text(REPORTS["S01"].alerted[0])
+    assert "at most 25 words" in request_text(REPORTS["S14"].alerted[0])
+    assert "at most 25 words" not in request_text(REPORTS["S01"].alerted[0])

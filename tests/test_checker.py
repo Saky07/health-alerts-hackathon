@@ -1,6 +1,6 @@
 import pytest
 
-from health_alerts.checker import check, show
+from health_alerts.checker import check, show, single_quotes
 from health_alerts.rules import Alert
 from tests.checker_attacks import FALSE
 
@@ -74,8 +74,6 @@ def test_attacks_do_not_get_past(kind, text, alerts, symptoms):
 
 
 CHEST, BREATH, FAINT = (Alert("emergency", phrase=p) for p in ("chest pain", "can\u2019t breathe", "fainted"))
-DENIED = ("The nurse on the phone asked me lots of things and I told her I have no chest pain and no fever and no "
-          "rash, only that my knee is swollen and hot and very sore when I walk")
 FELL = "Pain is 6, up from a usual level of 2. "
 
 
@@ -87,11 +85,29 @@ def test_every_emergency_word_must_be_named_not_just_quoted():
     assert check(named + quote, alerts, note) == []
 
 
-def test_a_cut_quote_must_keep_the_emergency_word_and_the_no_before_it():
-    used = 'The patient used an emergency word, "chest pain". They wrote '
-    assert check(used + '"only that my knee is swollen and hot".', [CHEST], DENIED)
-    assert check(used + '"chest pain and no fever and no rash".', [CHEST], DENIED)
-    assert check(used + '"I told her I have no chest pain and no fever and no rash".', [CHEST], DENIED) == []
+OPENING = "I went to the shop in the morning and then I had a cup of tea with my neighbour from next door, and after "
+
+
+def test_a_cut_quote_must_keep_the_no_before_it():
+    note = OPENING + "that I sat down for a while in the garden, with no fever or rash, but my knee is swollen and hot when I walk"
+    assert check(FELL + 'The patient wrote "rash, but my knee is swollen".', PAIN, note)
+    assert check(FELL + 'The patient wrote "my knee is swollen and hot".', PAIN, note) == []
+
+
+def test_a_reason_after_not_can_be_quoted_alone():
+    note = OPENING + "that I sat down for a while in the garden, and at night I could not sleep because the knee burns all night long"
+    assert check(FELL + 'The patient wrote "the knee burns all night long".', PAIN, note) == []
+
+
+@pytest.mark.parametrize("space", ["  ", "\n", "\u00a0"])
+def test_a_made_up_quote_cannot_hide_behind_odd_spacing(space):
+    assert check(FELL + f'They wrote "{SWELLING}". They wrote{space}"I feel fine".', PAIN, SWELLING)
+    assert check(FELL + f'The patient{space}wrote "I feel fine".', PAIN, "")
+
+
+@pytest.mark.parametrize("note", ["My \u201cgood\u201d knee hurts", "Mein Knie ist \u201edick\u201c und hei\u00df", "\u00abMal\u00bb au genou"])
+def test_any_kind_of_quote_mark_in_a_note_can_be_quoted(note):
+    assert check(FELL + f'The patient wrote "{single_quotes(note)}".', PAIN, note) == []
 
 
 @pytest.mark.parametrize("note", ["Some chest-pain this morning", "CHEST PAIN this morning", "My \u2018bad\u2019 chest pain"])

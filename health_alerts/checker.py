@@ -6,11 +6,11 @@ import re
 
 from .rules import loose, plain
 
-LONG_NOTE = 25  # words. A shorter note must be quoted whole
-LONGEST_QUOTE = 30
+LONG_NOTE = 40  # words. A note up to this long must be quoted whole
 NEGATIVE = set("no not never none nobody nothing without hardly barely cannot cant dont doesnt didnt isnt wasnt "
                "arent werent wont wouldnt couldnt shouldnt havent hasnt hadnt neither nor unable denied deny".split())
-NEW_CLAUSE = {"and", "but", "then", "so", "or"}
+NEW_CLAUSE = {"and", "but", "then", "so", "because", "since"}
+QUOTE_MARKS = "\"\u201c\u201d\u201e\u201f\u00ab\u00bb"
 WHO = r"(?:the patient|they|patient)"
 
 
@@ -31,7 +31,11 @@ def nth_low(alert):
 
 def single_quotes(text):
     """Speech marks inside a note become single ones, so the note can be quoted whole."""
-    return re.sub('["\u201c\u201d]', "'", text)
+    return re.sub(f"[{QUOTE_MARKS}]", "'", text)
+
+
+def tidy(text):
+    return " ".join(re.sub("[\u201c\u201d]", '"', plain(text)).split())
 
 
 def hours(value):
@@ -62,7 +66,7 @@ def emergency_form(phrases):
 
 def words_of(text):
     """(word as written, word to compare) for each word, ignoring case, apostrophes and punctuation."""
-    pairs = [(w, w.strip(".,!?;:\"'()[]\u2026")) for w in loose(text).split()]
+    pairs = [(w, w.strip(".,!?;:'()[]\u2026\u2039\u203a\u201a" + QUOTE_MARKS)) for w in loose(text).split()]
     return [(w, bare) for w, bare in pairs if bare]
 
 
@@ -85,8 +89,8 @@ def check_quote(quote, note):
     if len(words) <= LONG_NOTE:
         return ["Quote the whole note, word for word"]
     problems = []
-    if len(words_of(quote)) > LONGEST_QUOTE:
-        problems.append("The quote is too long: copy at most 20 words")
+    if len(words_of(quote)) > LONG_NOTE:
+        problems.append("The quote is too long: copy at most 25 words")
     for written, bare in reversed(words[:start]):
         if written[-1] in ".,!?;:" or bare in NEW_CLAUSE:
             break
@@ -97,27 +101,28 @@ def check_quote(quote, note):
 
 
 def quotes_in(text):
-    clean = re.sub("[\u201c\u201d]", '"', plain(text))
-    return re.findall(rf'{WHO} (?:also )?(?:wrote|reported|said)(?: that)?[,:]? "([^"]*)"', clean)
+    return re.findall(rf'{WHO} (?:also )?(?:wrote|reported|said)(?: that)?[,:]? "([^"]*)"', tidy(text))
 
 
-def check(text, alerts, symptoms):
-    """Returns a list of problems. An empty list means the summary passed."""
+def check(text, alerts, symptoms, quoted_by_code=False):
+    """Returns a list of problems. An empty list means the summary passed.
+    quoted_by_code: the note is copied in afterwards, so the AI must not quote it."""
     measures = {a.kind: a for a in alerts if a.kind != "emergency"}
     phrases = [a.phrase for a in alerts if a.kind == "emergency"]
     forms = {kind: measure_form(a) for kind, a in measures.items()}
     if phrases:
         forms["emergency"] = emergency_form(phrases)
-    forms["quote"] = rf'{WHO} (?:also )?(?:wrote|reported|said)(?: that)?[,:]? "[^"]*"'
+    if not quoted_by_code:
+        forms["quote"] = rf'{WHO} (?:also )?(?:wrote|reported|said)(?: that)?[,:]? "[^"]*"'
     if not words_of(symptoms):
         forms["none"] = rf"{WHO} (?:gave|reported|wrote) no symptoms"
 
-    rest = " ".join(re.sub("[\u201c\u201d]", '"', plain(text)).split())
+    rest = tidy(text)
     found, problems = {}, []
     while rest:
         for name, form in forms.items():
             match = re.match(form + r"[.,;]?(?:\s+|$)", rest)
-            if match and (name == "quote" or name not in found):
+            if match and name not in found:
                 found[name] = match.group()
                 rest = rest[match.end():].removeprefix("and ")
                 break
@@ -133,12 +138,11 @@ def check(text, alerts, symptoms):
         if plain(phrase) not in named:
             problems.append(f'Name the emergency word "{phrase}" before the quote')
 
+    if quoted_by_code:
+        return problems
     quotes = quotes_in(text)
     if words_of(symptoms) and not quotes:
         problems.append("Quote the patient's note")
     for quote in quotes:
         problems += check_quote(quote, symptoms)
-    for phrase in phrases:
-        if quotes and not any(loose(phrase) in loose(q) for q in quotes):
-            problems.append(f'Quote the part of the note with "{phrase}", and any "no" or "not" before it')
     return problems
