@@ -31,7 +31,7 @@ PLANTED = [
      "below a usual level of 4, the second low check-in in a row.", BOTH, LOW),
     ("emergency word left out", "The patient reported feeling unwell this morning.",
      [Alert("emergency", phrase="fainted")], "Fainted in the kitchen this morning"),
-    # The next four come from our first live tests. The checker missed them at the time.
+    # The checker missed the next four at first. All but "second low check-in left out" came from live tests.
     ("hours written as check-ins", "Sleep was 4 check-ins in a row, compared with the usual level of 7.",
      SLEEP, WOKE),
     ("same hours claimed for both check-ins", "Sleep was 4 hours for two check-ins in a row, "

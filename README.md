@@ -35,14 +35,14 @@ Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py 3`.
 **Writing what changed.** Every number, direction and quote is compared with the check-in. Causes, advice, guesses and false reassurance are rejected.
 
 - 24 summaries (the 8 real alerts, 3 times each): all 24 passed every check on the first try. An earlier run had 23, and the last one passed after a retry.
-- 13 of 13 planted mistakes were caught. Four of them come from our first live tests, when the checker missed them. One was "Sleep was 4 check-ins in a row", where 4 was the hours of sleep.
+- 13 of 13 planted mistakes were caught. Three of them come from our first live tests, when the checker missed them. One was "Sleep was 4 check-ins in a row", where 4 was the hours of sleep.
 - We improved the prompt and the checker using these same 8 alerts, so expect lower scores on new data.
 
 **Second look.** The AI can only answer with an emergency from the list, or "none". The page shows the patient's own words, and a person decides.
 
 - It found 12 of 12 emergencies in other words, such as "Passed out in the shower". The word list alone finds 0 of 12.
 - It wrongly marked 0 of 12 ordinary notes, and 0 of 20 notes in the given file.
-- We wrote these notes ourselves, before running the AI on them. 24 is a small test, so real patients would turn up misses.
+- These notes were made up with Claude Code, before running the AI on them. 24 is a small test, so real patients would turn up misses.
 
 Every result is in [AI_RESULTS.md](AI_RESULTS.md).
 
