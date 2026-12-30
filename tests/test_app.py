@@ -111,7 +111,7 @@ def test_when_the_ai_is_off_the_page_says_not_read(client, monkeypatch):
     assert len(calls) == 1
 
 
-@pytest.mark.parametrize("bad", ["nan", "inf", "-1", ""])
+@pytest.mark.parametrize("bad", ["nan", "inf", "-1", "", "0", "1_0", "x" * 6000])
 def test_a_level_that_would_switch_an_alert_off_is_refused(client, bad):
     page = client.post("/levels", data={"pain": bad, "mood": "2", "sleep": "2.5"},
                        follow_redirects=True).text

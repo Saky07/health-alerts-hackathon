@@ -1,7 +1,6 @@
 """Local web app. Run: uv run app.py, then open http://127.0.0.1:5005"""
 from dataclasses import replace
 from datetime import date, datetime
-from math import isfinite
 from pathlib import Path
 from threading import Lock
 from urllib.parse import parse_qs, urlsplit
@@ -13,7 +12,7 @@ from health_alerts import mailer, model, second_look, writer
 from health_alerts.checker import show
 from health_alerts.explain import cautions, evidence, unanswered
 from health_alerts.explain import day as day_name
-from health_alerts.loader import CheckIn, load, number, read_date, tidy_note
+from health_alerts.loader import CheckIn, decimal, load, number, read_date, tidy_note
 from health_alerts.rules import evaluate
 
 app = Flask(__name__)
@@ -239,8 +238,8 @@ def levels():
     if not state["data"]:
         return redirect(url_for("home"))
     try:
-        new = {m: float(request.form[m]) for m in ("pain", "mood", "sleep")}
-        if not all(isfinite(v) and v > 0 for v in new.values()):
+        new = {m: decimal(request.form[m]) for m in ("pain", "mood", "sleep")}
+        if min(new.values()) <= 0:
             raise ValueError
     except ValueError:
         flash("Alert levels must be numbers above 0.")

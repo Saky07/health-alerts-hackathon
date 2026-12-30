@@ -39,14 +39,22 @@ def brief(value):
     return repr(text if len(text) <= 30 else text[:30] + "...")
 
 
+def decimal(value):
+    """A plain number. Python's own float() also takes "nan", "inf", "1_0" and True."""
+    if isinstance(value, bool) or not re.fullmatch(r"\s*[-+]?(\d+\.?\d*|\.\d+)\s*", str(value), re.ASCII):
+        raise ValueError(f"must be a number, not {brief(value)}")
+    return float(value)
+
+
 def number(value, measure):
     """Blank stays None (never 0). Anything off the scale is an error, not a guess."""
     if value is None or str(value).strip() == "":
         return None
     low, high = SCALES[measure]
-    if isinstance(value, bool) or not re.fullmatch(r"\s*[-+]?(\d+\.?\d*|\.\d+)\s*", str(value), re.ASCII):
-        raise ValueError(f"{measure} must be a number, not {brief(value)}")
-    result = float(value)
+    try:
+        result = decimal(value)
+    except ValueError as e:
+        raise ValueError(f"{measure} {e}")
     if not low <= result <= high:
         raise ValueError(f"{measure} must be from {low} to {high}, not {brief(value)}")
     return result
@@ -90,9 +98,9 @@ def read_rules(rows):
     text = {name: rule for name, rule in rows}
 
     def level(name):
-        found = re.search(r"(\d+(?:\.\d+)?) or more", text.get(name, ""))
-        if not found:
-            raise ValueError(f"No '... or more' level for {name} in the Alerts tab")
+        found = re.search(r"(-?\d+(?:\.\d+)?) or more", str(text.get(name, "")))
+        if not found or float(found.group(1)) <= 0:
+            raise ValueError(f"No '... or more' level for {name} above 0 in the Alerts tab")
         return float(found.group(1))
 
     phrases = text.get("Emergency words", "").partition(":")[2].split(",")

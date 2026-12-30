@@ -79,3 +79,14 @@ def test_about_can_hold_any_kind_of_cell(about):
     book.save(out)
     out.seek(0)
     assert isinstance(load(out).patients["P001"], str)
+
+
+@pytest.mark.parametrize("rule", ["Pain is 0 or more above the usual level", "Pain is -3 or more above the usual level"])
+def test_a_level_in_the_file_that_makes_no_sense_is_refused(rule):
+    book = openpyxl.load_workbook("data/check-ins.xlsx")
+    book["Alerts"]["B2"] = rule
+    out = io.BytesIO()
+    book.save(out)
+    out.seek(0)
+    with pytest.raises(ValueError, match="level for Pain"):
+        load(out)
