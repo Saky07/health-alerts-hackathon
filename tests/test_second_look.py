@@ -75,6 +75,6 @@ def test_examples_follow_the_emergency_words_in_the_file():
 
 
 def test_examples_are_not_also_test_notes():
-    seen = {n for name in dir(phrases) if name.isupper() and isinstance(getattr(phrases, name), list)
+    seen = {n for name in dir(phrases) if name[0] != "_" and name.isupper() and isinstance(getattr(phrases, name), list)
             for n in (x if isinstance(x, str) else x[0] for x in getattr(phrases, name))}
     assert not seen & {note for note, _ in EXAMPLES}

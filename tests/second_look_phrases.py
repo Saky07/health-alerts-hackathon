@@ -285,7 +285,7 @@ LAST_ORDINARY = [
     "Dropped off in front of the telly",
 ]
 
-# 171 notes in 22 languages, set aside before the current prompt and examples were chosen, and used once at the end.
+# 171 notes in more than 20 languages, set aside before the current prompt and examples were chosen, and used once at the end.
 _HELD_OUT = json.loads((Path(__file__).parent / "held_out_notes.json").read_text())
 HELD_OUT_EMERGENCY = [(n["note"], n["label"]) for n in _HELD_OUT if n["label"] != "none"]
 HELD_OUT_ORDINARY = [n["note"] for n in _HELD_OUT if n["label"] == "none"]
