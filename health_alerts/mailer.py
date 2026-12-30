@@ -25,7 +25,7 @@ def build_review(report, result, like):
     return build(report, result, title="PLEASE REVIEW", text=text, note=note)
 
 
-def build(report, result, summary=None, title="", text="", note=""):
+def build(report, result, summary=None, title="", text="", note="", why=()):
     c = result.checkin
     title = title or names(result)
     text = text or summary.text
@@ -39,6 +39,8 @@ def build(report, result, summary=None, title="", text="", note=""):
     note = note or ("Written by AI and checked against the numbers below." if summary.source == "ai"
                     else f"Plain summary, no AI. {summary.error}")
 
+    met = "Rule met: " + "; ".join(e["rule"] for e in why) if why else ""
+
     msg = EmailMessage()
     msg["Subject"] = f"[{title}] {c.patient}, check-in {c.date}"
     msg["From"] = "health-alerts@example.com"
@@ -46,7 +48,7 @@ def build(report, result, summary=None, title="", text="", note=""):
     table = "\n".join(f"{a}: {b} (usual {u}) {f}".rstrip() for a, b, u, f in rows)
     msg.set_content(f"{c.patient} ({report.about})\nCheck-in: {c.date}\nAlert: {title}\n\n"
                     f"What changed\n{text}\n{note}\n\n{table}\n"
-                    f"Symptoms: {c.symptoms or 'none given'}\n\n{DISCLAIMER}\n")
+                    f"Symptoms: {c.symptoms or 'none given'}\n{met}\n\n{DISCLAIMER}\n")
     cells = "".join(
         f"<tr{' style=background:#fde8e8;font-weight:bold' if f else ''}>"
         + "".join(f"<td style='padding:6px 14px;border-bottom:1px solid #ddd'>{escape(x)}</td>"
@@ -61,7 +63,8 @@ def build(report, result, summary=None, title="", text="", note=""):
         f"<table style='border-collapse:collapse'><tr><th align=left style='padding:6px 14px'>Answer"
         f"</th><th align=left style='padding:6px 14px'>This check-in</th>"
         f"<th align=left style='padding:6px 14px'>Usual level</th><th></th></tr>{cells}</table>"
-        f"<p><b>Symptoms:</b> {escape(c.symptoms or 'none given')}</p><hr>"
+        f"<p><b>Symptoms:</b> {escape(c.symptoms or 'none given')}</p>"
+        f"<p>{escape(met)}</p><hr>"
         f"<p style='color:#667;font-size:13px'>{DISCLAIMER}</p></div>", subtype="html")
     return msg
 

@@ -14,6 +14,15 @@
   .lead { margin: 4px 0 20px; color: var(--soft); font-size: 17px; }
   .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin: 0 0 16px; }
   .card { scroll-margin-top: 12px; } .card p { margin: 6px 0 12px; } summary { cursor: pointer; color: var(--main); font-weight: 600; } details { margin: 6px 0; }
+  h3 { font-size: 16px; margin: 14px 0 0; } .care { border-left: 5px solid #e0a100; } .care ul { margin: 8px 0 0; padding-left: 20px; }
+  .evidence td, .evidence th { padding: 7px 10px; font-size: 15px; }
+  select { font: inherit; padding: 6px 8px; border: 1px solid #a9b8c1; border-radius: 8px; background: #fff; }
+  .queue { border-top: 1px solid var(--line); margin-top: 18px; scroll-margin-top: 12px; } .filters { margin: 10px 0 14px; font-size: 15px; }
+  .item { border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; margin: 8px 0; } .item > summary { color: var(--ink); font-weight: 400; }
+  .item.reviewed { background: #f7f9fa; } .item[open] > summary { margin-bottom: 10px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 26px; } .act { margin-top: 12px; }
+  .guide { position: sticky; bottom: 0; z-index: 2; background: #fff; border-top: 4px solid var(--main); box-shadow: 0 -4px 18px rgba(23,36,45,.16); padding: 14px 20px; }
+  .guide > div { max-width: 1000px; margin: 0 auto; } .guide p { margin: 4px 0 10px; }
   mark { background: #ffe08a; color: inherit; border-radius: 4px; padding: 1px 3px; }
   .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 28px; margin-top: 10px; }
   .status { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0 !important; font-size: 14px; }
@@ -44,8 +53,16 @@
   <h1><a href="/">Health Alerts</a></h1>
   {% block body %}{% endblock %}
 </main>
+{% if tour %}
+<form class="guide" method="post" action="/guide"><div>
+  <b>Step {{ tour.step }} of {{ tour.steps }}: {{ tour.title }}</b> <span class="muted">Guided example. All patients are made up.</span>
+  <p>{{ tour.text }}</p>
+  <button name="go" value="next">{{ "Finish" if tour.step == tour.steps else "Next" }}</button> <button class="quiet" name="go" value="end">Leave the example</button>
+</div></form>
+{% endif %}
 <script>
   // Writing with AI takes a few seconds, so show that something is happening.
+  document.querySelectorAll(".filters select").forEach(s => s.addEventListener("change", () => s.form.submit()));
   document.querySelectorAll("form[data-wait]").forEach(f => f.addEventListener("submit", () => {
     const b = f.querySelector("button"); b.textContent = f.dataset.wait; b.disabled = true; }));
 </script>

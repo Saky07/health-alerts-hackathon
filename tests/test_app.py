@@ -1,3 +1,4 @@
+import html
 import io
 import re
 
@@ -10,7 +11,8 @@ from health_alerts.second_look import Reading
 
 @pytest.fixture
 def client(monkeypatch):
-    web.state.update(data=None, rules=None, file="", sent={}, readings={}, reviewed={})
+    web.state.update(data=None, rules=None, file="", sent={}, readings={}, reviewed={},
+                     status={}, log=[], guide=0, who="Nurse A")
     client = web.app.test_client()
     client.outbox = []
     monkeypatch.setattr(mailer, "send", client.outbox.append)
@@ -227,3 +229,114 @@ def test_the_words_the_ai_relied_on_are_highlighted_and_safe(client, monkeypatch
 def test_a_flag_without_matching_words_says_so(client, monkeypatch):
     flagged(client, monkeypatch)
     assert "did not match the note" in client.get("/").text
+
+
+def test_patient_page_shows_the_evidence_for_each_alert(client):
+    page = html.unescape(client.get("/patient/P005").text)
+    assert "(4 + 4 + 4) \u00f7 3 = 4" in page and "Mood is 2 or more below usual" in page
+
+
+def test_a_blank_answer_never_looks_reassuring(client):
+    client.post("/patient/P001/check-in", data={"date": "2026-12-08", "pain": "", "mood": "4",
+                                                "sleep": "7", "symptoms": ""})
+    page = client.get("/patient/P001").text
+    assert "Not fully checked" in page
+    home = client.get("/").text
+    assert "Dec 8: pain not answered" in home
+
+
+def test_email_says_which_rule_was_met(client):
+    client.post("/send")
+    text = next(m for m in client.outbox if "P005, check-in 2026-12-05" in m["Subject"]).get_body(("plain",)).get_content()
+    assert "Mood is 2 or more below usual" in text
+
+
+def queue(page):
+    return re.findall(r'<details class="item[^>]*data-id="([^"]+)"', page)
+
+
+P005 = {"patient": "P005", "date": "2026-12-05"}
+
+
+def test_queue_puts_emergencies_then_several_signs_first(client):
+    items = queue(client.get("/").text)
+    assert len(items) == 8 and items[:2] == ["P010 2026-12-02", "P005 2026-12-05"]
+
+
+def test_reviewing_an_alert_records_who_and_when_and_moves_it_down(client):
+    assert "8 need attention" in client.get("/").text
+    client.post("/status", data={**P005, "status": "reviewed", "who": "Nurse B"})
+    page = client.get("/").text
+    assert "7 need attention" in page and queue(page)[-1] == "P005 2026-12-05"
+    assert re.search(r"Reviewed by Nurse B at \d\d:\d\d", page)
+
+
+def test_alert_can_be_escalated_and_reopened(client):
+    client.post("/status", data={**P005, "status": "escalated", "who": "Nurse A"})
+    assert "Escalated by Nurse A" in client.get("/").text
+    client.post("/status", data={**P005, "status": "new", "who": "Nurse A"})
+    assert "8 need attention" in client.get("/").text
+
+
+def test_made_up_statuses_people_and_alerts_are_ignored(client):
+    client.post("/status", data={**P005, "status": "deleted", "who": "Nurse A"})
+    client.post("/status", data={**P005, "status": "reviewed", "who": "<script>"})
+    client.post("/status", data={"patient": "P001", "date": "2026-12-05", "status": "reviewed", "who": "Nurse A"})
+    assert "8 need attention" in client.get("/").text
+
+
+@pytest.mark.parametrize("query,expected", [
+    ("urgency=emergency", 1), ("urgency=several", 1), ("patient=P003", 2), ("date=2026-12-06", 4),
+    ("patient=P003&date=2026-12-06", 1), ("status=reviewed", 0), ("status=new", 8), ("urgency=nonsense", 8),
+])
+def test_filters_narrow_the_queue(client, query, expected):
+    page = client.get("/?" + query).text
+    assert len(queue(page)) == expected
+    assert ("No alerts match" in page) == (expected == 0)
+
+
+def test_filters_stay_on_after_a_review(client):
+    r = client.post("/status", data={**P005, "status": "reviewed", "who": "Nurse A"},
+                    headers={"Referer": "http://127.0.0.1:5005/?patient=P005&bad=1#alerts"})
+    assert r.location.endswith("/?patient=P005#alerts")
+
+
+def test_note_is_beside_the_summary_and_the_rule_is_named_as_the_decider(client):
+    page = client.get("/?patient=P005").text
+    assert "Feel low, not eating much" in page and "Not written yet" in page
+    assert "Decided by fixed rules, not AI" in page
+    client.post("/send")
+    assert "Plain summary, no AI" in client.get("/?patient=P005").text
+
+
+def test_ai_flag_decision_records_who_and_when(client, monkeypatch):
+    flagged(client, monkeypatch)
+    client.post("/review", data={"patient": "P001", "date": "2026-12-08", "decision": "dismiss", "who": "Doctor A"})
+    assert re.search(r"Marked as not an emergency by Doctor A at \d\d:\d\d", client.get("/").text)
+
+
+def test_history_records_what_happened_in_order(client, monkeypatch):
+    client.post("/load", data={"file": (io.BytesIO(b"x"), "bad.xlsx")})
+    client.post("/levels", data={"pain": "2", "mood": "2", "sleep": "2.5"})
+    flagged(client, monkeypatch)
+    client.post("/review", data={"patient": "P001", "date": "2026-12-08", "decision": "email", "who": "Nurse B"})
+    client.post("/send")
+    client.post("/status", data={**P005, "status": "reviewed", "who": "Nurse A"})
+    log = [e["text"] for e in web.state["log"]]
+    expected = ["Loaded check-ins.xlsx", "Refused bad.xlsx", "pain 3 to 2", "Added a check-in for P001",
+                "AI read", "P001, Dec 8: emailed", "Sent 13 alert emails", "P005, Dec 5: marked reviewed"]
+    assert len(log) == len(expected) and all(e in t for e, t in zip(expected, log))
+    assert "Session history" in client.get("/").text
+
+
+def test_guided_example_walks_through_four_steps(client):
+    r = client.post("/guide", data={"go": "start"})
+    assert r.location.endswith("/patient/P001")
+    page = client.get(r.location).text
+    assert "Step 1 of 4" in page and "All patients are made up" in page
+    places = [client.post("/guide", data={"go": "next"}).location for _ in range(3)]
+    assert [p.split("5005")[-1] for p in places] == ["/patient/P005", "/#look", "/#look"]
+    assert "Step 4 of 4" in client.get("/").text
+    assert "passed out" in client.get("/patient/P002").text.lower()
+    client.post("/guide", data={"go": "next"})
+    assert "of 4" not in client.get("/").text

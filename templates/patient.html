@@ -18,6 +18,10 @@
   {% endfor %}
   </div>
 </div>
+{% set care = cautions(p) + ([p.cannot_check|capitalize] if p.cannot_check else []) %}
+{% if care %}<div class="card care"><h2>Be careful with this data</h2><ul>{% for c in care %}<li>{{ c }}</li>{% endfor %}</ul></div>{% endif %}
+{% if p.alerted %}<div class="card"><h2>Why each check-in set off an alert</h2>
+{% for r in p.alerted %}<h3>{{ r.checkin.date|day }}: {{ names(r) }}</h3>{% include "evidence.html" %}{% endfor %}</div>{% endif %}
 <div class="card"><h2>Every check-in</h2><div class="scroll">
   <table class="dates">
     <tr><th>Date</th><th>Pain</th><th>Mood</th><th>Sleep</th><th>Symptoms</th><th>Result</th></tr>
@@ -29,7 +33,7 @@
       <td>{% if r.checkin[m] is none %}<i>no answer</i>{% else %}<span {% if m in fired %}class="tag alert"{% endif %}>{{ show(r.checkin[m]) }}</span>{% endif %}</td>
       {% endfor %}
       <td>{{ r.checkin.symptoms }}</td>
-      <td>{% if r.alerts %}<span class="tag alert">{{ names(r) }}</span>{% elif r.in_baseline %}<span class="muted">sets usual level</span>{% else %}<span class="tag ok">No alert</span>{% endif %}</td>
+      <td>{% if r.alerts %}<span class="tag alert">{{ names(r) }}</span>{% elif r.in_baseline %}<span class="muted">sets usual level</span>{% elif unanswered(r.checkin) %}<span class="tag watch">Not fully checked</span>{% else %}<span class="tag ok">No alert</span>{% endif %}</td>
     </tr>
     {% if key(r) in sent %}{% set s = sent[key(r)] %}
     <tr><td></td><td colspan="5">

@@ -1,0 +1,4 @@
+<div class="scroll"><table class="evidence">
+  <tr><th>Sign</th><th>Check-in</th><th>Usual level, first three check-ins</th><th>Gap</th><th>Rule met</th></tr>
+  {% for e in evidence(p, r, rules) %}<tr><td><b>{{ e.title }}</b></td><td>{{ e.checkin }}</td><td>{{ e.usual }}</td><td>{{ e.gap }}</td><td>{{ e.rule }}</td></tr>{% endfor %}
+</table></div>
