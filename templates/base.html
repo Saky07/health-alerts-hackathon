@@ -3,80 +3,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Health Alerts</title>
-<style>
-  :root { --ink: #17242d; --soft: #52626e; --line: #dfe7ea; --main: #0f5c69; --red: #a51d1d; }
-  * { box-sizing: border-box; }
-  body { font: 16px/1.55 system-ui, sans-serif; color: var(--ink); background: #f4f7f8; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
-  main { width: 100%; flex: 1; max-width: 960px; margin: 0 auto; padding: 28px 20px 60px; }
-  h1 { margin: 0; font-size: 28px; line-height: 1.25; } h2 { font-size: 19px; margin: 0 0 8px; } h3 { font-size: 16px; margin: 16px 0 0; }
-  p { margin: 6px 0; } a { color: var(--main); }
-  .note { background: var(--ink); color: #fff; text-align: center; padding: 6px 16px; font-size: 13px; }
-  .top { background: #fff; border-bottom: 1px solid var(--line); }
-  .top > div { max-width: 960px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; }
-  .brand { font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; padding: 14px 0; }
-  nav { display: flex; gap: 22px; overflow-x: auto; }
-  nav a { padding: 14px 0 11px; border-bottom: 3px solid transparent; color: var(--soft); text-decoration: none; white-space: nowrap; }
-  nav a[aria-current] { border-color: var(--main); color: var(--ink); font-weight: 600; }
-  .n { background: var(--red); color: #fff; border-radius: 99px; font-size: 13px; font-weight: 600; padding: 1px 8px; margin-left: 4px; }
-  .file { width: 100%; max-width: 960px; margin: 0 auto; padding: 10px 20px 0; font-size: 14px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
-  .file details { margin: 0; } .file form { margin-top: 8px; }
-  .on::before, .off::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #1d8a55; }
-  .off { font-weight: 600; } .off::before { background: #c77700; }
-  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: 18px; }
-  .head > div { flex: 1 1 340px; } .head p { color: var(--soft); } .done { font-weight: 600; }
-  .nudge { background: #e6f1f3; border-radius: 10px; padding: 11px 16px; margin: 0 0 16px; }
-  .hero { text-align: center; padding: 34px 0 30px; } .hero h1 { font-size: 38px; } .hero > p { max-width: 600px; margin: 12px auto 24px; font-size: 18px; color: var(--soft); }
-  .centre { justify-content: center; } .centre-text { text-align: center; margin-top: 18px; } .upload { margin-top: 20px; font-size: 15px; color: var(--soft); }
-  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 12px; } .how .card { margin: 0; }
-  .step { display: inline-block; width: 26px; height: 26px; line-height: 26px; margin-right: 8px; border-radius: 50%; background: var(--main); color: #fff; font-size: 14px; text-align: center; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin: 0 0 14px; } .flush { padding: 6px 14px; }
-  .care { border-left: 5px solid #e0a100; } .care ul { margin: 8px 0 0; padding-left: 20px; }
-  .flash { position: sticky; top: 8px; z-index: 1; background: #fff6dd; border: 1px solid #e6cf8d; border-radius: 10px; padding: 10px 16px; margin: 0 0 16px; }
-  .muted { color: var(--soft); font-size: 14px; font-weight: 400; } .row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
-  .says { font-size: 18px; margin: 10px 0 4px; } .label { font-weight: 600; margin-top: 16px; } .act { margin-top: 14px; } .filters { margin-bottom: 14px; font-size: 15px; }
-  .item > summary { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; color: var(--ink); font-weight: 400; list-style: none; }
-  .item > summary::-webkit-details-marker { display: none; } .item > summary .tag { margin-left: auto; } .item.reviewed { background: #f8fafb; }
-  summary { cursor: pointer; color: var(--main); font-weight: 600; } details details { margin: 6px 0; }
-  .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; }
-  th { color: var(--soft); font-size: 14px; font-weight: 600; } th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  tr:last-child td { border-bottom: 0; } .dates td:first-child { white-space: nowrap; } td > a { font-weight: 600; } tr.urgent { background: #fdf2f2; }
-  .evidence td, .evidence th { padding: 7px 10px; font-size: 15px; }
-  .tag { display: inline-block; border-radius: 99px; padding: 1px 10px; font-size: 14px; font-weight: 600; white-space: nowrap; }
-  .alert { background: #fbe0e0; color: var(--red); } .ok { background: #def3e6; color: #14593a; } .watch { background: #ffedc9; color: #6d4300; } .emergency { background: var(--red); color: #fff; }
-  mark { background: #ffe08a; color: inherit; border-radius: 4px; padding: 1px 3px; }
-  button { background: var(--main); color: #fff; border: 1px solid var(--main); border-radius: 8px; padding: 8px 15px; font: inherit; font-weight: 600; cursor: pointer; }
-  button.big { padding: 12px 20px; } button:hover { filter: brightness(1.12); } button.quiet { background: #fff; color: var(--main); }
-  button:disabled { background: #8c9ba5; border-color: #8c9ba5; color: #fff; cursor: default; }
-  :focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
-  input, select { font: inherit; padding: 6px 9px; border: 1px solid #a9b8c1; border-radius: 8px; background: #fff; max-width: 100%; } input[type=number] { width: 78px; }
-  .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 12px; } .charts svg { width: 100%; height: auto; display: block; }
-  .guide { position: sticky; bottom: 0; z-index: 2; background: #fff; border-top: 4px solid var(--main); box-shadow: 0 -4px 18px rgba(23,36,45,.16); padding: 12px 20px; }
-  .guide > div { max-width: 920px; margin: 0 auto; } .guide p { margin: 4px 0 10px; }
-  @media (max-width: 600px) { .hero h1 { font-size: 30px; } .hero { padding-top: 14px; } .card { padding: 16px; } .flush { padding: 4px 8px; } }
-</style>
-<div class="note">{{ disclaimer }}</div>
-<header class="top"><div><a class="brand" href="/">Health Alerts</a>
-{% if data %}<nav aria-label="Main">
-  {% for name, path, text, count in (("home", "/", "Patients", 0), ("alerts", "/alerts", "Alerts", new), ("look", "/second-look", "AI second look", waiting|length), ("history", "/history", "History", 0)) %}
-  <a href="{{ path }}" {{ 'aria-current="page"'|safe if here == name }}>{{ text }}{% if count %} <span class="n">{{ count }}</span>{% endif %}</a>{% endfor %}
-</nav>{% endif %}</div></header>
-<div class="file">
-  {% if data %}<details><summary>Loaded {{ file }}: {{ data.patients|length }} patients, {{ data.checkins|length }} check-ins</summary>
-    <form class="row" method="post" action="/load" enctype="multipart/form-data"><input type="file" name="file" accept=".xlsx" aria-label="Excel file"> <button class="quiet">Load another file</button></form></details>{% endif %}
-  <span class="{{ 'on' if ai_ready else 'off' }}">{{ "AI ready" if ai_ready else "AI is off. Alerts still send, with a plain summary" }}</span>
-  <span class="{{ 'on' if inbox_ready else 'off' }}">{{ "Test inbox ready" if inbox_ready else "Test inbox is off. Start Mailpit to send" }}</span>
-</div>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<p class="notice">{{ disclaimer }}</p>
+<header>
+  <a class="brand" href="/">Health Alerts</a>
+  {% if data %}<nav aria-label="Main">
+    {% for name, path, text, count in (("home", "/", "Patients", 0), ("look", "/second-look", "Other notes", waiting|length), ("alerts", "/alerts", "Emails", new), ("history", "/history", "History", 0)) %}
+    <a href="{{ path }}" {{ 'aria-current="page"'|safe if here == name }}>{{ text }}{% if count %} <b>{{ count }}</b>{% endif %}</a>{% endfor %}
+  </nav>
+  <details class="file"><summary>{{ file }}</summary>
+    <form method="post" action="/load" enctype="multipart/form-data">
+      <p>Loaded {{ file }}: {{ data.patients|length }} patients, {{ data.checkins|length }} check-ins. All patients are made up.</p>
+      <input type="file" name="file" accept=".xlsx" aria-label="Excel file"> <button class="plain">Load another file</button></form></details>{% endif %}
+</header>
+{% if not ai_ready %}<p class="warn">AI is off. Emails still go out, with a plain summary. Start Ollama to turn it on.</p>{% endif %}
+{% if not inbox_ready %}<p class="warn">Test inbox is off. Start Mailpit before you send.</p>{% endif %}
 <main>
-{% for m in get_flashed_messages() %}<div class="flash" role="status">{{ m }}</div>{% endfor %}
+{% for m in get_flashed_messages() %}<p class="flash" role="status">{{ m }}</p>{% endfor %}
 {% block body %}{% endblock %}
 </main>
 {% if tour %}
 <form class="guide" method="post" action="/guide"><div>
-  <b>Step {{ tour.step }} of {{ tour.steps }}: {{ tour.title }}</b> <span class="muted">Guided example. All patients are made up.</span>
+  <b>Step {{ tour.step }} of {{ tour.steps }}: {{ tour.title }}</b>
   <p>{{ tour.text }}</p>
-  <button name="go" value="next">{{ "Finish" if tour.step == tour.steps else "Next" }}</button> <button class="quiet" name="go" value="end">Leave the example</button>
+  <button name="go" value="next">{{ "Finish" if tour.step == tour.steps else "Next step" }}</button> <button class="plain" name="go" value="end">Leave the example</button>
+  <span class="small">All patients are made up.</span>
 </div></form>
 {% endif %}
+<footer>{% if ai_ready %}AI ready, running on this computer. {% endif %}{% if inbox_ready %}Test inbox ready.{% endif %}</footer>
 <script>
   document.querySelectorAll(".filters select").forEach(s => s.addEventListener("change", () => s.form.submit()));
   // Writing with AI takes a few seconds, so show that something is happening.

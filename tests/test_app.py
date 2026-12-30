@@ -115,7 +115,7 @@ def test_when_the_ai_is_off_the_page_says_not_read(client, monkeypatch):
 def test_a_level_that_would_switch_an_alert_off_is_refused(client, bad):
     page = client.post("/levels", data={"pain": bad, "mood": "2", "sleep": "2.5"},
                        follow_redirects=True).text
-    assert "Write and send 8 emails" in page
+    assert "6 of 10 patients need an email" in page and "must be numbers above 0" in page
 
 
 def test_page_says_when_a_patient_cannot_be_checked(client):
@@ -173,7 +173,7 @@ def test_a_file_that_is_not_excel_gets_a_plain_message(client):
 
 def test_patient_page_draws_a_chart_with_the_usual_level(client):
     page = client.get("/patient/P005").text
-    assert page.count("<svg") == 3 and "usual 7.3" in page
+    assert page.count("<svg") == 1 and "usual 7.3" in page and "email at 2 or less" in page
 
 
 def test_first_screen_explains_the_tool_and_offers_the_sample_file(client):
@@ -262,7 +262,7 @@ def test_email_says_which_rule_was_met(client):
 
 
 def queue(page):
-    return re.findall(r'<details class="card item[^>]*data-id="([^"]+)"', page)
+    return re.findall(r'<details class="item[^>]*data-id="([^"]+)"', page)
 
 
 P005 = {"patient": "P005", "date": "2026-12-05"}
@@ -354,7 +354,7 @@ def test_guided_example_walks_through_four_steps(client):
 
 def test_each_tab_does_one_job(client):
     patients, alerts = client.get("/").text, client.get("/alerts").text
-    assert "Who needs an alert" in patients and "Mark reviewed" not in patients
+    assert "patients need an email" in patients and "Mark reviewed" not in patients
     assert "Mark reviewed" in alerts and "Try different alert levels" not in alerts
     assert 'aria-current="page"' in patients
 
@@ -428,3 +428,29 @@ def test_pressing_send_in_two_windows_sends_each_alert_once(client, monkeypatch)
     for w in windows:
         w.join()
     assert len(client.outbox) == 8
+
+
+def test_first_screen_explains_itself_with_a_real_example(client):
+    web.state.update(data=None)
+    page = client.get("/").text
+    assert "email at 5 or more" in page and "Swelling and throbbing in left leg" in page
+
+
+def test_patients_are_grouped_under_plain_headings(client):
+    page = client.get("/").text
+    places = [page.index(t) for t in ("Look at these first", "P010", "Worse than usual", "P005", "No email needed", "P001")]
+    assert places == sorted(places)
+    assert "Mood 2, usually 4. Slept 4.5 hours, usually 7.3, twice in a row" in page
+
+
+def test_every_page_leads_to_the_next_one(client, monkeypatch):
+    monkeypatch.setattr(second_look, "read", fake_read)
+    assert 'class="go" href="/second-look"' in client.get("/").text
+    client.post("/second-look")
+    assert 'href="/alerts">Go to emails' in client.get("/").text and 'href="/alerts">Go to emails' in client.get("/second-look").text
+
+
+def test_headline_changes_once_the_emails_are_sent(client):
+    client.post("/send")
+    page = client.get("/").text
+    assert "Emails sent about 6 of 10 patients" in page and "need an email</h1>" not in page

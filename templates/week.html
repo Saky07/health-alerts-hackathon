@@ -1,0 +1,22 @@
+{% macro week(c, about) %}<div class="scroll"><svg viewBox="0 0 {{ c.width }} {{ c.height }}" role="img" aria-label="{{ about }}">
+{% set bottom = c.height - 2 %}
+{% for d in c.columns %}{% if d.kind != "checked" %}<rect x="{{ d.x }}" y="{{ c.head }}" width="{{ c.step }}" height="{{ bottom - c.head }}" fill="{{ '#f1f1ee' if d.kind == 'usual' else '#fff' }}"/>{% endif %}
+<text class="{{ 'hit' if d.alert }}" x="{{ d.middle }}" y="19" text-anchor="middle">{{ d.day|day }}</text>
+{% if d.kind == "missed" %}<text x="{{ d.middle }}" y="{{ c.head + 52 }}" text-anchor="middle">missed</text>{% endif %}{% endfor %}
+{% if c.columns %}<text x="{{ (c.left + c.early) / 2 }}" y="39" text-anchor="middle" style="font-size:12px">sets what is usual</text>
+{% if c.compared %}<text x="{{ (c.early + c.right) / 2 }}" y="39" text-anchor="middle" style="font-size:12px">compared with usual</text>{% endif %}{% endif %}
+{% for r in c.rows %}
+{% if r.zone %}<rect x="{{ r.zone.x }}" y="{{ r.zone.y }}" width="{{ c.right - r.zone.x }}" height="{{ r.zone.h }}" fill="#f7d9d5"/>
+<text class="bad" x="{{ c.right + 10 }}" y="{{ r.zone.label + (-4 if r.measure == 'pain' else 14) }}" style="fill:#b3261e">{{ r.zone.text }}</text>{% endif %}
+<text class="name" x="0" y="{{ r.top + c.row / 2 + 5 }}">{{ r.measure|capitalize }}</text>
+<text x="{{ c.left - 8 }}" y="{{ r.top + 20 }}" text-anchor="end" style="font-size:11px">{{ r.top_text }}</text><text x="{{ c.left - 8 }}" y="{{ r.top + c.row - 11 }}" text-anchor="end" style="font-size:11px">{{ r.bottom_text }}</text>
+{% if r.usual is not none %}<line x1="{{ c.left }}" x2="{{ c.right }}" y1="{{ r.usual }}" y2="{{ r.usual }}" stroke="#1a1a1a" stroke-dasharray="5 4"/>
+<text class="v" x="{{ c.right + 10 }}" y="{{ r.usual + (12 if r.measure == 'pain' else -2) }}">usual {{ r.usual_text }}</text>{% else %}<text x="{{ c.right + 10 }}" y="{{ r.top + c.row / 2 + 5 }}">no usual level</text>{% endif %}
+{% for x in r.blanks %}<text x="{{ x }}" y="{{ r.top + c.row / 2 + 4 }}" text-anchor="middle" style="font-size:12px">no answer</text>{% endfor %}
+{% for a, b in r.lines %}<line x1="{{ a.x }}" y1="{{ a.y }}" x2="{{ b.x }}" y2="{{ b.y }}" stroke="#1a1a1a" stroke-width="1.5"/>{% endfor %}
+{% for p in r.points %}{% if p.alert %}<rect x="{{ p.x - 7 }}" y="{{ p.y - 7 }}" width="14" height="14" fill="#b3261e"/>{% else %}<circle cx="{{ p.x }}" cy="{{ p.y }}" r="4.5" fill="{{ '#fff' if p.in_zone else '#1a1a1a' }}" stroke="{{ '#b3261e' if p.in_zone else '#1a1a1a' }}" stroke-width="2"/>{% endif %}
+<text class="{{ 'hit' if p.alert else 'v' }}" x="{{ p.x + 11 }}" y="{{ p.y - 7 if p.y > r.top + 24 else p.y + 17 }}">{{ p.value }}</text>{% endfor %}
+<line x1="0" x2="{{ c.right }}" y1="{{ r.top }}" y2="{{ r.top }}" stroke="#cfcfca"/>
+{% endfor %}
+<line x1="0" x2="{{ c.right }}" y1="{{ bottom }}" y2="{{ bottom }}" stroke="#cfcfca"/>
+</svg></div>{% endmacro %}

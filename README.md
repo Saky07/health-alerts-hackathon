@@ -13,7 +13,7 @@ You need [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com/) and [Ma
 1. Run `ollama serve` in one terminal, and `ollama pull qwen3.5:9b` once (7.6 GB; tested on a Mac with 16 GB of memory).
 2. Run `mailpit` in a second terminal. The test inbox is at http://127.0.0.1:8025
 3. Run `uv run app.py` in a third, then open http://127.0.0.1:5005
-4. Press "Show me a guided example" for a four-step tour, or "Use the sample file" to go straight in.
+4. Press "Show me around" for a four-step tour, or "Use the sample file" to go straight in.
 
 If Ollama is off, it still sends every alert, with a plain summary that says no AI was used.
 Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about 15 minutes).
@@ -25,6 +25,7 @@ Tests: `uv run pytest`. AI test: `uv run evaluate_ai.py` (about 15 minutes).
 | `health_alerts/loader.py` | Reads the check-ins and the alert rules from the Excel file |
 | `health_alerts/rules.py` | Works out usual levels and who gets an alert. No AI |
 | `health_alerts/explain.py` | Shows why each alert was set off, and which data to be careful with. No AI |
+| `health_alerts/chart.py` | Draws each patient's week, with a red area where a reading is bad enough to send an email. No AI |
 | `health_alerts/writer.py` | Asks the AI what changed, retries once, then uses plain facts |
 | `health_alerts/checker.py` | Compares the AI's summary with the check-in. No AI |
 | `health_alerts/second_look.py` | Asks the AI if a symptom note means an emergency in other words. A person decides what to do |

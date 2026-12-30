@@ -9,8 +9,9 @@ from zipfile import BadZipFile
 from flask import Flask, flash, redirect, render_template, request, url_for
 
 from health_alerts import mailer, model, second_look, writer
+from health_alerts.chart import strip, week
 from health_alerts.checker import show
-from health_alerts.explain import cautions, evidence, unanswered
+from health_alerts.explain import cautions, evidence, in_words, unanswered
 from health_alerts.explain import day as day_name
 from health_alerts.loader import CheckIn, decimal, load, number, read_date, tidy_note
 from health_alerts.rules import evaluate
@@ -18,7 +19,8 @@ from health_alerts.rules import evaluate
 app = Flask(__name__)
 app.secret_key = "local-demo-only"  # signs on-screen messages, protects nothing
 app.jinja_env.globals.update(show=show, names=mailer.names, disclaimer=mailer.DISCLAIMER,
-                             cautions=cautions, evidence=evidence, unanswered=unanswered)
+                             cautions=cautions, evidence=evidence, in_words=in_words, unanswered=unanswered,
+                             strip=strip)
 
 SAMPLE = "data/check-ins.xlsx"
 PEOPLE = ("Nurse A", "Nurse B", "Doctor A")  # made up: this prototype has no sign-in
@@ -26,14 +28,14 @@ STATUSES = ("new", "escalated", "reviewed")  # also the order in the queue
 URGENCY = {"emergency": "Emergency word", "several": "Two or more signs", "one": "One sign"}
 FILTERS = ("urgency", "patient", "date", "status")
 GUIDE = [
-    ("A normal check-in", "P001 stays close to the dashed line, their usual level. No rule is met, so nobody is emailed.",
-     "/patient/P001"),
-    ("A rule-based alert", "On Dec 5, P005's mood and sleep are both well below usual. The table shows the sum, the gap "
-     "and the rule that was met. AI had no say in this.", "/patient/P005"),
-    ("An AI flag", "We added a note for P002: \"Passed out in the shower\". The word list misses it. Press the "
-     "Read button and AI will flag it.", "/second-look"),
-    ("A human decision", "AI only suggests. Choose who you are, then email the care team or mark P002's note as not an "
-     "emergency. Your choice is recorded under History.", "/second-look"),
+    ("An ordinary week", "P001's readings stay near the dashed line, their usual level. No dot reaches the red, so "
+     "nobody is emailed.", "/patient/P001"),
+    ("A bad day", "On Dec 5, P005's mood and sleep both land in the red. That sends an email. Fixed rules decided "
+     "this, not AI.", "/patient/P005"),
+    ("What the rules miss", "We added a note for P002: \"Passed out in the shower\". The rules only know the word "
+     "\"fainted\", so they miss it. Press the Read button and let AI check.", "/second-look"),
+    ("You decide", "AI only suggests. Choose who you are, then email the care team or say it is not an emergency. "
+     "Your choice is kept under History.", "/second-look"),
 ]
 
 
@@ -151,28 +153,36 @@ def guide_bar():
             if step and state["data"] else None}
 
 
-def chart(report, measure):
-    """Points for a small line chart. A blank answer leaves a gap in the line."""
-    top = {"pain": 10, "mood": 5, "sleep": 12}[measure]
-    step = 260 / max(1, len(report.results) - 1)
-    y = lambda value: round(80 - 70 * min(value, top) / top, 1)
-    points = [None if (v := getattr(r.checkin, measure)) is None else
-              {"x": round(20 + i * step, 1), "y": y(v), "value": show(v), "day": r.checkin.date,
-               "alert": any(a.kind == measure for a in r.alerts)}
-              for i, r in enumerate(report.results)]
-    usual = report.usual[measure]
-    return {"points": points, "lines": [(a, b) for a, b in zip(points, points[1:]) if a and b],
-            "usual": None if usual is None else y(usual)}
+def groups(found, review):
+    """The patient list under three plain headings, most urgent first in each."""
+    first, worse, rest = [], [], []
+    flagged = waiting(review)
+    for p in most_urgent_first(found, review):
+        urgent = p.patient in flagged or any(a.kind == "emergency" for r in p.alerted for a in r.alerts)
+        (first if urgent else worse if p.alerted else rest).append(p)
+    return [("Look at these first", "Used an emergency word, or AI flagged a note.", first),
+            ("Worse than usual", "A reading is far enough from their usual level to send an email.", worse),
+            ("No email needed", "Nothing they entered meets a rule.", rest)]
+
+
+def start_page():
+    """Before a file is loaded, one real example from the sample file shows how it works."""
+    data = load(Path(app.root_path) / SAMPLE)
+    report = next(p for p in evaluate(data) if p.patient == "P003")
+    first = report.alerted[0]
+    return render_template("start.html", example=report, chart=week(report, data.rules, only=("pain",)),
+                           mail=f'{writer.example(first.alerts[0])} The patient wrote "{first.checkin.symptoms}".', subject=mailer.build(report, first, writer.Summary("", "plain"))["Subject"],
+                           ai_ready=model.ready(), inbox_ready=mailer.ready(), log=state["log"])
 
 
 def tab(template, **extra):
     """One tab of the site, with what the navigation bar needs."""
     if not state["data"]:
-        return render_template("start.html", ai_ready=model.ready(), inbox_ready=mailer.ready(), log=state["log"])
+        return start_page()
     found = reports()
     review, everything = flags(found), queue(found)
     return render_template(
-        template, reports=most_urgent_first(found, review), key=key, review=review, waiting=waiting(review),
+        template, reports=found, groups=groups(found, review), key=key, review=review, waiting=waiting(review),
         unread=unread(found), alerts=everything, new=sum(i["status"] == "new" for i in everything),
         pending=sum(i["summary"] is None for i in everything), people=PEOPLE,
         ai_ready=model.ready(), inbox_ready=mailer.ready(), **state, **extra)
@@ -257,7 +267,7 @@ def patient(patient):
     report = next((p for p in reports() if p.patient == patient), None)
     if not report:
         return redirect(url_for("home"))
-    return tab("patient.html", p=report, charts={m: chart(report, m) for m in ("pain", "mood", "sleep")})
+    return tab("patient.html", p=report, chart=week(report, state["rules"]))
 
 
 @app.post("/patient/<path:patient>/check-in")

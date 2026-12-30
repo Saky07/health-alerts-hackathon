@@ -2,37 +2,39 @@
 {% from "person.html" import person %}
 {% set here = "alerts" %}
 {% block body %}
-<div class="head">
-  <div><h1>Alerts</h1><p>{{ new }} need attention, most urgent first.</p></div>
-  {% if pending %}<form method="post" action="/send" data-wait="Writing and checking, about {{ pending * 2 + 3 }} seconds…"><button class="big">Write and send {{ pending }} email{{ "" if pending == 1 else "s" }}</button></form>
-  {% elif alerts %}<p class="done">All emailed. <a href="http://127.0.0.1:8025" target="_blank">Open the test inbox</a></p>{% endif %}
+<div class="top">
+  {% if pending %}<div><h1>{{ pending }} email{{ "" if pending == 1 else "s" }} to send</h1>
+  <p>AI writes what changed in each one. Code checks every number and quote. If AI gets it wrong twice, a plain summary is sent instead.</p></div>
+  <form method="post" action="/send" data-wait="Writing and checking, about {{ pending * 2 + 3 }} seconds…"><button>Write and send {{ pending }} email{{ "" if pending == 1 else "s" }}</button></form>
+  {% else %}<div><h1>All {{ alerts|length }} emails sent</h1><p>Read each one, then mark it reviewed or pass it on.</p></div><a href="http://127.0.0.1:8025" target="_blank">Open the test inbox</a>{% endif %}
 </div>
 {% if alerts %}
-<form class="row filters" method="get" action="/alerts">
+<form class="row filters" method="get" action="/alerts"><b>{{ new }} need attention, most urgent first.</b> Show
   {% macro pick(name, label, options) %}<label>{{ label }} <select name="{{ name }}"><option value="">All</option>{% for v, text in options %}<option value="{{ v }}" {{ "selected" if chosen.get(name) == v }}>{{ text }}</option>{% endfor %}</select></label>{% endmacro %}
-  {{ pick("status", "Status", [("new", "New"), ("escalated", "Escalated"), ("reviewed", "Reviewed")]) }}
-  {{ pick("urgency", "Urgency", urgency.items()) }}
-  {{ pick("patient", "Patient", alerts|map(attribute="patient")|unique|sort|pairs) }}
-  {{ pick("date", "Date", alerts|map(attribute="date")|unique|sort|pairs(true)) }}
-  <noscript><button class="quiet">Filter</button></noscript>{% if chosen %}<a href="/alerts">Show all</a>{% endif %}
+  {{ pick("status", "status", [("new", "New"), ("escalated", "Escalated"), ("reviewed", "Reviewed")]) }}
+  {{ pick("urgency", "urgency", urgency.items()) }}
+  {{ pick("patient", "patient", alerts|map(attribute="patient")|unique|sort|pairs) }}
+  {{ pick("date", "day", alerts|map(attribute="date")|unique|sort|pairs(true)) }}
+  <noscript><button class="plain">Show</button></noscript>{% if chosen %}<a href="/alerts">Show all</a>{% endif %}
 </form>
 {% endif %}
 {% if not shown %}<p>No alerts match.{% if alerts %} <a href="/alerts">Show all {{ alerts|length }}</a>{% endif %}</p>{% endif %}
 {% for i in shown %}{% set p, r, s = i.p, i.r, i.summary %}
-<details class="card item {{ i.status }}" data-id="{{ i.patient }} {{ i.date }}" {{ "open" if loop.first and i.status == "new" }}>
-  <summary><b>{{ i.patient }}</b> <span>{{ names(r)|replace("EMERGENCY WORD", "Emergency word") }}</span> <span class="muted">{{ i.date|day }}</span>
-    <span class="tag {{ {'new': 'emergency' if i.urgency == 'emergency' else 'alert', 'escalated': 'watch', 'reviewed': 'ok'}[i.status] }}">{{ i.status|capitalize }}</span></summary>
-  {% if s %}<p class="says">{{ s.text }}</p>
-  <p class="muted">{% if s.source == "ai" %}Written by AI. Passed the checks{{ " on try 2" if s.tries|length > 1 }}{% else %}Plain summary, no AI. {{ s.error }}{% endif %}</p>
-  {% for t in s.tries if t.problems %}<details><summary>Draft the checks rejected</summary><p>{{ t.text }}</p><p class="muted">Why: {{ t.problems|join("; ") }}</p></details>{% endfor %}
-  {% else %}<p class="muted">Summary: Not written yet. It is written when you send the emails.</p>{% endif %}
-  <p><b>The patient's note:</b> {{ '"' ~ r.checkin.symptoms ~ '"' if r.checkin.symptoms else "none" }}</p>
-  <p class="label">Why this is an alert <span class="muted">Decided by fixed rules, not AI</span></p>
-  {% include "evidence.html" %}
+<details class="item {{ i.status }}" data-id="{{ i.patient }} {{ i.date }}" {{ "open" if loop.first and i.status == "new" }}>
+  <summary><b>{{ i.patient }}</b> <span>{{ in_words(r)|join(". ") }}</span> <span>{{ i.date|day }}</span> <span class="{{ 'bad' if i.status == 'new' }}">{{ i.status|capitalize }}</span></summary>
+  <div class="two">
+    <div><h3>Why</h3><p class="small">Decided by fixed rules, not AI.</p>{% include "evidence.html" %}
+      <p><b>What the patient wrote:</b> {{ '"' ~ r.checkin.symptoms ~ '"' if r.checkin.symptoms else "nothing" }}</p></div>
+    <div><h3>The email</h3>
+      <div class="mail"><p class="head">Subject: [{{ names(r) }}] {{ i.patient }}, check-in {{ i.date }}</p>
+      {% if s %}<p>{{ s.text }}</p><p class="small" style="margin:0">{% if s.source == "ai" %}Written by AI. Passed the checks{{ " on try 2" if s.tries|length > 1 }}.{% else %}Plain summary, no AI. {{ s.error }}{% endif %}</p>
+      {% else %}<p class="small" style="margin:0">Not written yet. AI writes it when you press send.</p>{% endif %}</div>
+      {% if s %}{% for t in s.tries if t.problems %}<details style="margin-top:8px"><summary>See the draft that was rejected</summary><p>{{ t.text }}</p><p class="small">Why: {{ t.problems|join("; ") }}</p></details>{% endfor %}{% endif %}</div>
+  </div>
   <form class="row act" method="post" action="/status">
     <input type="hidden" name="patient" value="{{ i.patient }}"><input type="hidden" name="date" value="{{ i.date }}">
-    {% if i.status == "new" %}{{ person(people, who) }}<button name="status" value="reviewed">Mark reviewed</button><button class="quiet" name="status" value="escalated">Escalate</button>
-    {% else %}<span>{{ i.status|capitalize }} by {{ i.done.who }} at {{ i.done.when }}</span><button class="quiet" name="status" value="new">Reopen</button>{% endif %}
+    {% if i.status == "new" %}{{ person(people, who) }}<button name="status" value="reviewed">Mark reviewed</button><button class="plain" name="status" value="escalated">Escalate</button>
+    {% else %}<b>{{ i.status|capitalize }} by {{ i.done.who }} at {{ i.done.when }}</b><button class="plain" name="status" value="new">Reopen</button>{% endif %}
     <a href="{{ url_for('patient', patient=i.patient) }}">See {{ i.patient }}'s week</a>
   </form>
 </details>

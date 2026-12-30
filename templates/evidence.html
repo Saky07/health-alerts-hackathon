@@ -1,6 +1,4 @@
-{% set proof = evidence(p, r, rules) %}
-{% for e in proof if e.title == "Emergency word" %}<p>{{ e.checkin }}. The rule: {{ e.rule }}.</p>{% endfor %}
-{% if proof|rejectattr("title", "equalto", "Emergency word")|list %}<div class="scroll"><table class="evidence">
-  <tr><th></th><th>Check-in</th><th>Usual level</th><th>Gap</th><th>Rule met</th></tr>
-  {% for e in proof if e.title != "Emergency word" %}<tr><td><b>{{ e.title }}</b></td><td>{{ e.checkin }}</td><td>{{ e.usual }}</td><td>{{ e.gap }}</td><td>{{ e.rule }}</td></tr>{% endfor %}
-</table></div>{% endif %}
+<div class="proofs">{% for e in evidence(p, r, rules) %}<table class="proof">
+  <tr><th>{{ "Note" if e.title == "Emergency word" else e.title }}</th><td><b>{{ e.checkin }}</b></td></tr>
+  {% if e.usual != "Not needed" %}<tr><th>Usual</th><td>{{ e.usual }}</td></tr><tr><th>Difference</th><td>{{ e.gap }}</td></tr>{% endif %}
+  <tr><th>Rule met</th><td>{{ e.rule }}</td></tr></table>{% endfor %}</div>

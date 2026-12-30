@@ -39,6 +39,20 @@ def written(phrase, note):
     return phrase
 
 
+def in_words(result):
+    """Each reason for an alert as a few plain words."""
+    found = []
+    for a in result.alerts:
+        if a.kind == "emergency":
+            found.append(f'Wrote "{written(a.phrase, result.checkin.symptoms)}"')
+        elif a.kind == "sleep":
+            times = {2: "twice", 3: "three times"}.get(a.low_in_a_row, f"{a.low_in_a_row} times")
+            found.append(f"Slept {show(a.now)} hours, usually {show(a.usual)}, {times} in a row")
+        else:
+            found.append(f"{a.kind.capitalize()} {show(a.now)}, usually {show(a.usual)}")
+    return found
+
+
 def evidence(report, result, rules):
     """One entry per alert: the check-in, the usual level, the gap and the rule that was met."""
     c, found = result.checkin, []

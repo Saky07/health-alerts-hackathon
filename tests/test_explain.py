@@ -1,6 +1,6 @@
 import pytest
 
-from health_alerts.explain import cautions, evidence, unanswered
+from health_alerts.explain import cautions, evidence, in_words, unanswered
 from health_alerts.loader import CheckIn, Data, Rules, load
 from health_alerts.rules import evaluate
 
@@ -64,3 +64,10 @@ def test_answers_and_dates_that_look_wrong_are_pointed_out(last, message):
 
 def test_a_complete_ordinary_week_has_no_cautions():
     assert cautions(REPORTS["P001"]) == []
+
+
+def test_reasons_read_like_a_sentence():
+    words = lambda patient: in_words(REPORTS[patient].alerted[0])
+    assert words("P005") == ["Mood 2, usually 4", "Slept 4.5 hours, usually 7.3, twice in a row"]
+    assert words("P003") == ["Pain 6, usually 2"]
+    assert words("P010") == ['Wrote "Fainted"']

@@ -1,20 +1,23 @@
 {% extends "base.html" %}
+{% from "week.html" import week %}
 {% block body %}
-<div class="hero">
-  <h1>Know when a patient gets worse</h1>
-  <p>Nurses can't read every daily check-in. This tool reads them all, and emails the care team about the patients who need attention.</p>
-  <div class="row centre">
-    <form method="post" action="/guide"><button class="big" name="go" value="start">Show me a guided example</button></form>
-    <form method="post" action="/load-sample"><button class="big quiet">Use the sample file</button></form>
-  </div>
-  <form class="row centre upload" method="post" action="/load" enctype="multipart/form-data">
-    <label>Or load your own check-ins <input type="file" name="file" accept=".xlsx" aria-label="Excel file"></label> <button class="quiet">Load file</button>
-  </form>
-</div>
-<h2 class="centre-text">How it works</h2>
-<div class="how">
-  <div class="card"><span class="step">1</span><b>Rules decide</b><p>Each check-in is compared with the patient's usual level, the average of their first three. Fixed rules pick who gets an alert. No AI here.</p></div>
-  <div class="card"><span class="step">2</span><b>AI writes</b><p>AI on this computer writes a short summary of what changed. Code checks every number and quote before it is emailed.</p></div>
-  <div class="card"><span class="step">3</span><b>A person has the last word</b><p>AI also spots emergencies said in other words, such as "passed out". A person chooses whether to email those.</p></div>
+<div class="start">
+  <h1>Which patients got worse today?</h1>
+  <p class="lead">Patients send in their pain, mood and sleep every day. This tool reads every check-in and emails a nurse about the ones who are getting worse.</p>
+  <form class="row" method="post" action="/load" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".xlsx" aria-label="Excel file"> <button>Load file</button></form>
+  <div class="row" style="margin-top:12px">No file?
+    <form method="post" action="/load-sample"><button class="plain">Use the sample file</button></form>
+    <form method="post" action="/guide"><button class="plain" name="go" value="start">Show me around</button></form></div>
+
+  <h2>How it works, with one made-up patient</h2>
+  <ol class="steps">
+    <li><b>It learns what is usual for each person.</b> P003's first three check-ins say pain 2, so 2 is their usual.
+      {{ week(chart, "P003's pain over seven days. Usual is 2. On December 5 and 6 it is 6, in the red zone.") }}</li>
+    <li><b>Fixed rules look for a big change.</b> On Dec 5 their pain jumps to 6 and lands in the red. AI has no say in this.</li>
+    <li><b>The nurse gets an email.</b> AI writes what changed, and code checks every number before it is sent.
+      <div class="mail" style="margin-top:10px"><p class="head">Subject: {{ subject }}</p><p style="margin:0">{{ mail }}</p></div></li>
+    <li><b>AI reads the notes the rules can't.</b> The rules know "fainted" but not "passed out". AI points these out, and a person decides.</li>
+  </ol>
 </div>
 {% endblock %}
